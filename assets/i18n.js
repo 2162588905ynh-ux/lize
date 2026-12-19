@@ -129,7 +129,7 @@ window.I18N = {
     kicker: "ISEP · 历年练习与试卷",
     heroTitle: "ISEP 历年练习与试卷",
     heroSub: "按学期、科目、板块和年份整理。",
-    credits: "感谢创作者：杨睦函、柯逸晨、毛沈凯、孙世骐",
+      credits: "感谢创作者：杨睦函、柯奕辰、毛沈恺、孙世骐",
 
     statPapers: "份资料",
     statCourses: "门课程",
