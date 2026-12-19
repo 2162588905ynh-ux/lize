@@ -28,6 +28,7 @@
     courseSelect: $("#courseSelect"),
     customCourseField: $("#customCourseField"),
     customCourseInput: $("#customCourseInput"),
+    chapterInput: $("#chapterInput"),
     yearInput: $("#yearInput"),
     dropzone: $("#dropzone"),
     fileInput: $("#fileInput"),
@@ -367,6 +368,8 @@
         q.set("category", category);
         q.set("name", item.file.name);
         if (course) q.set("course", course);
+        const chapter = el.chapterInput ? el.chapterInput.value.trim() : "";
+        if (chapter) q.set("chapter", chapter);
         if (year) q.set("year", year);
 
         const res = await fetch(`api/upload?${q.toString()}`, {

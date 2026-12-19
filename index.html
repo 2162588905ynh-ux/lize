@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F4EFE5">
   <meta name="description" content="丽泽 — ISEP 历年练习题与试卷档案库（两泽相丽，互相滋益） — archives des exercices et examens ISEP">
   <title>丽泽 · 历年试题库</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20">
+<link rel="stylesheet" href="assets/styles.css?v=22">
   <script>window.ISEP_STATIC = true;</script>
 </head>
 <body>
@@ -86,6 +86,10 @@
       <p id="resultCount" class="result-count" aria-live="polite"></p>
     </div>
 
+    <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb" hidden></nav>
+
+    <section id="tree" class="tree" aria-live="polite"></section>
+
     <section id="batchBar" class="batch-bar" hidden>
       <span id="batchCount" class="batch-count">已选 0 份</span>
       <button type="button" id="batchSelectAll" class="rescan" data-i18n="batchSelectAll">全选当前结果</button>
@@ -112,7 +116,7 @@
     <span class="foot-dot" aria-hidden="true">·</span>
     <span id="builtAt" class="mono"></span>
     <span class="foot-dot" aria-hidden="true">·</span>
-    <span class="mono" id="buildTag">v20</span>
+<span class="mono" id="buildTag">v22</span>
   </footer>
 
   <dialog id="viewer" aria-labelledby="viewerTitle">
@@ -222,6 +226,12 @@
         </div>
         <div class="edit-grid">
           <label class="edit-field">
+            <span data-i18n="editChapter">章节 / 考试批次</span>
+            <input id="editChapterInput" type="text" maxlength="120" autocomplete="off" placeholder="Chapter 2 / DST1 / 未分章节">
+          </label>
+        </div>
+        <div class="edit-grid">
+          <label class="edit-field">
             <span data-i18n="editSource">来源</span>
             <input id="editSourceInput" type="text" maxlength="80" autocomplete="off">
           </label>
@@ -240,7 +250,7 @@
     </form>
   </dialog>
 
-  <script src="assets/i18n.js?v=18" defer></script>
-  <script src="assets/app.js?v=20" defer></script>
+<script src="assets/i18n.js?v=20" defer></script>
+<script src="assets/app.js?v=22" defer></script>
 </body>
 </html>

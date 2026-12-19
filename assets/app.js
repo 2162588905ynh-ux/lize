@@ -37,7 +37,10 @@
     batchMode: false,
     batchDeleting: false,
     visibleIds: [],
-    selected: new Set()
+    selected: new Set(),
+    expanded: new Set(),
+    focus: null,
+    scrollToKey: null
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -59,6 +62,8 @@
     batchClear: $("#batchClear"),
     batchDelete: $("#batchDelete"),
     grid: $("#grid"),
+    tree: $("#tree"),
+    breadcrumb: $("#breadcrumb"),
     empty: $("#empty"),
     resultCount: $("#resultCount"),
     builtAt: $("#builtAt"),
@@ -97,6 +102,7 @@
     editCourseNameInput: $("#editCourseNameInput"),
     editCourseNameZhInput: $("#editCourseNameZhInput"),
     editSourceInput: $("#editSourceInput"),
+    editChapterInput: $("#editChapterInput"),
     editTagsInput: $("#editTagsInput"),
     editRemoteHint: $("#editRemoteHint"),
     editPathPreview: $("#editPathPreview"),
@@ -305,6 +311,7 @@
       btn.textContent = cat === "all" ? t("all") : taxLabel("categories", cat);
       btn.addEventListener("click", () => {
         state.category = cat;
+        resetBrowse();
         renderFilters();
         render();
       });
@@ -349,6 +356,7 @@
     const haystack = [
       p.title, p.course, p.year, p.academicYear, p.type,
       p.semester, p.subject, p.category, p.source,
+      p.chapter,
       p.courseName, p.courseNameZh,
       meta.name, meta.nameZh,
       ...(p.tags || [])
@@ -356,28 +364,384 @@
     return haystack.includes(q);
   }
 
-  function render() {
-    const list = state.papers
-      .filter(matches)
-      .sort((a, b) => {
-        const ra = sourceRank(a), rb = sourceRank(b);
-        if (ra !== rb) return ra - rb;
-        const sa = rankOf("semesters", a.semester), sb = rankOf("semesters", b.semester);
-        if (sa !== sb) return sa - sb;
-        const ua = rankOf("subjects", a.subject), ub = rankOf("subjects", b.subject);
-        if (ua !== ub) return ua - ub;
-        const ca = rankOf("categories", a.category), cb = rankOf("categories", b.category);
-        if (ca !== cb) return ca - cb;
-        const ya = typeof a.year === "number" ? a.year : -1;
-        const yb = typeof b.year === "number" ? b.year : -1;
-        if (yb !== ya) return yb - ya;
-        if (a.course !== b.course) return a.course.localeCompare(b.course);
-        return a.title.localeCompare(b.title, state.lang === "zh" ? "zh" : "fr");
+  function sortPapers(a, b) {
+    const ra = sourceRank(a), rb = sourceRank(b);
+    if (ra !== rb) return ra - rb;
+    const sa = rankOf("semesters", a.semester), sb = rankOf("semesters", b.semester);
+    if (sa !== sb) return sa - sb;
+    const ua = rankOf("subjects", a.subject), ub = rankOf("subjects", b.subject);
+    if (ua !== ub) return ua - ub;
+    const ca = rankOf("categories", a.category), cb = rankOf("categories", b.category);
+    if (ca !== cb) return ca - cb;
+    const ya = typeof a.year === "number" ? a.year : -1;
+    const yb = typeof b.year === "number" ? b.year : -1;
+    if (yb !== ya) return yb - ya;
+    if (a.course !== b.course) return a.course.localeCompare(b.course);
+    return a.title.localeCompare(b.title, state.lang === "zh" ? "zh" : "fr");
+  }
+
+  /* ---------------- 层级树（学科 / 课程 / 类型 / 章节） ---------------- */
+
+  const NODE_GENERAL_COURSE = "__general__";
+  const NODE_UNCATEGORIZED = "__uncategorized__";
+
+  function subjectNodeLabel(subject) {
+    return taxLabel("subjects", subject) || (state.lang === "fr" ? "Autres" : "其他");
+  }
+
+  function courseNodeKey(p) {
+    return p.course || NODE_GENERAL_COURSE;
+  }
+
+  function courseNodeLabel(key, sample, subjectKey) {
+    if (key === NODE_GENERAL_COURSE) return t("treeCourseGeneral");
+    const meta = state.courses[key] || {};
+    const fallback = sample || state.papers.find((p) => p.course === key) || {};
+    const name = state.lang === "fr"
+      ? (meta.name || fallback.courseName || fallback.courseNameZh || meta.nameZh || "")
+      : (meta.nameZh || fallback.courseNameZh || fallback.courseName || meta.name || "");
+    const subjectName = subjectKey ? subjectNodeLabel(subjectKey) : "";
+    if (name && name === subjectName) return key;
+    return name ? `${key} · ${name}` : key;
+  }
+
+  function categoryNodeKey(p) {
+    return p.category || NODE_UNCATEGORIZED;
+  }
+
+  function categoryNodeLabel(key) {
+    return key === NODE_UNCATEGORIZED ? t("type_autre") : (taxLabel("categories", key) || key);
+  }
+
+  function chapterNodeLabel(key) {
+    return key || t("treeUncategorized");
+  }
+
+  function treeKeySubject(subject) {
+    return `s:${subject}`;
+  }
+  function treeKeyCourse(subject, courseKey) {
+    return `c:${subject}|${courseKey}`;
+  }
+  function treeKeyCategory(subject, courseKey, category) {
+    return `k:${subject}|${courseKey}|${category}`;
+  }
+  function treeKeyChapter(subject, courseKey, category, chapter) {
+    return `h:${subject}|${courseKey}|${category}|${chapter}`;
+  }
+
+  function pathToNodeKey(path) {
+    if (!path || !("subject" in path)) return "";
+    if ("chapter" in path) return treeKeyChapter(path.subject, path.courseKey, path.category, path.chapter);
+    if ("category" in path) return treeKeyCategory(path.subject, path.courseKey, path.category);
+    if ("courseKey" in path) return treeKeyCourse(path.subject, path.courseKey);
+    return treeKeySubject(path.subject);
+  }
+
+  function expandPath(path) {
+    if (!path || !("subject" in path)) return;
+    state.expanded.add(treeKeySubject(path.subject));
+    if ("courseKey" in path) state.expanded.add(treeKeyCourse(path.subject, path.courseKey));
+    if ("category" in path) state.expanded.add(treeKeyCategory(path.subject, path.courseKey, path.category));
+    if ("chapter" in path) state.expanded.add(treeKeyChapter(path.subject, path.courseKey, path.category, path.chapter));
+  }
+
+  function resetBrowse() {
+    state.focus = null;
+    state.expanded.clear();
+    state.scrollToKey = null;
+  }
+
+  function buildTree(list) {
+    const subjects = new Map();
+    for (const p of list) {
+      const subject = p.subject || "";
+      const ck = courseNodeKey(p);
+      const cat = categoryNodeKey(p);
+      const chapter = p.chapter || "";
+      if (!subjects.has(subject)) subjects.set(subject, new Map());
+      const courses = subjects.get(subject);
+      if (!courses.has(ck)) courses.set(ck, { count: 0, sample: p, categories: new Map() });
+      const course = courses.get(ck);
+      course.count++;
+      if (!course.categories.has(cat)) course.categories.set(cat, { count: 0, items: new Map() });
+      const category = course.categories.get(cat);
+      category.count++;
+      if (!category.items.has(chapter)) category.items.set(chapter, []);
+      category.items.get(chapter).push(p);
+    }
+    return subjects;
+  }
+
+  function appendFilesGrid(parent, papers) {
+    const grid = document.createElement("div");
+    grid.className = "grid tree-files";
+    for (const p of papers) makeCard(p, grid);
+    parent.appendChild(grid);
+  }
+
+  function makeTreeRow(level, key, label, meta, expanded, path) {
+    const node = document.createElement("div");
+    node.className = "tree-node";
+    node.dataset.level = level;
+    node.dataset.nodeKey = key;
+
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "tree-row";
+    row.setAttribute("aria-expanded", String(expanded));
+
+    const chevron = document.createElement("span");
+    chevron.className = "tree-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.textContent = "▸";
+
+    const labelEl = document.createElement("span");
+    labelEl.className = "tree-label";
+    labelEl.textContent = label;
+
+    const metaEl = document.createElement("span");
+    metaEl.className = "tree-meta";
+    metaEl.textContent = meta;
+
+    row.append(chevron, labelEl, metaEl);
+    row.addEventListener("click", () => {
+      if (state.expanded.has(key)) state.expanded.delete(key);
+      else state.expanded.add(key);
+      state.focus = path;
+      state.scrollToKey = key;
+      render();
+    });
+    node.appendChild(row);
+    return node;
+  }
+
+  function renderTree(list) {
+    if (!el.tree) return;
+    el.tree.innerHTML = "";
+    el.tree.hidden = false;
+
+    const head = document.createElement("div");
+    head.className = "tree-head";
+    const h2 = document.createElement("h2");
+    h2.textContent = t("treeTitle");
+    const hint = document.createElement("p");
+    hint.textContent = t("treeHint");
+    head.append(h2, hint);
+
+    const frame = document.createElement("div");
+    frame.className = "tree-frame";
+    const root = document.createElement("div");
+    root.className = "tree-root";
+
+    const subjects = buildTree(list);
+    const subjectKeys = orderedKeys("subjects", new Set(subjects.keys()));
+
+    for (const subject of subjectKeys) {
+      const courses = subjects.get(subject);
+      const subjectKey = treeKeySubject(subject);
+      const subjectExpanded = state.expanded.has(subjectKey);
+      const subjectTotal = [...courses.values()].reduce((n, c) => n + c.count, 0);
+      const subjectPath = { subject };
+      const subjectNode = makeTreeRow(
+        "subject",
+        subjectKey,
+        subjectNodeLabel(subject),
+        `${courses.size} ${t("statCourses")} · ${subjectTotal} ${t("statPapers")}`,
+        subjectExpanded,
+        subjectPath
+      );
+      if (subjectExpanded) {
+        const courseWrap = document.createElement("div");
+        courseWrap.className = "tree-children";
+        const courseKeys = [...courses.keys()].sort((a, b) => {
+          if (a === NODE_GENERAL_COURSE) return 1;
+          if (b === NODE_GENERAL_COURSE) return -1;
+          return a.localeCompare(b);
+        });
+        for (const ck of courseKeys) {
+          const course = courses.get(ck);
+          const courseKey = treeKeyCourse(subject, ck);
+          const courseExpanded = state.expanded.has(courseKey);
+          const coursePath = { subject, courseKey: ck };
+          const courseNode = makeTreeRow(
+            "course",
+            courseKey,
+            courseNodeLabel(ck, course.sample, subject),
+            `${course.count} ${t("statPapers")}`,
+            courseExpanded,
+            coursePath
+          );
+          if (courseExpanded) {
+            const catWrap = document.createElement("div");
+            catWrap.className = "tree-children";
+            const catKeys = orderedKeys("categories", new Set(course.categories.keys()));
+            for (const cat of catKeys) {
+              const category = course.categories.get(cat);
+              const catKey = treeKeyCategory(subject, ck, cat);
+              const catExpanded = state.expanded.has(catKey);
+              const catPath = { subject, courseKey: ck, category: cat };
+              const catNode = makeTreeRow(
+                "category",
+                catKey,
+                categoryNodeLabel(cat),
+                `${category.count} ${t("statPapers")}`,
+                catExpanded,
+                catPath
+              );
+              if (catExpanded) {
+                const chapterKeys = [...category.items.keys()];
+                const onlyUncategorized = chapterKeys.length === 1 && chapterKeys[0] === "";
+                if (onlyUncategorized) {
+                  appendFilesGrid(catNode, category.items.get(""));
+                } else {
+                  const chapterWrap = document.createElement("div");
+                  chapterWrap.className = "tree-children";
+                  const isExam = (category.items.values().next().value?.[0]?.category === "试卷");
+                  chapterKeys.sort((a, b) => {
+                    if (a === "") return 1;
+                    if (b === "") return -1;
+                    const cmp = a.localeCompare(b, state.lang === "zh" ? "zh" : "fr", { numeric: true });
+                    return isExam ? -cmp : cmp;
+                  });
+                  for (const chapter of chapterKeys) {
+                    const files = category.items.get(chapter);
+                    const chapterKey = treeKeyChapter(subject, ck, cat, chapter);
+                    const chapterExpanded = state.expanded.has(chapterKey);
+                    const chapterPath = { subject, courseKey: ck, category: cat, chapter };
+                    const chapterNode = makeTreeRow(
+                      "chapter",
+                      chapterKey,
+                      chapterNodeLabel(chapter),
+                      `${files.length} ${t("statPapers")}`,
+                      chapterExpanded,
+                      chapterPath
+                    );
+                    if (chapterExpanded) appendFilesGrid(chapterNode, files);
+                    chapterWrap.appendChild(chapterNode);
+                  }
+                  catNode.appendChild(chapterWrap);
+                }
+              }
+              catWrap.appendChild(catNode);
+            }
+            courseNode.appendChild(catWrap);
+          }
+          courseWrap.appendChild(courseNode);
+        }
+        subjectNode.appendChild(courseWrap);
+      }
+      root.appendChild(subjectNode);
+    }
+    frame.appendChild(root);
+    el.tree.append(head, frame);
+  }
+
+  function renderBreadcrumb() {
+    if (!el.breadcrumb) return;
+    el.breadcrumb.innerHTML = "";
+    if (state.query.trim() || state.batchMode) {
+      el.breadcrumb.hidden = true;
+      return;
+    }
+    el.breadcrumb.hidden = false;
+    const focus = state.focus;
+    const crumbs = [];
+    if (focus && "subject" in focus) {
+      crumbs.push({
+        label: subjectNodeLabel(focus.subject),
+        path: { subject: focus.subject }
       });
+    }
+    if (focus && "courseKey" in focus) {
+      crumbs.push({
+        label: courseNodeLabel(focus.courseKey, null, focus.subject),
+        path: { subject: focus.subject, courseKey: focus.courseKey }
+      });
+    }
+    if (focus && "category" in focus) {
+      crumbs.push({
+        label: categoryNodeLabel(focus.category),
+        path: { subject: focus.subject, courseKey: focus.courseKey, category: focus.category }
+      });
+    }
+    if (focus && "chapter" in focus) {
+      crumbs.push({
+        label: chapterNodeLabel(focus.chapter),
+        path: { subject: focus.subject, courseKey: focus.courseKey, category: focus.category, chapter: focus.chapter }
+      });
+    }
+
+    const rootBtn = document.createElement("button");
+    rootBtn.type = "button";
+    rootBtn.className = "crumb" + (crumbs.length ? "" : " crumb-current");
+    rootBtn.textContent = t("crumbAll");
+    if (!crumbs.length) rootBtn.setAttribute("aria-current", "page");
+    if (crumbs.length) {
+      rootBtn.addEventListener("click", () => {
+        state.focus = null;
+        state.scrollToKey = null;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    } else {
+      rootBtn.disabled = true;
+    }
+    el.breadcrumb.appendChild(rootBtn);
+
+    crumbs.forEach((crumb, idx) => {
+      const sep = document.createElement("span");
+      sep.className = "crumb-sep";
+      sep.setAttribute("aria-hidden", "true");
+      sep.textContent = "/";
+      el.breadcrumb.appendChild(sep);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "crumb" + (idx === crumbs.length - 1 ? " crumb-current" : "");
+      btn.textContent = crumb.label;
+      if (idx === crumbs.length - 1) {
+        btn.setAttribute("aria-current", "page");
+        btn.disabled = true;
+      } else {
+        btn.addEventListener("click", () => {
+          expandPath(crumb.path);
+          state.focus = crumb.path;
+          state.scrollToKey = pathToNodeKey(crumb.path);
+          render();
+        });
+      }
+      el.breadcrumb.appendChild(btn);
+    });
+  }
+
+  function revealPaper(p) {
+    const subject = p.subject || "";
+    const ck = courseNodeKey(p);
+    const cat = categoryNodeKey(p);
+    const chapter = p.chapter || "";
+    const path = chapter
+      ? { subject, courseKey: ck, category: cat, chapter }
+      : { subject, courseKey: ck, category: cat };
+    expandPath(path);
+    state.focus = path;
+    state.scrollToKey = pathToNodeKey(path);
+    render();
+  }
+
+  function afterRenderScroll() {
+    if (!state.scrollToKey || !el.tree) return;
+    const key = state.scrollToKey;
+    state.scrollToKey = null;
+    requestAnimationFrame(() => {
+      const node = [...el.tree.querySelectorAll("[data-node-key]")].find((n) => n.dataset.nodeKey === key);
+      if (node) node.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+  }
+
+  function render() {
+    const list = state.papers.filter(matches).sort(sortPapers);
 
     state.visibleIds = list.map((p) => p.id);
-    updateResultCount(list.length);
-    el.grid.innerHTML = "";
 
     if (state.papers.length === 0) {
       showEmptyState(t("emptyTitle"), t("emptyBody"), t("emptyHint"));
@@ -391,12 +755,33 @@
     }
 
     el.empty.hidden = true;
-    el.grid.hidden = false;
-
-    const frag = document.createDocumentFragment();
-    for (const p of list) makeCard(p, frag);
-    el.grid.appendChild(frag);
+    const browsing = !state.query.trim() && !state.batchMode;
+    if (browsing) {
+      el.grid.hidden = true;
+      el.grid.innerHTML = "";
+      renderBreadcrumb();
+      renderTree(list);
+      const subjectsCount = new Set(list.map((p) => p.subject).filter(Boolean)).size;
+      if (el.resultCount) {
+        el.resultCount.textContent = t("treeSummary")
+          .replace("{total}", String(list.length))
+          .replace("{subjects}", String(subjectsCount));
+      }
+    } else {
+      if (el.tree) {
+        el.tree.hidden = true;
+        el.tree.innerHTML = "";
+      }
+      renderBreadcrumb();
+      updateResultCount(list.length);
+      el.grid.innerHTML = "";
+      el.grid.hidden = false;
+      const frag = document.createDocumentFragment();
+      for (const p of list) makeCard(p, frag);
+      el.grid.appendChild(frag);
+    }
     updateBatchUI();
+    afterRenderScroll();
   }
 
   function updateResultCount(shown) {
@@ -408,6 +793,14 @@
 
   function showEmptyState(title, bodyHtml, hint) {
     el.grid.hidden = true;
+    if (el.tree) {
+      el.tree.hidden = true;
+      el.tree.innerHTML = "";
+    }
+    if (el.breadcrumb) {
+      el.breadcrumb.hidden = true;
+      el.breadcrumb.innerHTML = "";
+    }
     el.empty.hidden = false;
     el.empty.innerHTML = "";
 
@@ -434,6 +827,14 @@
 
   function showFatal(msg) {
     el.grid.hidden = true;
+    if (el.tree) {
+      el.tree.hidden = true;
+      el.tree.innerHTML = "";
+    }
+    if (el.breadcrumb) {
+      el.breadcrumb.hidden = true;
+      el.breadcrumb.innerHTML = "";
+    }
     el.empty.hidden = false;
     el.empty.innerHTML = "";
     const h2 = document.createElement("h2");
@@ -558,6 +959,7 @@
           subject: body.subject,
           category: body.category,
           course: body.course || "",
+          chapter: body.chapter || "",
           year: body.year === "" ? "" : body.year,
           academicYear: body.academicYear || "",
           yearSource: "manual",
@@ -684,6 +1086,7 @@
     fillEditSelect(el.editSubject, "subjects", p.subject || "");
     fillEditSelect(el.editCategory, "categories", p.category || "");
     el.editCourseInput.value = p.course || "";
+    if (el.editChapterInput) el.editChapterInput.value = p.chapter || "";
     el.editYearInput.value = p.year ? String(p.year) : "";
     el.editAcademicYearInput.value = p.academicYear || "";
     el.editCourseNameInput.value = p.courseName || "";
@@ -696,6 +1099,7 @@
     el.editSave.disabled = false;
     el.editSave.textContent = t("save");
     updateEditPath();
+    el.editDialog.style.removeProperty("display");
     if (!el.editDialog.open) el.editDialog.showModal();
     el.editTitleInput.focus();
     el.editTitleInput.select();
@@ -730,6 +1134,7 @@
       subject: el.editSubject.value,
       category: el.editCategory.value,
       course: el.editCourseInput.value.trim(),
+      chapter: (el.editChapterInput?.value || "").trim(),
       year: yearRaw ? yearNum : "",
       academicYear: el.editAcademicYearInput.value.trim(),
       courseName: el.editCourseNameInput.value.trim(),
@@ -1401,6 +1806,7 @@
     el.viewerOpen.href = p.file;
 
     // 先打开弹窗，再渲染：否则隐藏状态下 box.clientWidth 为 0，canvas 宽度会算错
+    el.viewer.style.removeProperty("display");
     if (!el.viewer.open) el.viewer.showModal();
 
     if (isImage && el.viewerImage) {
@@ -1604,16 +2010,19 @@
 
     el.filterSemester.addEventListener("change", () => {
       state.semester = el.filterSemester.value;
+      resetBrowse();
       render();
     });
 
     el.filterSubject.addEventListener("change", () => {
       state.subject = el.filterSubject.value;
+      resetBrowse();
       render();
     });
 
     el.filterYear.addEventListener("change", () => {
       state.year = el.filterYear.value;
+      resetBrowse();
       render();
     });
 
@@ -1685,7 +2094,10 @@
   function init() {
     const saved = localStorage.getItem(LS_LANG);
     state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
-    if (el.buildTag) el.buildTag.textContent = "v19";
+    if (el.buildTag) el.buildTag.textContent = "v22";
+    document.querySelectorAll("dialog").forEach((dialog) => {
+      if (!dialog.open) dialog.style.display = "none";
+    });
     if (STATIC_MODE) {
       document.querySelectorAll(".upload-top-link, #upload, #rescan, #batchToggle")
         .forEach((node) => { node.hidden = true; });

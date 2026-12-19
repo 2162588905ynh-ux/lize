@@ -30,6 +30,13 @@ window.I18N = {
     filterYear: "Année",
     all: "Tous",
 
+    treeTitle: "Parcourir par discipline",
+    treeHint: "Cliquez sur une discipline pour déplier les cours, puis les catégories et les chapitres.",
+    crumbAll: "Toutes les ressources",
+    treeCourseGeneral: "Général / cours non précisé",
+    treeUncategorized: "Sans chapitre",
+    treeSummary: "Documents : {total} · disciplines : {subjects}",
+
     rescan: "↻ Rescanner",
     rescanning: "Scan en cours…",
     rescanOk: "Index mis à jour",
@@ -63,6 +70,7 @@ window.I18N = {
     editFilename: "Nom du fichier (sans extension)",
     editCategory: "Catégorie",
     editCourse: "Code du cours",
+    editChapter: "Chapitre / lot d'examen",
     editYear: "Année",
     editAcademicYear: "Année académique",
     editCourseName: "Nom du cours (original)",
@@ -187,6 +195,13 @@ window.I18N = {
     filterYear: "年份",
     all: "全部",
 
+    treeTitle: "按学科浏览",
+    treeHint: "点击学科展开课程，再逐级展开资料类型与章节。",
+    crumbAll: "全部资料",
+    treeCourseGeneral: "通用 / 未指定课程",
+    treeUncategorized: "未分章节",
+    treeSummary: "共 {total} 份资料 · {subjects} 个学科",
+
     rescan: "↻ 重新扫描",
     rescanning: "扫描中…",
     rescanOk: "索引已更新",
@@ -220,6 +235,7 @@ window.I18N = {
     editFilename: "文件名（不含扩展名）",
     editCategory: "板块",
     editCourse: "课程代码",
+    editChapter: "章节 / 考试批次",
     editYear: "年份",
     editAcademicYear: "学年",
     editCourseName: "课程名称（原文）",
