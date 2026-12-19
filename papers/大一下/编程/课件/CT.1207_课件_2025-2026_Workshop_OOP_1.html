@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐠 Lab: Virtual Aquarium - Python OOP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #0077b6 0%, #023e8a 50%, #03045e 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0.5; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            padding: 5px;
+            margin: 20px 0 30px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #4ade80, #22c55e);
+            height: 25px;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            min-width: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #0077b6;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #90e0ef;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: #023e8a;
+            margin: 20px 0 10px;
+            font-size: 1.1em;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            border-left: 4px solid #0077b6;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        .info-box strong {
+            color: #023e8a;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 4px solid #ff9800;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #e0f7fa;
+            color: #023e8a;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #0077b6;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85em;
+            line-height: 1.5;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 0.75em;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 70px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.75em;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #2563eb;
+        }
+
+        .copy-btn.copied {
+            background: #22c55e;
+        }
+
+        .comment { color: #6b7280; }
+        .keyword { color: #f472b6; }
+        .string { color: #a5f3fc; }
+        .function { color: #fbbf24; }
+        .number { color: #a5f3fc; }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-radius: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .task-item:hover {
+            background: #e0f7fa;
+        }
+
+        .task-item.completed {
+            background: #dcfce7;
+        }
+
+        .task-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #22c55e;
+        }
+
+        .task-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .task-item.completed label {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+
+        ul {
+            margin: 10px 0 10px 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .bonus-section {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px dashed #f59e0b;
+        }
+
+        .bonus-section h2 {
+            color: #b45309;
+            border-bottom-color: #fbbf24;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #0077b6, #023e8a);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .checklist-section {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border: 2px solid #22c55e;
+            margin-top: 30px;
+        }
+
+        .checklist-section h2 {
+            color: #166534;
+            border-bottom-color: #86efac;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9em;
+        }
+
+        .fish-icon {
+            display: inline-block;
+            animation: swim 2s ease-in-out infinite;
+        }
+
+        @keyframes swim {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(5px) rotate(5deg); }
+            75% { transform: translateX(-5px) rotate(-5deg); }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8em; }
+            .card { padding: 20px; }
+            .code-block { font-size: 0.75em; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="container">
+        <header>
+            <h1><span class="fish-icon">🐠</span> Lab: Virtual Aquarium <span class="fish-icon">🐟</span></h1>
+            <p>Object-Oriented Programming with Pygame</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%">0%</div>
+            </div>
+        </header>
+
+        <!-- Context -->
+        <div class="card">
+            <h2>📋 Context</h2>
+            <p>You will create a <strong>virtual aquarium</strong> where fish swim freely! Each fish will be an <strong>object</strong> with its own characteristics (color, size, speed) and behaviors (swim, bounce). This lab will help you practice OOP concepts in a fun and visual way.</p>
+            
+            <div class="info-box">
+                <strong>⏱️ Duration:</strong> 1 hour<br>
+                <strong>📚 Prerequisites:</strong> Basic Pygame knowledge, OOP concepts from the lecture
+            </div>
+        </div>
+
+        <!-- Objectives -->
+        <div class="card">
+            <h2>🎯 Learning Objectives</h2>
+            <ul>
+                <li>Define a class using the <code>class</code> keyword</li>
+                <li>Implement a constructor <code>__init__</code> with parameters</li>
+                <li>Understand and use <code>self</code> to access attributes</li>
+                <li>Create methods that modify the object's state</li>
+                <li>Implement <code>__str__</code> for display</li>
+                <li>Work with a collection of objects (list of fish)</li>
+            </ul>
+        </div>
+
+        <!-- Starter Code -->
+        <div class="card">
+            <h2>💻 Starter Code</h2>
+            <p>Create a file called <code>aquarium.py</code> and copy this base code:</p>
+            
+            <div class="code-block" id="starterCode">
+                <button class="copy-btn" onclick="copyCode()">📋 Copy</button>
+<span class="keyword">import</span> pygame
+<span class="keyword">import</span> random
+
+<span class="comment"># Initialize Pygame</span>
+pygame.init()
+
+<span class="comment"># Constants</span>
+WIDTH = <span class="number">800</span>
+HEIGHT = <span class="number">600</span>
+OCEAN_BLUE = (<span class="number">0</span>, <span class="number">105</span>, <span class="number">148</span>)
+
+<span class="comment"># Create the window</span>
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(<span class="string">"My Aquarium"</span>)
+clock = pygame.time.Clock()
+
+<span class="comment"># === YOUR FISH CLASS HERE ===</span>
+
+
+<span class="comment"># === CREATE FISH HERE ===</span>
+
+
+<span class="comment"># Main loop</span>
+running = <span class="keyword">True</span>
+<span class="keyword">while</span> running:
+    <span class="keyword">for</span> event <span class="keyword">in</span> pygame.event.get():
+        <span class="keyword">if</span> event.type == pygame.QUIT:
+            running = <span class="keyword">False</span>
+
+    screen.fill(OCEAN_BLUE)
+
+    <span class="comment"># === UPDATE AND DISPLAY FISH HERE ===</span>
+
+
+    pygame.display.flip()
+    clock.tick(<span class="number">60</span>)
+
+pygame.quit()
+            </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="card">
+            <h2><span class="step-number">1</span> Create the Fish Class (20 min)</h2>
+            
+            <h3>1.1 Class Definition</h3>
+            <p>Create a <code>Fish</code> class with the following attributes:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>x</code></td><td>int</td><td>Horizontal position</td></tr>
+                    <tr><td><code>y</code></td><td>int</td><td>Vertical position</td></tr>
+                    <tr><td><code>size</code></td><td>int</td><td>Fish radius (in pixels)</td></tr>
+                    <tr><td><code>color</code></td><td>tuple (R, G, B)</td><td>RGB color of the fish</td></tr>
+                    <tr><td><code>speed_x</code></td><td>int</td><td>Horizontal speed</td></tr>
+                    <tr><td><code>speed_y</code></td><td>int</td><td>Vertical speed</td></tr>
+                </tbody>
+            </table>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task1" onchange="updateProgress()">
+                <label for="task1">I created the <code>Fish</code> class using the <code>class</code> keyword</label>
+            </div>
+
+            <h3>1.2 The __init__ Constructor</h3>
+            <p>Implement the constructor that receives <code>x</code>, <code>y</code>, <code>size</code>, and <code>color</code> as parameters. Speeds will be randomly generated between -3 and 3 (excluding 0).</p>
+            
+            <div class="tip-box">
+                💡 <strong>Tip:</strong> To generate a non-zero speed:<br>
+                <code>speed = random.choice([-3, -2, -1, 1, 2, 3])</code>
+            </div>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task2" onchange="updateProgress()">
+                <label for="task2">I implemented <code>__init__</code> with the required parameters</label>
+            </div>
+            
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task3" onchange="updateProgress()">
+                <label for="task3">I use <code>self</code> to assign all attributes</label>
+            </div>
+
+            <h3>1.3 The __str__ Method</h3>
+            <p>Add a <code>__str__</code> method that returns a string describing the fish.</p>
+            <p>Example output: <code>"Fish at (150, 200) with size 20"</code></p>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task4" onchange="updateProgress()">
+                <label for="task4">I implemented the <code>__str__</code> method</label>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card">
+            <h2><span class="step-number">2</span> Add Behaviors (20 min)</h2>
+            
+            <h3>2.1 swim() Method</h3>
+            <p>This method updates the fish's position based on its speed:</p>
+            <ul>
+                <li><code>self.x</code> increases by <code>self.speed_x</code></li>
+                <li><code>self.y</code> increases by <code>self.speed_y</code></li>
+            </ul>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task5" onchange="updateProgress()">
+                <label for="task5">I implemented the <code>swim()</code> method</label>
+            </div>
+
+            <h3>2.2 bounce(width, height) Method</h3>
+            <p>This method checks if the fish touches a wall and reverses its speed if needed:</p>
+            <ul>
+                <li>If <code>x - size &lt; 0</code> or <code>x + size &gt; width</code> → reverse <code>speed_x</code></li>
+                <li>If <code>y - size &lt; 0</code> or <code>y + size &gt; height</code> → reverse <code>speed_y</code></li>
+            </ul>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task6" onchange="updateProgress()">
+                <label for="task6">I implemented the <code>bounce()</code> method</label>
+            </div>
+
+            <h3>2.3 draw(screen) Method</h3>
+            <p>This method draws the fish on the Pygame screen. Use:</p>
+            
+            <div class="code-block" style="padding: 15px;">
+pygame.draw.circle(screen, self.color, (self.x, self.y), self.size)
+            </div>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task7" onchange="updateProgress()">
+                <label for="task7">I implemented the <code>draw()</code> method</label>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card">
+            <h2><span class="step-number">3</span> Populate the Aquarium (15 min)</h2>
+            
+            <h3>3.1 Create a List of Fish</h3>
+            <p>Create a list called <code>fishes</code> containing 10 fish with random characteristics:</p>
+            <ul>
+                <li>Position x: between 50 and WIDTH - 50</li>
+                <li>Position y: between 50 and HEIGHT - 50</li>
+                <li>Size: between 10 and 30</li>
+                <li>Color: random tuple (R, G, B) with values between 100 and 255</li>
+            </ul>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task8" onchange="updateProgress()">
+                <label for="task8">I created the list of 10 fish with random values</label>
+            </div>
+
+            <h3>3.2 Animate the Fish</h3>
+            <p>In the main loop, for each fish in the list:</p>
+            <ol>
+                <li>Call its <code>swim()</code> method</li>
+                <li>Call its <code>bounce(WIDTH, HEIGHT)</code> method</li>
+                <li>Call its <code>draw(screen)</code> method</li>
+            </ol>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task9" onchange="updateProgress()">
+                <label for="task9">I added the animation loop inside the <code>while</code></label>
+            </div>
+
+            <h3>3.3 Test</h3>
+            <p>Run your program. You should see 10 colorful fish swimming in the aquarium and bouncing off the walls!</p>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task10" onchange="updateProgress()">
+                <label for="task10">✅ My aquarium works! The fish swim and bounce</label>
+            </div>
+        </div>
+
+        <!-- Bonus -->
+        <div class="card bonus-section">
+            <h2>🌟 Bonus (if you finished early)</h2>
+            
+            <p><strong>Level 1 - Class Attribute:</strong> Add a class attribute <code>fish_count</code> that counts the total number of fish created. Increment it in <code>__init__</code>.</p>
+            
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="bonus1" onchange="updateProgress()">
+                <label for="bonus1">Bonus 1: Class attribute implemented</label>
+            </div>
+
+            <p style="margin-top: 15px;"><strong>Level 2 - Keyboard Interaction:</strong> Add a new fish when the user presses the space bar.</p>
+            
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="bonus2" onchange="updateProgress()">
+                <label for="bonus2">Bonus 2: Adding fish with the space bar</label>
+            </div>
+
+            <p style="margin-top: 15px;"><strong>Level 3 - Bubble Class:</strong> Create a <code>Bubble</code> class that rises from the bottom of the aquarium and disappears at the top. Bubbles are white, semi-transparent, and small.</p>
+            
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="bonus3" onchange="updateProgress()">
+                <label for="bonus3">Bonus 3: Bubble class created and working</label>
+            </div>
+        </div>
+
+        <!-- Final Checklist -->
+        <div class="card checklist-section">
+            <h2>✅ Summary</h2>
+            <p>Check off items as you complete them:</p>
+            
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final1" onchange="updateProgress()">
+                <label for="final1">My <code>Fish</code> class is defined with <code>class</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final2" onchange="updateProgress()">
+                <label for="final2">The <code>__init__</code> constructor initializes all attributes</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final3" onchange="updateProgress()">
+                <label for="final3">I use <code>self</code> correctly everywhere</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final4" onchange="updateProgress()">
+                <label for="final4">The <code>swim()</code>, <code>bounce()</code>, <code>draw()</code> methods work</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final5" onchange="updateProgress()">
+                <label for="final5">My fish list is created and animated</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final6" onchange="updateProgress()">
+                <label for="final6">🎉 My program runs without errors!</label>
+            </div>
+        </div>
+
+        <footer>
+            <p>Good luck and have fun! 🐠🐟🐡</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">Your progress is automatically saved in your browser.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create background bubbles
+        function createBubbles() {
+            const container = document.getElementById('bubbles');
+            for (let i = 0; i < 20; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.width = Math.random() * 30 + 10 + 'px';
+                bubble.style.height = bubble.style.width;
+                bubble.style.animationDuration = Math.random() * 10 + 10 + 's';
+                bubble.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(bubble);
+            }
+        }
+        createBubbles();
+
+        // Task management
+        function toggleTask(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed', checkbox.checked);
+            updateProgress();
+            saveProgress();
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const total = checkboxes.length;
+            const percentage = Math.round((checked / total) * 100);
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+            
+            // Update item styles
+            checkboxes.forEach(cb => {
+                cb.closest('.task-item').classList.toggle('completed', cb.checked);
+            });
+        }
+
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const state = {};
+            checkboxes.forEach(cb => {
+                state[cb.id] = cb.checked;
+            });
+            localStorage.setItem('aquarium_lab_progress_en', JSON.stringify(state));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('aquarium_lab_progress_en');
+            if (saved) {
+                const state = JSON.parse(saved);
+                Object.keys(state).forEach(id => {
+                    const checkbox = document.getElementById(id);
+                    if (checkbox) {
+                        checkbox.checked = state[id];
+                        checkbox.closest('.task-item').classList.toggle('completed', state[id]);
+                    }
+                });
+                updateProgress();
+            }
+        }
+
+        function copyCode() {
+            const codeText = `import pygame
+import random
+
+# Initialize Pygame
+pygame.init()
+
+# Constants
+WIDTH = 800
+HEIGHT = 600
+OCEAN_BLUE = (0, 105, 148)
+
+# Create the window
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("My Aquarium")
+clock = pygame.time.Clock()
+
+# === YOUR FISH CLASS HERE ===
+
+
+# === CREATE FISH HERE ===
+
+
+# Main loop
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    screen.fill(OCEAN_BLUE)
+
+    # === UPDATE AND DISPLAY FISH HERE ===
+
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()`;
+            
+            navigator.clipboard.writeText(codeText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✅ Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Prevent default checkbox behavior (handled by toggleTask)
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('click', (e) => {
+                e.stopPropagation();
+                cb.closest('.task-item').classList.toggle('completed', cb.checked);
+                updateProgress();
+                saveProgress();
+            });
+        });
+
+        // Load progress on startup
+        loadProgress();
+    </script>
+</body>
+</html>

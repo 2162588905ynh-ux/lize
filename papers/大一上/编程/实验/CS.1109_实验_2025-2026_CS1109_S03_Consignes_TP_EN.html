@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS.1109 S3 — Team Project (Lab Instructions)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: #1E1E1E;
+    color: #D4D4D4;
+    line-height: 1.6;
+    padding: 0 0 80px 0;
+}
+.progress-container {
+    position: sticky;
+    top: 0;
+    background: #252526;
+    border-bottom: 2px solid #3E3E42;
+    padding: 12px 24px;
+    z-index: 100;
+}
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.progress-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #569CD6;
+}
+.progress-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: #4EC9B0;
+}
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #3E3E42;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4EC9B0, #569CD6);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+header.main-header {
+    border-bottom: 2px solid #3E3E42;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+}
+h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #569CD6;
+    margin-bottom: 8px;
+}
+h1 .subtitle {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #4EC9B0;
+    display: block;
+    margin-top: 4px;
+}
+h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #DCDCAA;
+    margin: 40px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #3E3E42;
+}
+h2 .duration {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: #6A9955;
+    font-weight: 400;
+}
+p { margin-bottom: 12px; }
+.banner {
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+    border-left: 4px solid;
+}
+.banner-info {
+    background: rgba(86, 156, 214, 0.1);
+    border-left-color: #569CD6;
+}
+.banner-alert {
+    background: rgba(255, 140, 0, 0.1);
+    border-left-color: #FF8C00;
+}
+.banner-notion {
+    background: rgba(78, 201, 176, 0.08);
+    border-left-color: #4EC9B0;
+}
+.banner strong {
+    color: #DCDCAA;
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'Syne', sans-serif;
+}
+.step {
+    background: #252526;
+    border: 1px solid #3E3E42;
+    border-radius: 6px;
+    margin: 12px 0;
+    transition: border-color 0.2s;
+}
+.step:hover { border-color: #569CD6; }
+.step.checked { border-color: #4EC9B0; background: #1e2b28; }
+.step-header {
+    display: flex;
+    align-items: flex-start;
+    padding: 14px 18px;
+    cursor: pointer;
+    gap: 12px;
+}
+.step-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #6A9955;
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.step-checkbox.checked {
+    background: #4EC9B0;
+    border-color: #4EC9B0;
+}
+.step-checkbox.checked::after {
+    content: "✓";
+    color: #1E1E1E;
+    font-weight: bold;
+    font-size: 16px;
+}
+.step-label {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    color: #D4D4D4;
+}
+.step-details {
+    padding: 0 18px 16px 52px;
+    display: none;
+    font-size: 14px;
+    color: #B8B8B8;
+}
+.step-details.open { display: block; }
+.step-details p { margin-bottom: 10px; }
+.step-details ul { margin: 8px 0 12px 20px; }
+.step-details li { margin-bottom: 4px; }
+.step-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #6A9955;
+    margin-left: 8px;
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border: 1px solid #3E3E42;
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+}
+.step-toggle:hover { color: #4EC9B0; border-color: #4EC9B0; }
+.code-block {
+    background: #1E1E1E;
+    border: 1px solid #3E3E42;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #D4D4D4;
+    overflow-x: auto;
+    position: relative;
+}
+.code-block pre { margin: 0; white-space: pre; }
+.copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #3E3E42;
+    color: #D4D4D4;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+}
+.copy-btn:hover { background: #569CD6; color: #1E1E1E; }
+.copy-btn.copied { background: #4EC9B0; color: #1E1E1E; }
+.kw { color: #569CD6; }
+.str { color: #D69D85; }
+.cm { color: #6A9955; font-style: italic; }
+.fn { color: #DCDCAA; }
+.type { color: #4EC9B0; }
+code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #2D2D30;
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: #D69D85;
+    font-size: 13px;
+}
+ul.checklist-final {
+    list-style: none;
+    background: #252526;
+    border: 1px solid #3E3E42;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 16px 0;
+}
+ul.checklist-final li {
+    padding: 6px 0;
+    position: relative;
+    padding-left: 24px;
+}
+ul.checklist-final li::before {
+    content: "☐";
+    position: absolute;
+    left: 0;
+    color: #6A9955;
+    font-size: 16px;
+}
+.footer-actions {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid #3E3E42;
+}
+.reset-btn {
+    background: transparent;
+    color: #FF8C00;
+    border: 1px solid #FF8C00;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+.reset-btn:hover { background: #FF8C00; color: #1E1E1E; }
+.role-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    margin-left: 6px;
+    background: #3E3E42;
+    color: #DCDCAA;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-container">
+    <div class="progress-header">
+        <div class="progress-title">CS.1109 S3 — Team Project</div>
+        <div class="progress-count"><span id="progress-current">0</span> / <span id="progress-total">0</span></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
+
+<div class="container">
+
+<header class="main-header">
+    <h1>Session 3 — Team Project
+        <span class="subtitle">Lab Instructions</span>
+    </h1>
+    <p>Moving from the individual S2 project to a versioned team project. You will create your group repository on GitHub Classroom, reorganise the code into several files, open a first Pull Request, and handle a first merge conflict.</p>
+</header>
+
+<div class="banner banner-info">
+    <strong>What to hand in</strong>
+    By the end of the session, the group repository must contain: the code split across several files (Board, Player, main), a readable history with at least one commit per member, and a conflict resolved and traced in a dedicated commit. The repository is visible to the instructor at all times via Classroom.
+</div>
+
+<div class="banner banner-alert">
+    <strong>⚠ First of all — Add every member as a collaborator</strong>
+    Every group member must be added as a collaborator of the repository with write access. A member who is not a collaborator will not be able to push their code, and their contributions will not count towards the individual assessment. Everyone must also configure their <code>git config user.name</code> and <code>user.email</code> with their real identity: a commit signed with an anonymous alias will not be credited.
+</div>
+
+<h2>Phase A — Repository and collaborators setup <span class="duration">(15 min)</span></h2>
+
+<div class="banner banner-notion">
+    <strong>What we practise</strong>
+    Create the group repository, connect to it each with your own Git identity, and check that everyone can push. It is the administrative step, but it gates everything else in the session.
+</div>
+
+<div class="step" data-step="1">
+    <div class="step-header" onclick="toggleCheck(1)">
+        <div class="step-checkbox" id="cb-1"></div>
+        <div class="step-label">Step A1 — Accept the Classroom invitation <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(1)">Details</button>
+    </div>
+    <div class="step-details" id="details-1">
+        <p>Every group member receives a Classroom invitation by email before the session. Open the link, sign in with your GitHub account, and accept joining the group. A shared repository is created automatically under the team's name.</p>
+        <p>If a member has not received the invitation, call the instructor straight away.</p>
+    </div>
+</div>
+
+<div class="step" data-step="2">
+    <div class="step-header" onclick="toggleCheck(2)">
+        <div class="step-checkbox" id="cb-2"></div>
+        <div class="step-label">Step A2 — Check that every member is a collaborator <span class="role-tag">Team lead</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(2)">Details</button>
+    </div>
+    <div class="step-details" id="details-2">
+        <p>On github.com, open the group repository. Go to <b>Settings &gt; Collaborators and teams</b>. Check that all members appear in the list with "Write" or "Admin" access. If a member is missing, click <b>Add people</b> and invite them by their GitHub username. The invited person receives an email and must accept before they can push.</p>
+        <p>Without this step, a push attempt by a non-collaborator fails with an error <code>Permission denied (403)</code>.</p>
+    </div>
+</div>
+
+<div class="step" data-step="3">
+    <div class="step-header" onclick="toggleCheck(3)">
+        <div class="step-checkbox" id="cb-3"></div>
+        <div class="step-label">Step A3 — Configure git config on each machine <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(3)">Details</button>
+    </div>
+    <div class="step-details" id="details-3">
+        <p>Each member configures Git with their real identity (name + GitHub email) once per machine:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git config --global user.name "First Last"
+git config --global user.email "email@used-on-github"</pre></div>
+        <p>Then check:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git config --global --list</pre></div>
+        <p>Note: if you work on a school PC, this configuration must be redone at every new session.</p>
+    </div>
+</div>
+
+<div class="step" data-step="4">
+    <div class="step-header" onclick="toggleCheck(4)">
+        <div class="step-checkbox" id="cb-4"></div>
+        <div class="step-label">Step A4 — Clone the repository on each machine <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(4)">Details</button>
+    </div>
+    <div class="step-details" id="details-4">
+        <p>Get the repository URL on github.com (green <b>Code</b>button, HTTPS or SSH tab), then in a terminal:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>cd ~/cs1109
+git clone &lt;REPO_URL&gt;
+cd &lt;repo_name&gt;
+ls</pre></div>
+        <p>You should see the initial README and possibly a .gitignore provided by Classroom.</p>
+    </div>
+</div>
+
+<div class="step" data-step="5">
+    <div class="step-header" onclick="toggleCheck(5)">
+        <div class="step-checkbox" id="cb-5"></div>
+        <div class="step-label">Step A5 — Push test by each member <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(5)">Details</button>
+    </div>
+    <div class="step-details" id="details-5">
+        <p>To confirm everything is in place, each member makes a test commit and push. Create a file <code>hello-&lt;prenom&gt;.txt</code> with your first name in it, then:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git pull
+git add hello-&lt;firstname&gt;.txt
+git commit -m "Hello from &lt;firstname&gt;"
+git push</pre></div>
+        <p>If a push fails with <code>Permission denied</code> : the member is not a collaborator. Back to Step A2. If a push fails with a merge conflict: run <code>git pull</code> first.</p>
+        <p>Once all tests pass, delete the hello-*.txt files with a final "cleanup" commit.</p>
+    </div>
+</div>
+
+<div class="step" data-step="6">
+    <div class="step-header" onclick="toggleCheck(6)">
+        <div class="step-checkbox" id="cb-6"></div>
+        <div class="step-label">Step A6 — Sync point before Phase B <span class="role-tag">Team lead</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(6)">Details</button>
+    </div>
+    <div class="step-details" id="details-6">
+        <p>Everyone must:</p>
+        <ul>
+            <li>See the repository on their machine with the same file list</li>
+            <li>Have a <code>git status</code> that is clean (<em>nothing to commit, working tree clean</em>)</li>
+            <li>Have made at least one successful push</li>
+        </ul>
+        <p>If a member is stuck, Phase B cannot start without them.</p>
+    </div>
+</div>
+
+<h2>Phase B — Splitting the code and first Pull Request <span class="duration">(35 min)</span></h2>
+
+<div class="banner banner-notion">
+    <strong>What we practise</strong>
+    The S2 runner.cpp was monolithic. We will split it into several files to make the code readable and maintainable, following the declaration/definition pattern provided in the starter. Each member works on their own branch, then proposes their changes via a Pull Request.
+</div>
+
+<div class="step" data-step="7">
+    <div class="step-header" onclick="toggleCheck(7)">
+        <div class="step-checkbox" id="cb-7"></div>
+        <div class="step-label">Step B1 — Gather everyone's runner.cpp <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(7)">Details</button>
+    </div>
+    <div class="step-details" id="details-7">
+        <p>Each member retrieves their <code>runner.cpp</code> from S2, either from their local disk or from Moodle &gt; CS.1109 &gt; S2 &gt; submission assignment (useful if you are on a school PC that may have been reset).</p>
+        <p>Each member shows their file to the group. The group picks ONE as the common base for the project. Choose on: the most complete, the most readable, or by drawing lots.</p>
+    </div>
+</div>
+
+<div class="step" data-step="8">
+    <div class="step-header" onclick="toggleCheck(8)">
+        <div class="step-checkbox" id="cb-8"></div>
+        <div class="step-label">Step B2 — Get the S3 starter (Score.h/Score.cpp) <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(8)">Details</button>
+    </div>
+    <div class="step-details" id="details-8">
+        <p>Download the S3 starter zip from Moodle. Unzip it and copy the folder <code>examples/split_pattern/</code> to the root of your group repository.</p>
+        <p>This folder contains <code>Score.h</code>and<code>Score.cpp</code> : a complete, commented example of the declaration/definition pattern. Read it carefully before starting to split. You are not required to integrate Score into your runner in S3 — it is just a model.</p>
+    </div>
+</div>
+
+<div class="step" data-step="9">
+    <div class="step-header" onclick="toggleCheck(9)">
+        <div class="step-checkbox" id="cb-9"></div>
+        <div class="step-label">Step B3 — Create the include/ and src/ folders <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(9)">Details</button>
+    </div>
+    <div class="step-details" id="details-9">
+        <p>At the repository root:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>mkdir -p include src</pre></div>
+        <p>Place the runner.cpp chosen in step B1 at the root (temporarily, we are going to split it).</p>
+    </div>
+</div>
+
+<div class="step" data-step="10">
+    <div class="step-header" onclick="toggleCheck(10)">
+        <div class="step-checkbox" id="cb-10"></div>
+        <div class="step-label">Step B4 — Share the work: 3 feature branches <span class="role-tag">Team lead</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(10)">Details</button>
+    </div>
+    <div class="step-details" id="details-10">
+        <p>Three work areas to share between members. Each creates their branch from an up-to-date main:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git pull
+git checkout -b feature/board       # Member 1
+git checkout -b feature/player      # Member 2
+git checkout -b feature/main-orch   # Member 3</pre></div>
+        <p>Each member works on THEIR branch, independently from the others, until step B7.</p>
+    </div>
+</div>
+
+<div class="step" data-step="11">
+    <div class="step-header" onclick="toggleCheck(11)">
+        <div class="step-checkbox" id="cb-11"></div>
+        <div class="step-label">Step B5 — Extract Board.h and Board.cpp <span class="role-tag">Member 1</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(11)">Details</button>
+    </div>
+    <div class="step-details" id="details-11">
+        <p>From branch <code>feature/board</code>, create <code>include/Board.h</code>and<code>src/Board.cpp</code>. Move into them:</p>
+        <ul>
+            <li>The <code>struct Position</code></li>
+            <li>The function <code>afficherEtat</code></li>
+        </ul>
+        <p>Expected structure of <code>Board.h</code> :</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><span class="kw">#ifndef</span> BOARD_H
+<span class="kw">#define</span> BOARD_H
+
+<span class="kw">#include</span> <span class="str">&lt;vector&gt;</span>
+
+<span class="kw">struct</span> <span class="type">Position</span> {
+    <span class="type">int</span> x;
+    <span class="type">int</span> y;
+};
+
+<span class="kw">void</span> <span class="fn">afficherEtat</span>(<span class="kw">const</span> <span class="type">Position</span>&amp; joueur,
+                  <span class="kw">const</span> std::vector&lt;<span class="type">Position</span>&gt;&amp; obstacles,
+                  <span class="type">int</span> score);
+
+<span class="kw">#endif</span></pre></div>
+        <p>In <code>Board.cpp</code> : <code>#include "Board.h"</code> then the body of <code>afficherEtat</code>.</p>
+    </div>
+</div>
+
+<div class="step" data-step="12">
+    <div class="step-header" onclick="toggleCheck(12)">
+        <div class="step-checkbox" id="cb-12"></div>
+        <div class="step-label">Step B6 — Extract Player.h and Player.cpp <span class="role-tag">Member 2</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(12)">Details</button>
+    </div>
+    <div class="step-details" id="details-12">
+        <p>From branch <code>feature/player</code>, create <code>include/Player.h</code>and<code>src/Player.cpp</code>. Move into them:</p>
+        <ul>
+            <li>The function <code>traiterCommande</code></li>
+            <li>The function <code>verifierCollision</code></li>
+        </ul>
+        <p>The <code>Player.h</code> must include <code>"Board.h"</code> to know the <code>struct Position</code>. Use include guards <code>#ifndef PLAYER_H</code>.</p>
+    </div>
+</div>
+
+<div class="step" data-step="13">
+    <div class="step-header" onclick="toggleCheck(13)">
+        <div class="step-checkbox" id="cb-13"></div>
+        <div class="step-label">Step B7 — Rewrite main.cpp as the orchestrator <span class="role-tag">Member 3</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(13)">Details</button>
+    </div>
+    <div class="step-details" id="details-13">
+        <p>From branch <code>feature/main-orch</code>, the task is to <b>extract the <code>main()</code> existing from the <code>runner.cpp</code> de S2</b> and place it in a new file <code>src/main.cpp</code>. The calls to the local functions (<code>afficherEtat</code>, <code>traiterCommande</code>, <code>verifierCollision</code>) are kept as-is, but we add at the top the <code>#include "Board.h"</code>and<code>#include "Player.h"</code> to find these functions in their new files. The <code>runner.cpp</code> file can then be deleted.</p><p>Expected content in <code>src/main.cpp</code> :</p>
+        <ul>
+            <li>The includes <code>"Board.h"</code>and<code>"Player.h"</code></li>
+            <li>The start menu</li>
+            <li>The initialisation of the game state</li>
+            <li>The main loop that calls <code>afficherEtat</code>, <code>traiterCommande</code>, <code>verifierCollision</code></li>
+            <li>The display of the final score</li>
+        </ul>
+        <p>Also update the <code>CMakeLists.txt</code> to compile the 3 sources:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>add_executable(runner
+    src/main.cpp
+    src/Board.cpp
+    src/Player.cpp)
+
+target_include_directories(runner PRIVATE include)</pre></div>
+    </div>
+</div>
+
+<div class="step" data-step="14">
+    <div class="step-header" onclick="toggleCheck(14)">
+        <div class="step-checkbox" id="cb-14"></div>
+        <div class="step-label">Step B8 — Commit, push and open the PRs <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(14)">Details</button>
+    </div>
+    <div class="step-details" id="details-14">
+        <p>Each member commits their work on their branch, then pushes it:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git add .
+git commit -m "Extrait &lt;module&gt; dans include/ et src/"
+git push -u origin feature/&lt;nom&gt;</pre></div>
+        <p>On github.com, GitHub then offers a <b>Compare &amp; pull request</b>. button. Click it, write a title and a brief description, then create the PR towards <code>main</code>.</p>
+    </div>
+</div>
+
+<div class="step" data-step="15">
+    <div class="step-header" onclick="toggleCheck(15)">
+        <div class="step-checkbox" id="cb-15"></div>
+        <div class="step-label">Step B9 — Cross-review within the group <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(15)">Details</button>
+    </div>
+    <div class="step-details" id="details-15">
+        <p>Each person opens another member's PR, reads the changed files (Files changed tab), comments if needed, then approves ( <b>Review changes &gt; Approve</b>).</p>
+        <p>Teaching goal: see the review mechanics, not do a perfect review. A short remark is enough ("OK for me", "nicely readable").</p>
+    </div>
+</div>
+
+<div class="step" data-step="16">
+    <div class="step-header" onclick="toggleCheck(16)">
+        <div class="step-checkbox" id="cb-16"></div>
+        <div class="step-label">Step B10 — Merge the PRs into main <span class="role-tag">Team lead</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(16)">Details</button>
+    </div>
+    <div class="step-details" id="details-16">
+        <p>Merge the PRs one by one into main via the <b>Merge pull request</b> button on github.com. Recommended order: Board first (nothing depends on it), Player next (depends on Board), Main last.</p>
+        <p>After each merge, all members sync their local main:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git checkout main
+git pull</pre></div>
+    </div>
+</div>
+
+<h2>Phase C — Engineered conflict and resolution <span class="duration">(15 min)</span></h2>
+
+<div class="banner banner-notion">
+    <strong>What we practise</strong>
+    Deliberately create a merge conflict on main.cpp between two members, then resolve it with CLion's built-in tool. The goal is to go through the experience once in a controlled setting, so you don't panic when it happens for real later.
+</div>
+
+<div class="step" data-step="17">
+    <div class="step-header" onclick="toggleCheck(17)">
+        <div class="step-checkbox" id="cb-17"></div>
+        <div class="step-label">Step C1 — Two members each create a branch <span class="role-tag">Members 1 and 2</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(17)">Details</button>
+    </div>
+    <div class="step-details" id="details-17">
+        <p>From an up-to-date main, each of the two members creates a different branch:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git checkout main
+git pull
+git checkout -b conflit/membre1     # Member 1
+git checkout -b conflit/membre2     # Member 2</pre></div>
+    </div>
+</div>
+
+<div class="step" data-step="18">
+    <div class="step-header" onclick="toggleCheck(18)">
+        <div class="step-checkbox" id="cb-18"></div>
+        <div class="step-label">Step C2 — Each edits THE SAME line of main.cpp differently <span class="role-tag">Members 1 and 2</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(18)">Details</button>
+    </div>
+    <div class="step-details" id="details-18">
+        <p>Locate in <code>src/main.cpp</code> the line that prints the game title at startup. For example:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>std::cout &lt;&lt; <span class="str">"Runner CS.1109"</span> &lt;&lt; std::endl;</pre></div>
+        <p><b>Member 1</b> replaces the string with <code>"=== RUNNER v1.0 ==="</code> and commits:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git add src/main.cpp
+git commit -m "Titre : ajoute la version v1.0"
+git push -u origin conflit/membre1</pre></div>
+        <p><b>Member 2</b> replaces the same line with <code>"~~~ Le Runner de la victoire ~~~"</code> and commits:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git add src/main.cpp
+git commit -m "Titre : ajoute un slogan"
+git push -u origin conflit/membre2</pre></div>
+    </div>
+</div>
+
+<div class="step" data-step="19">
+    <div class="step-header" onclick="toggleCheck(19)">
+        <div class="step-checkbox" id="cb-19"></div>
+        <div class="step-label">Step C3 — Merge Member 1's PR first <span class="role-tag">Team lead</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(19)">Details</button>
+    </div>
+    <div class="step-details" id="details-19">
+        <p>On github.com, open the PR of <code>conflit/membre1</code> into main. GitHub shows "This branch has no conflicts with the base branch" — normal, Member 2 has not merged yet. Click <b>Merge pull request</b>.</p>
+        <p>At this point, <code>main</code> contains Member 1's version.</p>
+    </div>
+</div>
+
+<div class="step" data-step="20">
+    <div class="step-header" onclick="toggleCheck(20)">
+        <div class="step-checkbox" id="cb-20"></div>
+        <div class="step-label">Step C4 — Member 2 attempts the merge and sees the conflict <span class="role-tag">Member 2</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(20)">Details</button>
+    </div>
+    <div class="step-details" id="details-20">
+        <p>Member 2 opens their PR of <code>conflit/membre2</code> into main. GitHub shows: <b>This branch has conflicts that must be resolved</b>.</p>
+        <p>That is expected, that is the point. We will resolve it locally with CLion.</p>
+        <p>Member 2, in their terminal, on their branch:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git checkout conflit/membre2
+git pull origin main</pre></div>
+        <p>Git shows: <em>CONFLICT (content): Merge conflict in src/main.cpp</em>. The command merged what it could and left the file in conflict.</p>
+    </div>
+</div>
+
+<div class="step" data-step="21">
+    <div class="step-header" onclick="toggleCheck(21)">
+        <div class="step-checkbox" id="cb-21"></div>
+        <div class="step-label">Step C5 — Resolve with CLion's built-in tool <span class="role-tag">Member 2</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(21)">Details</button>
+    </div>
+    <div class="step-details" id="details-21">
+        <p>CLion automatically detects the conflict and shows a <b>Merge Conflicts</b> window with the list of affected files (here just <code>src/main.cpp</code>).</p>
+        <p>Click <b>Merge...</b> next to the file. The 3-pane tool opens:</p>
+        <ul>
+            <li>Left: the local version (your branch, <code>conflit/membre2</code>)</li>
+            <li>Right: the remote version (<code>main</code> with Member 1's changes)</li>
+            <li>Centre: the result that will be committed</li>
+        </ul>
+        <p>For each highlighted conflict zone: click <b>&gt;&gt;</b> ou <b>&lt;&lt;</b> to take one side's version, or edit the centre pane directly to combine both versions (e.g. keep both titles one after the other).</p>
+        <p>Click <b>Apply</b> once all zones are resolved.</p>
+        <p>Alternatives to know (not needed in the session):</p>
+        <ul>
+            <li><b>WinMerge</b> : a versatile external tool, useful beyond Git to compare 2 files</li>
+            <li><b>Éditeur GitHub en ligne</b> : the "Resolve conflicts" button on the PR opens a 1-pane editor where you can manually remove the markers <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code></li>
+            <li><b>Manual editing in a text editor</b> : to understand what Git does internally, but impractical in production</li>
+        </ul>
+    </div>
+</div>
+
+<div class="step" data-step="22">
+    <div class="step-header" onclick="toggleCheck(22)">
+        <div class="step-checkbox" id="cb-22"></div>
+        <div class="step-label">Step C6 — Resolution commit and push <span class="role-tag">Member 2</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(22)">Details</button>
+    </div>
+    <div class="step-details" id="details-22">
+        <p>Once the file is resolved:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git add src/main.cpp
+git commit -m "Conflict resolution on the title du jeu"
+git push</pre></div>
+        <p>On github.com, the PR turns green and can be merged.</p>
+    </div>
+</div>
+
+<div class="step" data-step="23">
+    <div class="step-header" onclick="toggleCheck(23)">
+        <div class="step-checkbox" id="cb-23"></div>
+        <div class="step-label">Step C7 — Merge the PR and final sync <span class="role-tag">Team lead</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(23)">Details</button>
+    </div>
+    <div class="step-details" id="details-23">
+        <p>Merge the PR on github.com. Then all members:</p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>git checkout main
+git pull</pre></div>
+        <p>The history must now contain a clearly identifiable "Conflict resolution..." commit.</p>
+    </div>
+</div>
+
+<h2>Phase D — Trello board <span class="duration">(5 min in class + homework)</span></h2>
+
+<div class="banner banner-notion">
+    <strong>What we practise</strong>
+    The Trello board is introduced in the lecture. Fully structuring the board is homework between S3 and S4.
+</div>
+
+<div class="step" data-step="24">
+    <div class="step-header" onclick="toggleCheck(24)">
+        <div class="step-checkbox" id="cb-24"></div>
+        <div class="step-label">Step D1 — Create the group Trello board <span class="role-tag">Team lead</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(24)">Details</button>
+    </div>
+    <div class="step-details" id="details-24">
+        <p>On trello.com, create a free account if needed. Create a board under the group name. Add the standard columns:</p>
+        <ul>
+            <li><b>Backlog</b> : ideas, future tasks not yet ready</li>
+            <li><b>À faire</b> : tasks ready to start</li>
+            <li><b>En cours</b> : tasks currently in progress</li>
+            <li><b>Fait</b> : completed tasks</li>
+        </ul>
+        <p>Invite each group member to the board.</p>
+    </div>
+</div>
+
+<div class="step" data-step="25">
+    <div class="step-header" onclick="toggleCheck(25)">
+        <div class="step-checkbox" id="cb-25"></div>
+        <div class="step-label">Step D2 — Minimum cards to create for S4 <span class="role-tag">Everyone</span></div>
+        <button class="step-toggle" onclick="event.stopPropagation(); toggleDetails(25)">Details</button>
+    </div>
+    <div class="step-details" id="details-25">
+        <p>The board must contain at least <b>5 cards</b> spread across Backlog, To do, In progress for S4. To be done by S4 (homework). Card ideas:</p>
+        <ul>
+            <li>Integrate Raylib via CMake FetchContent</li>
+            <li>Open a 1024×576 window with Raylib</li>
+            <li>Replace the console display with the Raylib rendering of the player</li>
+            <li>Draw the obstacles with Raylib</li>
+            <li>Adapt the game loop to Raylib's 60 fps</li>
+            <li>Clean up the unused includes inherited from S2</li>
+            <li>Add a "Bug" template card for S6</li>
+            <li>Write a project README.md</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Recap — By the end of the session</h2>
+
+<ul class="checklist-final">
+    <li>Working group repository with all members as collaborators</li>
+    <li>Each member has made at least one commit and one successful push</li>
+    <li>Readable history: clear commit messages, one commit per task</li>
+    <li>Code split: include/Board.h, include/Player.h, src/Board.cpp, src/Player.cpp, src/main.cpp</li>
+    <li>CMakeLists.txt updated to compile the new files</li>
+    <li>examples/split_pattern/ kept in the repository for reference</li>
+    <li>One PR merged per member (at least 3 PRs in total)</li>
+    <li>One conflict resolved with the CLion tool, traced in a dedicated commit</li>
+    <li>Trello board created with the 4 columns and all members invited</li>
+</ul>
+
+<div class="banner banner-info">
+    <strong>Homework for S4</strong>
+    Structure the Trello board with at least 5 cards (see Step D2). Each member must be able to compile the project on their machine without trouble by S4. S4 will introduce Raylib and windowed graphics rendering.
+</div>
+
+<div class="footer-actions">
+    <button class="reset-btn" onclick="resetProgress()">Reset progress</button>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'cs1109_s3_progress_en';
+
+function loadProgress() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            const checked = JSON.parse(saved);
+            checked.forEach(id => {
+                const cb = document.getElementById('cb-' + id);
+                const step = document.querySelector(`[data-step="${id}"]`);
+                if (cb && step) {
+                    cb.classList.add('checked');
+                    step.classList.add('checked');
+                }
+            });
+        }
+    } catch (e) {}
+    updateProgress();
+}
+
+function saveProgress() {
+    const checked = [];
+    document.querySelectorAll('.step-checkbox.checked').forEach(cb => {
+        checked.push(cb.id.replace('cb-', ''));
+    });
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
+    } catch (e) {}
+}
+
+function toggleCheck(id) {
+    const cb = document.getElementById('cb-' + id);
+    const step = document.querySelector(`[data-step="${id}"]`);
+    cb.classList.toggle('checked');
+    step.classList.toggle('checked');
+    saveProgress();
+    updateProgress();
+}
+
+function toggleDetails(id) {
+    const details = document.getElementById('details-' + id);
+    if (details) details.classList.toggle('open');
+}
+
+function updateProgress() {
+    const total = document.querySelectorAll('.step').length;
+    const checked = document.querySelectorAll('.step-checkbox.checked').length;
+    document.getElementById('progress-current').textContent = checked;
+    document.getElementById('progress-total').textContent = total;
+    const percent = total > 0 ? (checked / total) * 100 : 0;
+    document.getElementById('progress-fill').style.width = percent + '%';
+}
+
+function copyCode(btn) {
+    const pre = btn.parentElement.querySelector('pre');
+    const text = pre.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add('copied');
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.textContent = 'Copy';
+        }, 1500);
+    });
+}
+
+function resetProgress() {
+    if (confirm('Really reset everything?')) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        document.querySelectorAll('.step-checkbox.checked').forEach(cb => cb.classList.remove('checked'));
+        document.querySelectorAll('.step.checked').forEach(s => s.classList.remove('checked'));
+        updateProgress();
+    }
+}
+
+loadProgress();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+/* ============================================================
+   丽泽 — 上传中心（upload.html）
+   复用 styles.css 的变量与基础组件
+   ============================================================ */
+
+.upload-page main {
+  max-width: 900px;
+}
+
+.upload-page .hero {
+  display: block;
+  padding: clamp(32px, 5vw, 56px) 0 clamp(22px, 3vw, 32px);
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+.upload-page .hero h1 {
+  max-width: 22ch;
+}
+
+.upload-page .back-home {
+  margin-left: auto;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.upload-page .lang-switch {
+  margin-left: 0;
+}
+
+.upload-panel {
+  padding: clamp(18px, 3vw, 28px);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 20px 44px -34px rgba(32, 38, 31, .5);
+}
+
+/* ---------- 表单 ---------- */
+
+.upload-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 16px;
+  align-items: start;
+}
+
+.upload-form .field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+
+.upload-form .field > span {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.upload-form .field select,
+.upload-form .field input {
+  width: 100%;
+  height: 42px;
+  min-width: 0;
+  padding: 0 34px 0 12px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.upload-form .field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 18px, calc(100% - 11px) 18px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.upload-form .field input {
+  padding-right: 12px;
+}
+
+.upload-form .field select:hover,
+.upload-form .field input:hover {
+  border-color: var(--line-2);
+}
+
+.upload-form .field select:focus,
+.upload-form .field input:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(174, 84, 51, .11);
+}
+
+/* ---------- 拖拽区 ---------- */
+
+.dropzone {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--ink-soft);
+  background:
+    radial-gradient(420px 140px at 50% 0%, rgba(43, 91, 72, .06), transparent 70%),
+    var(--card);
+  border: 1.5px dashed var(--line-2);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible,
+.dropzone.dragover {
+  border-color: var(--accent-2);
+  background:
+    radial-gradient(420px 140px at 50% 0%, rgba(174, 84, 51, .08), transparent 70%),
+    var(--accent-soft);
+  outline: none;
+}
+
+.dropzone.dragover { transform: scale(1.005); }
+
+.dropzone svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dropzone-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.dropzone-hint {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ---------- 队列 ---------- */
+
+.upload-queue {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upload-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(32, 38, 31, .04);
+}
+
+.upload-thumb,
+.upload-ext {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-2);
+}
+
+.upload-thumb {
+  object-fit: cover;
+  display: block;
+}
+
+.upload-ext {
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+
+.upload-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.upload-item-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-item-meta {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.upload-item-status {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.upload-item-status.uploading { color: var(--blue); }
+.upload-item-status.done { color: var(--green); }
+.upload-item-status.error { color: var(--accent); }
+
+.upload-item-remove {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.upload-item-remove:hover { background: var(--paper-2); border-color: var(--line); }
+
+.upload-empty {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- 操作区 ---------- */
+
+.upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.upload-actions .btn-primary:disabled,
+.upload-actions .btn-ghost:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.upload-actions .btn-ghost { height: 40px; padding: 0 16px; }
+
+.upload-status {
+  margin: 14px 0 0;
+  min-height: 1.4em;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.upload-status.ok { color: var(--green); }
+.upload-status.error { color: var(--accent); }
+
+.upload-page .foot {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+  .upload-page main { padding: 0 16px 54px; }
+  .upload-page .topbar { gap: 10px; }
+  .upload-page .back-home { order: 2; margin-left: auto; }
+  .upload-page .lang-switch { order: 3; margin-left: 0; }
+  .upload-form { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dropzone { padding: 30px 16px; }
+  .upload-item { gap: 10px; }
+}
+
+@media (max-width: 520px) {
+  .upload-form { grid-template-columns: 1fr; }
+  .upload-item { flex-wrap: wrap; }
+  .upload-item-main { flex-basis: calc(100% - 70px); }
+  .upload-actions .btn-primary,
+  .upload-actions .btn-ghost { flex: 1 1 auto; }
+}

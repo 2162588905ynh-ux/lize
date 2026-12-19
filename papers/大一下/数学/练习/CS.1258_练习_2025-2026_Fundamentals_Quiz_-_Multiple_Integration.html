@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentals Quiz - Multiple Integration — CS.1258</title>
+<style>
+  :root { --ink:#23281f; --muted:#6b6a5d; --line:#e2dcc9; --paper:#f6f2e6; --green:#1d4d3b; --red:#b23a2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, "Noto Serif SC", "Songti SC", serif; color:var(--ink); background:var(--paper); line-height:1.65; }
+  header { padding:28px 22px 18px; border-bottom:1px solid var(--line); background:#fbf9f2; }
+  main { max-width: 860px; margin:0 auto; padding: 20px 22px 60px; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0; position:sticky; top:0; background:var(--paper); padding:8px 0; z-index:2; }
+  button { font:inherit; padding:6px 14px; border:1px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer; }
+  button:hover { background:var(--green); color:#fff; }
+  .score { margin-left:auto; color:var(--muted); font-size:14px; }
+  .q { background:#fffdf7; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0; }
+  .qh { display:flex; gap:10px; }
+  .qn { color:var(--green); font-weight:bold; }
+  .opts { margin-top:10px; display:grid; gap:6px; }
+  .opt { display:flex; gap:8px; align-items:flex-start; padding:6px 8px; border-radius:6px; cursor:pointer; }
+  .opt:hover { background:#f4efe0; }
+  .opt input { margin-top:5px; }
+  .opt .lab { color:var(--muted); min-width:18px; }
+  .opt.correct { background:#e9f3ea; }
+  .opt.wrong { background:#f9e7e4; }
+  .opt.reveal { outline:1px solid #79a887; }
+  .ans { margin-top:10px; color:var(--green); font-size:14px; }
+  .ok { color:var(--green); font-weight:bold; }
+  .no { color:var(--red); font-weight:bold; }
+  footer { color:var(--muted); font-size:12px; margin-top:24px; border-top:1px solid var(--line); padding-top:10px; }
+  @media print { .bar, button { display:none; } body { background:#fff; } .q { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fundamentals Quiz - Multiple Integration</h1>
+  <div class="meta">CS.1258 · 2025-2026 · Moodle 测验题库汇编 · 共 10 题（单选）</div>
+</header>
+<main>
+  <div class="bar">
+    <button id="reveal">显示全部答案</button>
+    <button id="reset">重新开始</button>
+    <span class="score" id="score">已答 0 / 10</span>
+  </div>
+  <div id="quiz">
+    <section class="q" data-i="0">
+      <div class="qh"><span class="qn">1</span><span class="qtext">x \in [a,b] and y \in [c,d] we have \iint \dfrac{1}{x} \dfrac{1}{y^2} \, dx \, dy = \dots ?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q0" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\left(\ln(b) - \ln(a) \right) \left(-2\dfrac{1}{d^3} + 2\dfrac{1}{c^3} \right)</span></label>
+<label class="opt"><input type="radio" name="q0" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">\left(\ln(b) - \ln(a) \right) \left( \ln(d^2) - \ln(c^2) \right)</span></label>
+<label class="opt"><input type="radio" name="q0" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">\left(\ln(b) - \ln(a) \right) \left(\dfrac{1}{c} - \dfrac{1}{d} \right)</span></label>
+<label class="opt"><input type="radio" name="q0" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">\left(\ln(b) - \ln(a) \right) \left( d^{-3} - c^{-3} \right)</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. \left(\ln(b) - \ln(a) \right) \left(\dfrac{1}{c} - \dfrac{1}{d} \right)</div>
+    </section>
+
+    <section class="q" data-i="1">
+      <div class="qh"><span class="qn">2</span><span class="qtext">What is the following integral \int_V dV where V is the red volume defined below?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q1" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">2 \pi R h</span></label>
+<label class="opt"><input type="radio" name="q1" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">\pi R^2 h</span></label>
+<label class="opt"><input type="radio" name="q1" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\dfrac{4}{3} \pi R^3 h</span></label>
+<label class="opt"><input type="radio" name="q1" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">2 \pi R^2 h</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. \pi R^2 h</div>
+    </section>
+
+    <section class="q" data-i="2">
+      <div class="qh"><span class="qn">3</span><span class="qtext">What is the following integral \int_L dl where L is red the line defined below:</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q2" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">x</span></label>
+<label class="opt"><input type="radio" name="q2" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">L</span></label>
+<label class="opt"><input type="radio" name="q2" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">1</span></label>
+<label class="opt"><input type="radio" name="q2" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">2</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. 2</div>
+    </section>
+
+    <section class="q" data-i="3">
+      <div class="qh"><span class="qn">4</span><span class="qtext">\iint x e^y \, dx \, dy = \dots for x \in [a,b] and y \in [c,d]</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q3" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\left(\dfrac{a^2}{2} - \dfrac{b^2}{2} \right) \left( e^c - e^d \right)</span></label>
+<label class="opt"><input type="radio" name="q3" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">\left(\dfrac{d^2}{2} - \dfrac{c^2}{2} \right) \left( e^b - e^a \right)</span></label>
+<label class="opt"><input type="radio" name="q3" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\left(\dfrac{c^2}{2} - \dfrac{d^2}{2} \right) \left( e^a - e^b \right)</span></label>
+<label class="opt"><input type="radio" name="q3" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">\left(\dfrac{b^2}{2} - \dfrac{a^2}{2} \right) \left( e^d - e^c \right)</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. \left(\dfrac{b^2}{2} - \dfrac{a^2}{2} \right) \left( e^d - e^c \right)</div>
+    </section>
+
+    <section class="q" data-i="4">
+      <div class="qh"><span class="qn">5</span><span class="qtext">What is the following integral \int_S dS where S is the red surface defined below?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q4" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">2 \pi R^2 h</span></label>
+<label class="opt"><input type="radio" name="q4" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">2 \pi R h</span></label>
+<label class="opt"><input type="radio" name="q4" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\dfrac{4}{3} \pi R^3 h</span></label>
+<label class="opt"><input type="radio" name="q4" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">\pi R^2 h</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. 2 \pi R h</div>
+    </section>
+
+    <section class="q" data-i="5">
+      <div class="qh"><span class="qn">6</span><span class="qtext">What is the following integral \int_S dS where S is the red surface defined below and dS = dy\, dz :</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q5" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">2</span></label>
+<label class="opt"><input type="radio" name="q5" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">zy</span></label>
+<label class="opt"><input type="radio" name="q5" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">S</span></label>
+<label class="opt"><input type="radio" name="q5" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">4</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. 4</div>
+    </section>
+
+    <section class="q" data-i="6">
+      <div class="qh"><span class="qn">7</span><span class="qtext">x \in [a,b] and y \in [c,d] we have \iint \cos(x) y^2 \, dx \, dy = \dots ?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q6" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\left(-\sin(b) + \sin(a) \right) \left( \dfrac{d^3}{3} - \dfrac{c^3}{3} \right)</span></label>
+<label class="opt"><input type="radio" name="q6" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">\left(\cos(a) - \cos(b) \right) \left( \dfrac{c^3}{3} - \dfrac{d^3}{3} \right)</span></label>
+<label class="opt"><input type="radio" name="q6" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">\left(\sin(b) - \sin(a) \right) \left( \dfrac{d^3}{3} - \dfrac{c^3}{3} \right)</span></label>
+<label class="opt"><input type="radio" name="q6" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">\left(-\sin(a) + \sin(b) \right) \left( \dfrac{c^3}{3} - \dfrac{d^3}{3} \right)</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. \left(\sin(b) - \sin(a) \right) \left( \dfrac{d^3}{3} - \dfrac{c^3}{3} \right)</div>
+    </section>
+
+    <section class="q" data-i="7">
+      <div class="qh"><span class="qn">8</span><span class="qtext">What is the following integral \int_{S_t} dS where S_t is the top surface defined below?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q7" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\pi R^2 h</span></label>
+<label class="opt"><input type="radio" name="q7" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">\pi R^2</span></label>
+<label class="opt"><input type="radio" name="q7" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">2 \pi R^2</span></label>
+<label class="opt"><input type="radio" name="q7" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">2 \pi R</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. \pi R^2</div>
+    </section>
+
+    <section class="q" data-i="8">
+      <div class="qh"><span class="qn">9</span><span class="qtext">What is the following integral \int_S dS where S is the red surface defined below and dS = dx\, dy :</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q8" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">4</span></label>
+<label class="opt"><input type="radio" name="q8" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">S</span></label>
+<label class="opt"><input type="radio" name="q8" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">2</span></label>
+<label class="opt"><input type="radio" name="q8" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">xy</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. 4</div>
+    </section>
+
+    <section class="q" data-i="9">
+      <div class="qh"><span class="qn">10</span><span class="qtext">What is the following integral \int_L dz where L is the red line defined below:</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q9" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">2</span></label>
+<label class="opt"><input type="radio" name="q9" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">L</span></label>
+<label class="opt"><input type="radio" name="q9" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">1</span></label>
+<label class="opt"><input type="radio" name="q9" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">z</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. 2</div>
+    </section>
+  </div>
+  <footer>
+    说明：题目与正确答案来自你 Moodle 账号中已完成的测验回顾记录，跨多次尝试去重汇总；可能不是完整题库。
+    同一道题在不同尝试中选项顺序可能不同，这里保留首次出现的版本。
+  </footer>
+</main>
+<script>
+(function(){
+  const qs = Array.from(document.querySelectorAll('.q'));
+  let answered = 0, correct = 0;
+  const score = document.getElementById('score');
+  function update(){
+    document.getElementById('score').textContent = '已答 ' + answered + ' / 10' + (answered ? ' · 正确 ' + correct : '');
+  }
+  qs.forEach(function(sec){
+    const ans = sec.querySelector('.ans');
+    sec.querySelectorAll('input[type=radio]').forEach(function(inp){
+      inp.addEventListener('change', function(){
+        if (sec.dataset.done) return;
+        sec.dataset.done = '1';
+        const right = inp.dataset.correct === '1';
+        answered++; if (right) correct++;
+        sec.querySelectorAll('.opt').forEach(function(l){ if (l.querySelector('input').dataset.correct === '1') l.classList.add('reveal'); });
+        inp.closest('.opt').classList.add(right ? 'correct' : 'wrong');
+        ans.hidden = false;
+        update();
+      });
+    });
+  });
+  document.getElementById('reveal').addEventListener('click', function(){
+    qs.forEach(function(sec){
+      sec.querySelector('.ans').hidden = false;
+      sec.querySelectorAll('.opt').forEach(function(l){ if (l.querySelector('input').dataset.correct === '1') l.classList.add('correct'); });
+      if (!sec.dataset.done) { sec.dataset.done = '1'; }
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    qs.forEach(function(sec){
+      delete sec.dataset.done;
+      sec.querySelectorAll('input').forEach(function(i){ i.checked = false; });
+      sec.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('correct','wrong','reveal'); });
+      sec.querySelector('.ans').hidden = true;
+    });
+    update();
+  });
+})();
+</script>
+</body>
+</html>

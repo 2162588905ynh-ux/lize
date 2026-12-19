@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Quiz - Modeling with first order ODEs [Badge Xatu] — CS.1258</title>
+<style>
+  :root { --ink:#23281f; --muted:#6b6a5d; --line:#e2dcc9; --paper:#f6f2e6; --green:#1d4d3b; --red:#b23a2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, "Noto Serif SC", "Songti SC", serif; color:var(--ink); background:var(--paper); line-height:1.65; }
+  header { padding:28px 22px 18px; border-bottom:1px solid var(--line); background:#fbf9f2; }
+  main { max-width: 860px; margin:0 auto; padding: 20px 22px 60px; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0; position:sticky; top:0; background:var(--paper); padding:8px 0; z-index:2; }
+  button { font:inherit; padding:6px 14px; border:1px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer; }
+  button:hover { background:var(--green); color:#fff; }
+  .score { margin-left:auto; color:var(--muted); font-size:14px; }
+  .q { background:#fffdf7; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0; }
+  .qh { display:flex; gap:10px; }
+  .qn { color:var(--green); font-weight:bold; }
+  .opts { margin-top:10px; display:grid; gap:6px; }
+  .opt { display:flex; gap:8px; align-items:flex-start; padding:6px 8px; border-radius:6px; cursor:pointer; }
+  .opt:hover { background:#f4efe0; }
+  .opt input { margin-top:5px; }
+  .opt .lab { color:var(--muted); min-width:18px; }
+  .opt.correct { background:#e9f3ea; }
+  .opt.wrong { background:#f9e7e4; }
+  .opt.reveal { outline:1px solid #79a887; }
+  .ans { margin-top:10px; color:var(--green); font-size:14px; }
+  .ok { color:var(--green); font-weight:bold; }
+  .no { color:var(--red); font-weight:bold; }
+  footer { color:var(--muted); font-size:12px; margin-top:24px; border-top:1px solid var(--line); padding-top:10px; }
+  @media print { .bar, button { display:none; } body { background:#fff; } .q { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Training Quiz - Modeling with first order ODEs [Badge Xatu]</h1>
+  <div class="meta">CS.1258 · 2025-2026 · Moodle 测验题库汇编 · 共 13 题（单选）</div>
+</header>
+<main>
+  <div class="bar">
+    <button id="reveal">显示全部答案</button>
+    <button id="reset">重新开始</button>
+    <span class="score" id="score">已答 0 / 13</span>
+  </div>
+  <div id="quiz">
+    <section class="q" data-i="0">
+      <div class="qh"><span class="qn">1</span><span class="qtext">Given the following ordinary differential equation:<br> \frac{dy}{dt} = -ky <br> Where k &gt;0 . Which of the following phrases corresponds to this ODE?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q0" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The rate of change of the quantity is proportional to the square of its current value.</span></label>
+<label class="opt"><input type="radio" name="q0" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The rate of change of the quantity is constant.</span></label>
+<label class="opt"><input type="radio" name="q0" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">The rate of change of the quantity is proportional to its current value, with a negative constant.</span></label>
+<label class="opt"><input type="radio" name="q0" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The rate of change of the quantity is inversely proportional to its current value.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. The rate of change of the quantity is proportional to its current value, with a negative constant.</div>
+    </section>
+
+    <section class="q" data-i="1">
+      <div class="qh"><span class="qn">2</span><span class="qtext">In a population  N , the number of infected individuals  I(t) grows at a rate proportional to the product of the infected and uninfected populations. Which differential equation models the spread of infection?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q1" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\dfrac{dI}{dt} = kI</span></label>
+<label class="opt"><input type="radio" name="q1" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">\dfrac{dI}{dt} = kI(N - I)</span></label>
+<label class="opt"><input type="radio" name="q1" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\dfrac{dI}{dt} = k(N - I)</span></label>
+<label class="opt"><input type="radio" name="q1" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">\dfrac{dI}{dt} = kI^2</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. \dfrac{dI}{dt} = kI(N - I)</div>
+    </section>
+
+    <section class="q" data-i="2">
+      <div class="qh"><span class="qn">3</span><span class="qtext">A sample of a radioactive substance decays over time, and its rate of decay is proportional to the amount of substance remaining. If N(t) represents the amount of substance at time t , which of the following differential equations correctly models this situation? (take k to be a positive constant)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q2" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\frac{dN}{dt} = -k</span></label>
+<label class="opt"><input type="radio" name="q2" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">\frac{dN}{dt} = -kN^2</span></label>
+<label class="opt"><input type="radio" name="q2" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\frac{dN}{dt} = kN</span></label>
+<label class="opt"><input type="radio" name="q2" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">\frac{dN}{dt} = -kN</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. \frac{dN}{dt} = -kN</div>
+    </section>
+
+    <section class="q" data-i="3">
+      <div class="qh"><span class="qn">4</span><span class="qtext">A population grows at a rate proportional to its current size. Which of the following is the correct differential equation?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q3" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\dfrac{dP}{dt} =k</span></label>
+<label class="opt"><input type="radio" name="q3" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">\dfrac{dP}{dt} = \dfrac{k}{P}</span></label>
+<label class="opt"><input type="radio" name="q3" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\dfrac{dP}{dt} = kP^2</span></label>
+<label class="opt"><input type="radio" name="q3" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">\dfrac{dP}{dt} =kP</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. \dfrac{dP}{dt} =kP</div>
+    </section>
+
+    <section class="q" data-i="4">
+      <div class="qh"><span class="qn">5</span><span class="qtext">The rate at which a hot object cools is proportional to the difference between its temperature and the surrounding temperature  T_s ​ . Which differential equation models this situation?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q4" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\frac{dT}{dt} = k T_s - T</span></label>
+<label class="opt"><input type="radio" name="q4" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">\frac{dT}{dt} = -k(T - T_s)</span></label>
+<label class="opt"><input type="radio" name="q4" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\frac{dT}{dt} = -k(T + T_s)</span></label>
+<label class="opt"><input type="radio" name="q4" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">\frac{dT}{dt} = kT</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. \frac{dT}{dt} = -k(T - T_s)</div>
+    </section>
+
+    <section class="q" data-i="5">
+      <div class="qh"><span class="qn">6</span><span class="qtext">Given the following ordinary differential equation:<br> \frac{dT}{dt} = -k(T - T_a) <br> Where T(t) represents the temperature of an object at time t , T_a is the ambient temperature, and k&gt;0 is the cooling constant. Which of the following phrases corresponds to this ODE?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q5" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The object's temperature decreases at a constant rate.</span></label>
+<label class="opt"><input type="radio" name="q5" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The rate of change of the object's temperature is constant.</span></label>
+<label class="opt"><input type="radio" name="q5" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The object's temperature increases exponentially over time.</span></label>
+<label class="opt"><input type="radio" name="q5" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">The rate of change of the object's temperature is proportional to the difference between its temperature and the ambient temperature.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. The rate of change of the object's temperature is proportional to the difference between its temperature and the ambient temperature.</div>
+    </section>
+
+    <section class="q" data-i="6">
+      <div class="qh"><span class="qn">7</span><span class="qtext">Given the following ordinary differential equation:<br> \frac{dA}{dt} = -kA^2 <br> Where A(t) represents the amount of reactant at time t , and k&gt;0 is the rate constant. Which of the following phrases corresponds to this ODE?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q6" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The rate of reaction is independent of the concentration of the reactant.</span></label>
+<label class="opt"><input type="radio" name="q6" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The concentration of the reactant increases exponentially with time.</span></label>
+<label class="opt"><input type="radio" name="q6" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The rate of change of the reactant is proportional to the concentration of the reactant.</span></label>
+<label class="opt"><input type="radio" name="q6" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">The rate of change of the reactant is proportional to the square of the concentration of the reactant.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. The rate of change of the reactant is proportional to the square of the concentration of the reactant.</div>
+    </section>
+
+    <section class="q" data-i="7">
+      <div class="qh"><span class="qn">8</span><span class="qtext">A population of bacteria grows at a rate proportional to its current size. If P(t) represents the population at time t , which of the following differential equations correctly models this situation?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q7" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">\frac{dP}{dt} = kP</span></label>
+<label class="opt"><input type="radio" name="q7" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">\frac{dP}{dt} = kP^2</span></label>
+<label class="opt"><input type="radio" name="q7" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\frac{dP}{dt} = kP - t</span></label>
+<label class="opt"><input type="radio" name="q7" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">\frac{dP}{dt} = k</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. \frac{dP}{dt} = kP</div>
+    </section>
+
+    <section class="q" data-i="8">
+      <div class="qh"><span class="qn">9</span><span class="qtext">The rate of change of the concentration of a reactant  C(t) is proportional to the square of the concentration. Which differential equation represents this reaction?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q8" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\dfrac{dC}{dt} = k\dfrac{1}{C^2}</span></label>
+<label class="opt"><input type="radio" name="q8" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">\dfrac{dC}{dt} = -kC^3</span></label>
+<label class="opt"><input type="radio" name="q8" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\dfrac{dC}{dt} = -kC</span></label>
+<label class="opt"><input type="radio" name="q8" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">\dfrac{dC}{dt} = -kC^2</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. \dfrac{dC}{dt} = -kC^2</div>
+    </section>
+
+    <section class="q" data-i="9">
+      <div class="qh"><span class="qn">10</span><span class="qtext">Consider a quantity X which is a function of time t. If we know that the  rate of change of this quantity is proportional to the quantity, how do we express this mathematically?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q9" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">\dfrac{dX}{dt} = k \, X for some constant k .</span></label>
+<label class="opt"><input type="radio" name="q9" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">\dfrac{dX}{dt} =  X + k for some constant k .</span></label>
+<label class="opt"><input type="radio" name="q9" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">\dfrac{dX}{dt} = kt for some constant k .</span></label>
+<label class="opt"><input type="radio" name="q9" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">\dfrac{dX}{dt} = \dfrac{k}{X} for some constant k .</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. \dfrac{dX}{dt} = k \, X for some constant k .</div>
+    </section>
+
+    <section class="q" data-i="10">
+      <div class="qh"><span class="qn">11</span><span class="qtext">A falling object of mass  m experiences a downward gravitational force (of magnitude mg ) and an upward air resistance force proportional to its velocity ( v ). What is the differential equation for its velocity?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q10" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">m \dfrac{dv}{dt} = m g - k v</span></label>
+<label class="opt"><input type="radio" name="q10" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">m \dfrac{dv}{dt} = mg + kv</span></label>
+<label class="opt"><input type="radio" name="q10" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">m \dfrac{dv}{dt} = -mg + kv</span></label>
+<label class="opt"><input type="radio" name="q10" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">m  \dfrac{dv}{dt} = -mg - kv</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. m \dfrac{dv}{dt} = m g - k v</div>
+    </section>
+
+    <section class="q" data-i="11">
+      <div class="qh"><span class="qn">12</span><span class="qtext">The rate of change of the temperature of an object is proportional to the difference between the object's temperature and the ambient temperature. If  T(t) represents the temperature of the object at time t , and T_a represents the ambient temperature, which of the following differential equations correctly models this situation? (take k to be a positive constant)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q11" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">\frac{dT}{dt} = k(T - T_a)</span></label>
+<label class="opt"><input type="radio" name="q11" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">\frac{dT}{dt} = k(T - T_a)^2</span></label>
+<label class="opt"><input type="radio" name="q11" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">\frac{dT}{dt} = k(T_a - T)</span></label>
+<label class="opt"><input type="radio" name="q11" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">\frac{dT}{dt} = kT(T - T_a)</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. \frac{dT}{dt} = k(T_a - T)</div>
+    </section>
+
+    <section class="q" data-i="12">
+      <div class="qh"><span class="qn">13</span><span class="qtext">Given the following ordinary differential equation that models population growth:<br> \frac{dN}{dt} = rN(1 - \frac{N}{K}) <br> Where N(t) represents the population at time t , r is the growth rate, and K is the carrying capacity. Which of the following phrases corresponds to this ODE?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q12" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The population decays exponentially over time.</span></label>
+<label class="opt"><input type="radio" name="q12" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">The population grows at a rate proportional to both its current size and the remaining carrying capacity of the environment.</span></label>
+<label class="opt"><input type="radio" name="q12" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The population grows exponentially without any limitations.</span></label>
+<label class="opt"><input type="radio" name="q12" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The rate of growth is constant over time, regardless of the population size.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. The population grows at a rate proportional to both its current size and the remaining carrying capacity of the environment.</div>
+    </section>
+  </div>
+  <footer>
+    说明：题目与正确答案来自你 Moodle 账号中已完成的测验回顾记录，跨多次尝试去重汇总；可能不是完整题库。
+    同一道题在不同尝试中选项顺序可能不同，这里保留首次出现的版本。
+  </footer>
+</main>
+<script>
+(function(){
+  const qs = Array.from(document.querySelectorAll('.q'));
+  let answered = 0, correct = 0;
+  const score = document.getElementById('score');
+  function update(){
+    document.getElementById('score').textContent = '已答 ' + answered + ' / 13' + (answered ? ' · 正确 ' + correct : '');
+  }
+  qs.forEach(function(sec){
+    const ans = sec.querySelector('.ans');
+    sec.querySelectorAll('input[type=radio]').forEach(function(inp){
+      inp.addEventListener('change', function(){
+        if (sec.dataset.done) return;
+        sec.dataset.done = '1';
+        const right = inp.dataset.correct === '1';
+        answered++; if (right) correct++;
+        sec.querySelectorAll('.opt').forEach(function(l){ if (l.querySelector('input').dataset.correct === '1') l.classList.add('reveal'); });
+        inp.closest('.opt').classList.add(right ? 'correct' : 'wrong');
+        ans.hidden = false;
+        update();
+      });
+    });
+  });
+  document.getElementById('reveal').addEventListener('click', function(){
+    qs.forEach(function(sec){
+      sec.querySelector('.ans').hidden = false;
+      sec.querySelectorAll('.opt').forEach(function(l){ if (l.querySelector('input').dataset.correct === '1') l.classList.add('correct'); });
+      if (!sec.dataset.done) { sec.dataset.done = '1'; }
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    qs.forEach(function(sec){
+      delete sec.dataset.done;
+      sec.querySelectorAll('input').forEach(function(i){ i.checked = false; });
+      sec.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('correct','wrong','reveal'); });
+      sec.querySelector('.ans').hidden = true;
+    });
+    update();
+  });
+})();
+</script>
+</body>
+</html>

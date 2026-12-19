@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS.1109 — Session 3 · Team project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1E1E1E; --s1:#252526; --s2:#2D2D30; --bd:#3E3E42;
+  --tx:#D4D4D4; --mut:#9A9A9A; --kw:#569CD6; --teal:#4EC9B0;
+  --fn:#DCDCAA; --str:#D69D85; --cm:#6A9955; --or:#FF8C00;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;line-height:1.6;padding-bottom:80px}
+.progress-wrap{position:sticky;top:0;z-index:50;background:var(--s1);border-bottom:1px solid var(--bd);padding:12px 24px;display:flex;align-items:center;gap:16px}
+.progress-track{flex:1;height:8px;background:var(--s2);border-radius:6px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--kw));transition:width .35s ease}
+.progress-count{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--teal);white-space:nowrap}
+.wrap{max-width:860px;margin:0 auto;padding:32px 24px}
+header h1{font-family:'Syne',sans-serif;font-weight:800;font-size:34px;letter-spacing:-.5px;color:#fff;line-height:1.15}
+header .sub{font-family:'Syne',sans-serif;font-weight:600;font-size:16px;color:var(--kw);margin-top:6px}
+header .meta{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mut);margin-top:10px}
+.band{border-radius:8px;padding:16px 20px;margin:24px 0;font-size:15px}
+.band-blue{background:rgba(86,156,214,.10);border-left:3px solid var(--kw)}
+.band-blue .lbl{color:var(--kw);font-weight:600;font-family:'Syne',sans-serif;display:block;margin-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.band-or{background:rgba(255,140,0,.10);border-left:3px solid var(--or)}
+.band-or .lbl{color:var(--or);font-weight:700;font-family:'Syne',sans-serif;display:block;margin-bottom:6px;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-family:'Syne',sans-serif;font-weight:700;font-size:20px;color:#fff;margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+ul.checks{list-style:none}
+li.check{display:flex;align-items:flex-start;gap:14px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color .2s,background .2s}
+li.check:hover{border-color:#55555c}
+li.check.done{background:rgba(78,201,176,.06);border-color:rgba(78,201,176,.35)}
+.box{flex-shrink:0;width:22px;height:22px;border:2px solid var(--bd);border-radius:5px;margin-top:1px;position:relative;transition:.2s}
+li.check.done .box{background:var(--teal);border-color:var(--teal)}
+li.check.done .box::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #1E1E1E;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.box-txt{font-size:15px;transition:color .2s}
+li.check.done .box-txt{color:var(--teal)}
+.ic,code.ic{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--s2);color:var(--str);padding:1px 6px;border-radius:4px;border:1px solid var(--bd)}
+details.bonus{margin-top:14px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+details.bonus>summary{cursor:pointer;padding:14px 16px;font-family:'Syne',sans-serif;font-weight:600;color:var(--fn);list-style:none;user-select:none}
+details.bonus>summary::-webkit-details-marker{display:none}
+details.bonus>summary::before{content:"▸ ";color:var(--or)}
+details.bonus[open]>summary::before{content:"▾ "}
+details.bonus .binner{padding:0 16px 8px}
+.teaser .lbl{color:var(--kw)}
+.teaser b{color:#fff;font-weight:600}
+.reset{display:block;margin:40px auto 0;background:transparent;border:1px solid var(--bd);color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:13px;padding:10px 20px;border-radius:6px;cursor:pointer;transition:.2s}
+.reset:hover{border-color:var(--or);color:var(--or)}
+.done-banner{text-align:center;color:var(--teal);font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-top:20px;opacity:0;height:0;transition:opacity .3s}
+.done-banner.show{opacity:1;height:auto}
+</style>
+</head>
+<body>
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="pf"></div></div>
+  <div class="progress-count" id="pc">0 / 6</div>
+</div>
+<div class="wrap">
+  <header>
+    <h1>Team project</h1>
+    <div class="sub">Session 3 — Git & GitHub, teamwork</div>
+    <div class="meta">CS.1109 · Developer Tools · Runner project</div>
+  </header>
+
+  <div class="band band-blue">
+    <span class="lbl">Session objective</span>
+    Turn the individual runner.cpp files into a versioned group project, with a clean history and a first resolved conflict.
+  </div>
+  <div class="band band-or"><span class="lbl">⚠ Important — Add every member as a collaborator of the repository</span>Before starting to work, check that <b>every group member</b> is added as a collaborator on the Classroom 50 repository, with write access. A member missing from the collaborators will not be able to push their code, and their commits will not count towards the individual traceability of the assessment. Also check that everyone has set their <span class="ic">git config user.name</span> and <span class="ic">user.email</span> to their real identity: a commit signed with an anonymous alias will not be credited.</div>
+  <h2 class="sec">To deliver by the end of the session</h2>
+  <ul class="checks" id="checks">
+    <li class="check"><span class="box"></span><span class="box-txt">Working group repository with every member having committed</span></li>
+    <li class="check"><span class="box"></span><span class="box-txt">Readable history, clear commit messages</span></li>
+    <li class="check"><span class="box"></span><span class="box-txt">.gitignore in place (build/, executables, temporary files)</span></li>
+    <li class="check"><span class="box"></span><span class="box-txt">Code split across several files (Board.h/.cpp, Player.h/.cpp, main.cpp)</span></li>
+    <li class="check"><span class="box"></span><span class="box-txt">One conflict resolved cleanly, traced in a dedicated commit</span></li>
+    <li class="check"><span class="box"></span><span class="box-txt">Trello board structured with at least 10 cards spread across Backlog / To do / In progress</span></li>
+  </ul>
+  <div class="done-banner" id="db">Everything ticked — session 3 wrapped up.</div>
+  
+  <div class="band band-blue teaser">
+    <span class="lbl">For the next session</span>
+    <b>Session 4 — Graphics rendering</b><br>g++ *.cpp no longer holds up. We move to CMake, integrate Raylib, and the ASCII board gives way to a real graphics window.
+  </div>
+
+  <button class="reset" onclick="resetProgress()">Reset progress</button>
+</div>
+<script>
+const KEY="cs1109_s03_checklist_en";
+const checks=[...document.querySelectorAll('#checks .check')];
+const pf=document.getElementById('pf'), pc=document.getElementById('pc'), db=document.getElementById('db');
+const TOTAL=checks.length;
+function save(){ localStorage.setItem(KEY, JSON.stringify(checks.map(c=>c.classList.contains('done')))); }
+function update(){
+  const n=checks.filter(c=>c.classList.contains('done')).length;
+  pf.style.width=(TOTAL? (n/TOTAL*100):0)+'%';
+  pc.textContent=n+' / '+TOTAL;
+  db.classList.toggle('show', n===TOTAL && TOTAL>0);
+}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||'[]');
+    checks.forEach((c,i)=>{ if(s[i]) c.classList.add('done'); });
+  }catch(e){}
+  update();
+}
+checks.forEach(c=>c.addEventListener('click',()=>{ c.classList.toggle('done'); save(); update(); }));
+function resetProgress(){
+  if(!confirm('Reset all progress for this session?')) return;
+  checks.forEach(c=>c.classList.remove('done')); localStorage.removeItem(KEY); update();
+}
+load();
+</script>
+</body>
+</html>

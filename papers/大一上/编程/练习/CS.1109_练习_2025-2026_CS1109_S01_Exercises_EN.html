@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS.1109 — Environment setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #1E1E1E;
+  --surface: #252526;
+  --surface-elevated: #2D2D30;
+  --surface-hover: #333337;
+  --border: #3E3E42;
+  --border-light: #464647;
+  --text: #D4D4D4;
+  --text-soft: #9E9E9E;
+  --text-dim: #6E6E6E;
+  --accent: #569CD6;
+  --accent-soft: rgba(86, 156, 214, 0.15);
+  --type: #4EC9B0;
+  --type-soft: rgba(78, 201, 176, 0.12);
+  --fn: #DCDCAA;
+  --str: #D69D85;
+  --comment: #6A9955;
+  --orange: #FF8C00;
+  --code-bg: #1E1E1E;
+  --code-text: #D4D4D4;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-top: 80px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 32px;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.progress-bar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.progress-label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--surface-elevated);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--type));
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.progress-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--type);
+  white-space: nowrap;
+  min-width: 60px;
+  text-align: right;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.subtitle {
+  font-size: 17px;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+.intro {
+  background: var(--accent-soft);
+  border: 1px solid rgba(86, 156, 214, 0.25);
+  padding: 20px 24px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.intro p { margin-bottom: 8px; }
+.intro p:last-child { margin-bottom: 0; }
+
+section.exercice {
+  margin-bottom: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+section.exercice:hover { border-color: var(--border-light); }
+
+.exercice-header {
+  padding: 18px 24px;
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: background 0.15s;
+}
+
+.exercice-header:hover { background: var(--surface-hover); }
+
+.exercice.open .exercice-header {
+  border-bottom-color: var(--border);
+  background: var(--surface-elevated);
+}
+
+.exercice-toggle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+.exercice.open .exercice-toggle { transform: rotate(90deg); }
+
+h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  flex: 1;
+  color: var(--text);
+}
+
+.exercice-progress {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-soft);
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.exercice-progress.complete {
+  color: var(--type);
+  border-color: var(--type);
+  background: var(--type-soft);
+}
+
+.exercice-body { padding: 24px 28px 28px; display: none; }
+.exercice.open .exercice-body { display: block; }
+
+h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+h3:first-child { margin-top: 0; }
+
+p { margin-bottom: 12px; font-size: 14.5px; }
+
+ul.tasks { list-style: none; margin: 12px 0 16px 0; }
+
+ul.tasks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+  background: rgba(255,255,255,0.02);
+}
+
+ul.tasks li:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+
+ul.tasks li.done {
+  background: var(--type-soft);
+  border-color: rgba(78, 201, 176, 0.35);
+}
+
+ul.tasks li.done .task-label {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+
+.task-checkbox {
+  width: 18px; height: 18px;
+  min-width: 18px;
+  border: 2px solid var(--text-dim);
+  border-radius: 4px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  background: transparent;
+}
+
+ul.tasks li.done .task-checkbox {
+  background: var(--type);
+  border-color: var(--type);
+}
+
+.task-checkbox::after {
+  content: '';
+  width: 5px; height: 9px;
+  border-right: 2px solid var(--bg);
+  border-bottom: 2px solid var(--bg);
+  transform: rotate(45deg) translate(-1px, -1px);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+ul.tasks li.done .task-checkbox::after { opacity: 1; }
+
+.task-label { flex: 1; font-size: 14.5px; color: var(--text); }
+
+.code-block {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 14px 18px;
+  border-radius: 6px;
+  border: 2px solid var(--orange);
+  margin: 14px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: auto;
+}
+
+.code-block pre { white-space: pre; padding-right: 60px; }
+
+.copy-btn {
+  position: absolute;
+  top: 8px; right: 8px;
+  background: var(--surface-elevated);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.copy-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.copy-btn.copied {
+  background: var(--type);
+  border-color: var(--type);
+  color: var(--bg);
+}
+
+.code-block .kw { color: var(--accent); }
+.code-block .ty { color: var(--type); }
+.code-block .fn { color: var(--fn); }
+.code-block .st { color: var(--str); }
+.code-block .cm { color: var(--comment); font-style: italic; }
+
+.livrable {
+  background: rgba(255, 140, 0, 0.06);
+  border-left: 3px solid var(--orange);
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 4px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.livrable strong { color: var(--orange); }
+
+.tree {
+  background: var(--code-bg);
+  padding: 14px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  margin: 12px 0 16px;
+  color: var(--comment);
+}
+
+.tree pre { white-space: pre; }
+
+.final-section {
+  background: var(--type-soft);
+  border: 1px solid rgba(78, 201, 176, 0.3);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-top: 32px;
+}
+
+.final-section h2 { color: var(--type); margin-bottom: 12px; }
+
+.next-section {
+  background: var(--accent-soft);
+  border: 1px solid rgba(86, 156, 214, 0.3);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-top: 20px;
+}
+
+.next-section h2 { color: var(--accent); margin-bottom: 8px; }
+.next-section p { color: var(--text); font-size: 14.5px; }
+
+.inline-code {
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(214, 157, 133, 0.08);
+  border: 1px solid rgba(214, 157, 133, 0.2);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  color: var(--str);
+}
+
+.reset-btn {
+  margin-top: 32px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.reset-btn:hover {
+  background: var(--surface);
+  border-color: var(--text-soft);
+  color: var(--text);
+}
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; border: 3px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+::selection { background: var(--accent-soft); color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar">
+  <div class="progress-bar-inner">
+    <div class="progress-label">Progress</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-count"><span id="progressDone">0</span> / <span id="progressTotal">0</span></div>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <h1>Getting your environment ready</h1>
+    <p class="subtitle">End-of-session exercises</p>
+  </header>
+
+  <div class="intro">
+    <p>These exercises are done at the end of the session. They consolidate the shell commands seen today and get your machine ready for every session that follows. By the end, your working environment must be operational and you must have compiled a first program.</p>
+    <p>Estimated time: about 60 minutes. At the end, submit the requested screenshots to a shared folder (details given in the session).</p>
+  </div>
+
+  <section class="exercice open" id="ex0">
+    <div class="exercice-header" onclick="toggleExercice('ex0')">
+      <span class="exercice-toggle">▶</span>
+      <h2>Prerequisites</h2>
+      <span class="exercice-progress" data-count="ex0">0 / 3</span>
+    </div>
+    <div class="exercice-body">
+      <ul class="tasks" data-group="ex0">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Attended today's class (shell, terminal, file system, code editors)</span></li>
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Have your machine with software installation rights</span></li>
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Working internet connection</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="exercice open" id="ex1">
+    <div class="exercice-header" onclick="toggleExercice('ex1')">
+      <span class="exercice-toggle">▶</span>
+      <h2>Exercise 1. Install your working environment</h2>
+      <span class="exercice-progress" data-count="ex1">0 / 0</span>
+    </div>
+    <div class="exercice-body">
+      <p>You will install the tools you will use all semester. Do not put this off: showing up to the next session with an incomplete machine will cost you class time.</p>
+
+      <h3>1.1 Unix terminal <span style="font-weight:400;color:var(--text-soft);font-size:14px">(Windows only)</span></h3>
+      <p>On Mac or Linux, the native terminal is enough. On Windows, install Cygwin from <span class="inline-code">cygwin.com</span>. During installation, tick at least the following packages in the Devel section:</p>
+      <ul class="tasks" data-group="ex1">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">gcc-g++</span> installed</span></li>
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">gdb</span> installed</span></li>
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">make</span> installed</span></li>
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">git</span> installed</span></li>
+      </ul>
+
+      <h3>1.2 Git</h3>
+      <p>On Cygwin, Git is installed via the Devel package. On Mac and Linux, check with the following command:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="fn">git</span> <span class="st">--version</span></pre>
+      </div>
+      <p>If Git is missing, install it via your system package manager (brew, apt, dnf depending on the case).</p>
+      <ul class="tasks" data-group="ex1">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">git --version</span> returns a number</span></li>
+      </ul>
+
+      <h3>1.3 GitHub account</h3>
+      <p>Create an account on <span class="inline-code">github.com</span> with your student email address. Choose a professional username: this account will follow you beyond your studies.</p>
+      <ul class="tasks" data-group="ex1">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">GitHub account created with student email</span></li>
+      </ul>
+
+      <h3>1.4 CLion and student license</h3>
+      <p>CLion is the IDE you will use all semester to develop in C++. The license is free for students.</p>
+      <ul class="tasks" data-group="ex1">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">JetBrains account created on <span class="inline-code">jetbrains.com</span></span></li>
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Education license requested via <span class="inline-code">jetbrains.com/education</span></span></li>
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">CLion downloaded and installed</span></li>
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Education license activated on first launch</span></li>
+      </ul>
+
+      <h3>1.5 Final check</h3>
+      <p>Open a terminal and type the following commands one after another. Each must respond with a version number:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="fn">g++</span> <span class="st">--version</span>
+<span class="fn">git</span> <span class="st">--version</span>
+<span class="fn">make</span> <span class="st">--version</span></pre>
+      </div>
+      <div class="livrable">
+        <strong>À rendre :</strong> a screenshot of the terminal showing the three check commands and their responses.
+      </div>
+      <ul class="tasks" data-group="ex1">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Verification screenshot ready</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="exercice open" id="ex2">
+    <div class="exercice-header" onclick="toggleExercice('ex2')">
+      <span class="exercice-toggle">▶</span>
+      <h2>Exercise 2. Get comfortable with the terminal</h2>
+      <span class="exercice-progress" data-count="ex2">0 / 0</span>
+    </div>
+    <div class="exercice-body">
+      <p>This exercise consolidates the shell commands seen in class on a folder structure you will use all semester.</p>
+
+      <h3>2.1 Create your working tree</h3>
+      <p>Go to your home folder and create the following structure:</p>
+      <div class="tree">
+<pre>cs1109/
+├── s01_env/
+├── s02_cpp/
+│   ├── src/
+│   └── build/
+└── notes/</pre>
+      </div>
+      <p>Use a single <span class="inline-code">mkdir</span> command with the <span class="inline-code">-p</span> option and braces to create the whole structure at once. This syntax was seen in class.</p>
+      <ul class="tasks" data-group="ex2">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Full tree created in a single command</span></li>
+      </ul>
+
+      <h3>2.2 Check the tree</h3>
+      <p>Go to the <span class="inline-code">cs1109</span> folder and list its contents recursively:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="fn">cd</span> ~/cs1109
+<span class="fn">ls</span> <span class="st">-R</span></pre>
+      </div>
+      <ul class="tasks" data-group="ex2">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">ls -R</span> shows all subfolders</span></li>
+      </ul>
+
+      <h3>2.3 Create and fill a logbook</h3>
+      <p>Create a <span class="inline-code">journal.md</span> file in <span class="inline-code">notes/</span> and add a dated line:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="fn">touch</span> notes/journal.md
+<span class="fn">echo</span> <span class="st">"Session 1 completed on $(date +%Y-%m-%d)"</span> &gt;&gt; notes/journal.md
+<span class="fn">cat</span> notes/journal.md</pre>
+      </div>
+      <ul class="tasks" data-group="ex2">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">journal.md</span> file created and filled</span></li>
+      </ul>
+
+      <h3>2.4 Recursive search</h3>
+      <p>Search for every occurrence of the word <em>session</em> in your <span class="inline-code">cs1109</span> :</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="fn">grep</span> <span class="st">-r "éance"</span> cs1109/</pre>
+      </div>
+      <p>Watch out for accents: depending on your terminal, it can be safer to search without accents (the <span class="inline-code">éance</span> pattern covers both spellings).</p>
+      <ul class="tasks" data-group="ex2">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">grep</span> returns at least one result</span></li>
+      </ul>
+
+      <div class="livrable">
+        <strong>À rendre :</strong> a screenshot of the terminal showing the tree obtained with <span class="inline-code">ls -R</span> and the logbook contents.
+      </div>
+      <ul class="tasks" data-group="ex2">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Screenshot ready</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="exercice open" id="ex3">
+    <div class="exercice-header" onclick="toggleExercice('ex3')">
+      <span class="exercice-toggle">▶</span>
+      <h2>Exercise 3. Compile your first C++ program</h2>
+      <span class="exercice-progress" data-count="ex3">0 / 0</span>
+    </div>
+    <div class="exercice-body">
+      <p>You will compile a minimal C++ program by hand. Next session you will do the same from CLion, but starting from the command line lets you understand what actually happens.</p>
+
+      <h3>3.1 Write the source code</h3>
+      <p>Create the <span class="inline-code">hello.cpp</span> dans <span class="inline-code">cs1109/s01_env/</span>. file. Use the editor of your choice (nano, vim, Notepad++, VS Code). Write the following program in it:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    std::cout &lt;&lt; <span class="st">"Hello Runner"</span> &lt;&lt; std::endl;
+    <span class="kw">return</span> <span class="ty">0</span>;
+}</pre>
+      </div>
+      <p>You do not need to understand every line at this stage. This code will be dissected next session.</p>
+      <ul class="tasks" data-group="ex3">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">hello.cpp</span> created with the given code</span></li>
+      </ul>
+
+      <h3>3.2 Compile</h3>
+      <p>Go to the <span class="inline-code">s01_env</span> folder and run the compilation:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="fn">cd</span> ~/cs1109/s01_env
+<span class="fn">g++</span> hello.cpp <span class="st">-o</span> hello</pre>
+      </div>
+      <p>If compilation succeeds, no message is shown and a <span class="inline-code">hello</span> (ou <span class="inline-code">hello.exe</span> on Windows) file appears next to <span class="inline-code">hello.cpp</span>. Check it:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="fn">ls</span> <span class="st">-l</span></pre>
+      </div>
+      <ul class="tasks" data-group="ex3">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Compilation succeeded without error</span></li>
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">hello</span> binary present in the folder</span></li>
+      </ul>
+
+      <h3>3.3 Run</h3>
+      <p>Run the program:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre>./hello</pre>
+      </div>
+      <p>The terminal must display: <span class="inline-code">Hello Runner</span></p>
+      <ul class="tasks" data-group="ex3">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">The program displays <span class="inline-code">Hello Runner</span></span></li>
+      </ul>
+
+      <h3>3.4 Recompile with warnings</h3>
+      <p>Recompile with all compiler warnings enabled:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="fn">g++</span> <span class="st">-Wall -Wextra</span> hello.cpp <span class="st">-o</span> hello</pre>
+      </div>
+      <p>No warning should be reported on this simple code. This habit is essential as soon as a program grows.</p>
+      <ul class="tasks" data-group="ex3">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Recompiled with <span class="inline-code">-Wall -Wextra</span>, no warnings</span></li>
+      </ul>
+
+      <div class="livrable">
+        <strong>À rendre :</strong> a screenshot of the terminal showing the compilation, the binary present in the folder, and the run displaying <em>Hello Runner</em>.
+      </div>
+      <ul class="tasks" data-group="ex3">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Screenshot ready</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="exercice" id="ex4">
+    <div class="exercice-header" onclick="toggleExercice('ex4')">
+      <span class="exercice-toggle">▶</span>
+      <h2>Exercise 4 (bonus). Write a first shell script</h2>
+      <span class="exercice-progress" data-count="ex4">0 / 0</span>
+    </div>
+    <div class="exercice-body">
+      <p>This exercise is optional. Do it if you finished the previous ones before the end of the session.</p>
+
+      <h3>4.1 Create an environment check script</h3>
+      <p>Create the <span class="inline-code">cs1109/s01_env/setup.sh</span> with the following content:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="cm">#!/bin/bash</span>
+<span class="fn">echo</span> <span class="st">"CS.1109 environment check"</span>
+<span class="fn">echo</span> <span class="st">"----------------------------------------"</span>
+<span class="fn">echo</span> <span class="st">"User: $USER"</span>
+<span class="fn">echo</span> <span class="st">"Current directory: $(pwd)"</span>
+<span class="fn">echo</span> <span class="st">""</span>
+<span class="fn">echo</span> <span class="st">"g++ version:"</span>
+<span class="fn">g++</span> <span class="st">--version</span> | <span class="fn">head</span> <span class="st">-1</span>
+<span class="fn">echo</span> <span class="st">""</span>
+<span class="fn">echo</span> <span class="st">"git version:"</span>
+<span class="fn">git</span> <span class="st">--version</span></pre>
+      </div>
+      <ul class="tasks" data-group="ex4">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">setup.sh</span> file created</span></li>
+      </ul>
+
+      <h3>4.2 Make the script executable</h3>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><span class="fn">chmod</span> <span class="st">+x</span> setup.sh</pre>
+      </div>
+      <ul class="tasks" data-group="ex4">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">chmod +x</span> applied</span></li>
+      </ul>
+
+      <h3>4.3 Run the script</h3>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre>./setup.sh</pre>
+      </div>
+      <ul class="tasks" data-group="ex4">
+        <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Script ran successfully</span></li>
+      </ul>
+
+      <h3>4.4 Possible extension</h3>
+      <p>Add to the script a check that an empty <span class="inline-code">build</span> folder exists in <span class="inline-code">s02_cpp</span>. If not, create it. This little script lays the groundwork for what you will automate more seriously in a few sessions.</p>
+
+      <div class="livrable">
+        <strong>À rendre (si fait) :</strong> the <span class="inline-code">setup.sh</span> file and a screenshot of it running.
+      </div>
+    </div>
+  </section>
+
+  <div class="final-section">
+    <h2>What you must have by the end of the session</h2>
+    <ul class="tasks" data-group="final">
+      <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Cygwin installed (Windows) or native terminal checked (Mac/Linux)</span></li>
+      <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Git, g++, make working on the command line</span></li>
+      <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">GitHub account active</span></li>
+      <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">JetBrains account created, Education license validated, CLion installed</span></li>
+      <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">cs1109</span> tree created in your home folder</span></li>
+      <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label"><span class="inline-code">hello.cpp</span> compiled and run successfully</span></li>
+      <li onclick="toggleTask(this)"><span class="task-checkbox"></span><span class="task-label">Requested screenshots ready to submit</span></li>
+    </ul>
+  </div>
+
+  <div class="next-section">
+    <h2>For the next session</h2>
+    <p>Next session you will open CLion for the first time and pick this <span class="inline-code">hello.cpp</span> back up to grow it. It will become the basis of your game project for the semester. Make sure you arrive with all tools working: installation troubles will not be accommodated during class time.</p>
+  </div>
+
+  <button class="reset-btn" onclick="resetProgress()">Reset progress</button>
+</div>
+
+<script>
+const STORAGE_KEY = 'cs1109_s01_progress_en';
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return {};
+    return JSON.parse(saved);
+  } catch (e) { return {}; }
+}
+
+function saveProgress(state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getTaskId(li) {
+  const group = li.closest('[data-group]').dataset.group;
+  const items = Array.from(li.closest('[data-group]').querySelectorAll('li'));
+  const index = items.indexOf(li);
+  return `${group}_${index}`;
+}
+
+function toggleTask(li) {
+  li.classList.toggle('done');
+  const state = loadProgress();
+  const id = getTaskId(li);
+  state[id] = li.classList.contains('done');
+  saveProgress(state);
+  updateProgress();
+}
+
+function toggleExercice(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function copyCode(btn) {
+  const pre = btn.parentElement.querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const original = btn.innerText;
+    btn.innerText = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerText = original;
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+function updateProgress() {
+  const allTasks = document.querySelectorAll('ul.tasks li');
+  const doneTasks = document.querySelectorAll('ul.tasks li.done');
+  const total = allTasks.length;
+  const done = doneTasks.length;
+  const pct = total > 0 ? (done / total) * 100 : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressDone').textContent = done;
+  document.getElementById('progressTotal').textContent = total;
+
+  document.querySelectorAll('.exercice').forEach(section => {
+    const secTasks = section.querySelectorAll('ul.tasks li');
+    const secDone = section.querySelectorAll('ul.tasks li.done');
+    const counter = section.querySelector('.exercice-progress');
+    if (counter) {
+      counter.textContent = `${secDone.length} / ${secTasks.length}`;
+      if (secTasks.length > 0 && secDone.length === secTasks.length) {
+        counter.classList.add('complete');
+      } else {
+        counter.classList.remove('complete');
+      }
+    }
+  });
+}
+
+function restoreState() {
+  const state = loadProgress();
+  document.querySelectorAll('ul.tasks').forEach(ul => {
+    const group = ul.dataset.group;
+    const items = ul.querySelectorAll('li');
+    items.forEach((li, idx) => {
+      const id = `${group}_${idx}`;
+      if (state[id]) li.classList.add('done');
+    });
+  });
+  updateProgress();
+}
+
+function resetProgress() {
+  if (!confirm('Reset all progress?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.querySelectorAll('ul.tasks li.done').forEach(li => li.classList.remove('done'));
+  updateProgress();
+}
+
+document.addEventListener('DOMContentLoaded', restoreState);
+</script>
+
+</body>
+</html>

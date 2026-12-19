@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Quiz - Chapter 3 — CS.2309</title>
+<style>
+  :root { --ink:#23281f; --muted:#6b6a5d; --line:#e2dcc9; --paper:#f6f2e6; --green:#1d4d3b; --red:#b23a2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, "Noto Serif SC", "Songti SC", serif; color:var(--ink); background:var(--paper); line-height:1.65; }
+  header { padding:28px 22px 18px; border-bottom:1px solid var(--line); background:#fbf9f2; }
+  main { max-width: 860px; margin:0 auto; padding: 20px 22px 60px; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0; position:sticky; top:0; background:var(--paper); padding:8px 0; z-index:2; }
+  button { font:inherit; padding:6px 14px; border:1px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer; }
+  button:hover { background:var(--green); color:#fff; }
+  .score { margin-left:auto; color:var(--muted); font-size:14px; }
+  .q { background:#fffdf7; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0; }
+  .qh { display:flex; gap:10px; }
+  .qn { color:var(--green); font-weight:bold; }
+  .opts { margin-top:10px; display:grid; gap:6px; }
+  .opt { display:flex; gap:8px; align-items:flex-start; padding:6px 8px; border-radius:6px; cursor:pointer; }
+  .opt:hover { background:#f4efe0; }
+  .opt input { margin-top:5px; }
+  .opt .lab { color:var(--muted); min-width:18px; }
+  .opt.correct { background:#e9f3ea; }
+  .opt.wrong { background:#f9e7e4; }
+  .opt.reveal { outline:1px solid #79a887; }
+  .ans { margin-top:10px; color:var(--green); font-size:14px; }
+  .ok { color:var(--green); font-weight:bold; }
+  .no { color:var(--red); font-weight:bold; }
+  footer { color:var(--muted); font-size:12px; margin-top:24px; border-top:1px solid var(--line); padding-top:10px; }
+  @media print { .bar, button { display:none; } body { background:#fff; } .q { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Training Quiz - Chapter 3</h1>
+  <div class="meta">CS.2309 · 2026-2027 · Moodle 测验题库汇编 · 共 20 题（单选）</div>
+</header>
+<main>
+  <div class="bar">
+    <button id="reveal">显示全部答案</button>
+    <button id="reset">重新开始</button>
+    <span class="score" id="score">已答 0 / 20</span>
+  </div>
+  <div id="quiz">
+    <section class="q" data-i="0">
+      <div class="qh"><span class="qn">1</span><span class="qtext">What do the results of Bell test experiments imply about the assumptions behind the EPR argument?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q0" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">They confirm that quantum correlations arise from faster-than-light communication between entangled particles.</span></label>
+<label class="opt"><input type="radio" name="q0" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">They demonstrate that the EPR requirement of locality and the existence of hidden variables cannot both be true, since observed violations of Bell inequalities rule out all local hidden-variable theories.</span></label>
+<label class="opt"><input type="radio" name="q0" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">They show that quantum mechanics is incorrect because entanglement correlations never appear in real experiments.</span></label>
+<label class="opt"><input type="radio" name="q0" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">They prove that measurement outcomes are predetermined and independent of the experimental setup.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. They demonstrate that the EPR requirement of locality and the existence of hidden variables cannot both be true, since observed violations of Bell inequalities rule out all local hidden-variable theories.</div>
+    </section>
+
+    <section class="q" data-i="1">
+      <div class="qh"><span class="qn">2</span><span class="qtext">Which of the following is **not** implied by Bell’s theorem or typical Bell test experiments?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q1" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">That no local hidden-variable theory can reproduce all the predictions of quantum mechanics.</span></label>
+<label class="opt"><input type="radio" name="q1" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">That quantum mechanics necessarily involves faster-than-light causal signals traveling between entangled particles.</span></label>
+<label class="opt"><input type="radio" name="q1" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">That entangled particles exhibit correlations that cannot be explained by any theory respecting both locality and predetermined values.</span></label>
+<label class="opt"><input type="radio" name="q1" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">That any theory aiming to replace quantum mechanics must abandon at least one classical assumption such as locality, realism, or measurement independence.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. That quantum mechanics necessarily involves faster-than-light causal signals traveling between entangled particles.</div>
+    </section>
+
+    <section class="q" data-i="2">
+      <div class="qh"><span class="qn">3</span><span class="qtext">What was the **primary implication** Schrödinger aimed to highlight with his famous &quot;cat&quot; thought experiment in relation to quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q2" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">To argue that **hidden variables** must exist, as the cat cannot logically be both alive and dead without some underlying deterministic mechanism.</span></label>
+<label class="opt"><input type="radio" name="q2" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">To prove that **quantum entanglement** causes the cat to be simultaneously alive and dead, demonstrating that entangled systems can exist in correlated superpositions regardless of scale.</span></label>
+<label class="opt"><input type="radio" name="q2" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">To show that **observation collapses the wavefunction** instantly, meaning the cat’s fate is determined the moment someone looks inside the box, regardless of any entangled particles.</span></label>
+<label class="opt"><input type="radio" name="q2" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">To illustrate that **quantum superposition**—when extended to macroscopic systems like a cat—leads to absurd or paradoxical conclusions, suggesting that the standard interpretation of quantum mechanics might be incomplete or problematic when applied to everyday objects.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. To illustrate that **quantum superposition**—when extended to macroscopic systems like a cat—leads to absurd or paradoxical conclusions, suggesting that the standard interpretation of quantum mechanics might be incomplete or problematic when applied to everyday objects.</div>
+    </section>
+
+    <section class="q" data-i="3">
+      <div class="qh"><span class="qn">4</span><span class="qtext">What is the role of **hidden variables** in some interpretations of quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q3" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Hidden variables describe how particles move faster than light to avoid the uncertainty principle.</span></label>
+<label class="opt"><input type="radio" name="q3" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Hidden variables are mathematical tools that replace the need for wavefunctions in quantum mechanics.</span></label>
+<label class="opt"><input type="radio" name="q3" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Hidden variables are used to prove that particles do not exist until they are observed.</span></label>
+<label class="opt"><input type="radio" name="q3" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">Hidden variables are proposed to explain that particles have definite properties before measurement, even if quantum mechanics only predicts probabilities.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. Hidden variables are proposed to explain that particles have definite properties before measurement, even if quantum mechanics only predicts probabilities.</div>
+    </section>
+
+    <section class="q" data-i="4">
+      <div class="qh"><span class="qn">5</span><span class="qtext">Which of the following best describes the philosophical disagreement between the &quot;realists&quot; (Einstein, Schrödinger, de Broglie) and the Copenhagen school (Bohr, Heisenberg) in quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q4" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Realists focused on the mathematical formalism of quantum mechanics, while the Copenhagen school prioritized experimental observations.</span></label>
+<label class="opt"><input type="radio" name="q4" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Realists rejected the idea of wave-particle duality, while the Copenhagen school embraced it as a fundamental principle.</span></label>
+<label class="opt"><input type="radio" name="q4" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Realists believed quantum mechanics was incomplete and that particles have definite properties before measurement, while the Copenhagen school argued that particles only have probabilities until measured.</span></label>
+<label class="opt"><input type="radio" name="q4" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Realists believed in the probabilistic nature of quantum mechanics, while the Copenhagen school insisted on deterministic hidden variables.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Realists believed quantum mechanics was incomplete and that particles have definite properties before measurement, while the Copenhagen school argued that particles only have probabilities until measured.</div>
+    </section>
+
+    <section class="q" data-i="5">
+      <div class="qh"><span class="qn">6</span><span class="qtext">What does the quantity ∣⟨ϕ∣ψ⟩∣ 2 represent?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q5" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The probability of obtaining any eigenvalue in a measurement</span></label>
+<label class="opt"><input type="radio" name="q5" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The overlap between two observables</span></label>
+<label class="opt"><input type="radio" name="q5" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The rate at which the states ∣ϕ⟩ and |ψ⟩ evolve in time</span></label>
+<label class="opt"><input type="radio" name="q5" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">The probability that a system prepared in ∣ψ⟩ is found in state ∣ϕ⟩</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. The probability that a system prepared in ∣ψ⟩ is found in state ∣ϕ⟩</div>
+    </section>
+
+    <section class="q" data-i="6">
+      <div class="qh"><span class="qn">7</span><span class="qtext">What is the fundamental nature of quantum entanglement, as revealed by experiments and theory?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q6" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Quantum entanglement is a result of particles exchanging information faster than the speed of light, which allows them to coordinate their properties in real-time.</span></label>
+<label class="opt"><input type="radio" name="q6" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Quantum entanglement is a temporary state that occurs only when particles are close to each other. Once separated, the particles lose their entangled properties and behave independently.</span></label>
+<label class="opt"><input type="radio" name="q6" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Quantum entanglement is an illusion created by incomplete measurements. If all hidden variables were known, the correlations between particles could be fully explained using classical physics.</span></label>
+<label class="opt"><input type="radio" name="q6" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">Quantum entanglement is a phenomenon where two or more particles become correlated in such a way that the state of one particle is dependent on the state of the other, regardless of distance. This non-local connection cannot be explained by classical physics or local hidden variables, as demonstrated by Bell’s theorem and experiments like those of Clauser and Aspect.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. Quantum entanglement is a phenomenon where two or more particles become correlated in such a way that the state of one particle is dependent on the state of the other, regardless of distance. This non-local connection cannot be explained by classical physics or local hidden variables, as demonstrated by Bell’s theorem and experiments like those of Clauser and Aspect.</div>
+    </section>
+
+    <section class="q" data-i="7">
+      <div class="qh"><span class="qn">8</span><span class="qtext">In the context of the EPR argument, how does the debate over locality versus completeness reflect the philosophical divide between the realists (Einstein, Schrödinger, de Broglie) and the Copenhagen school (Bohr, Heisenberg)?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q7" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Realists argued that if quantum mechanics is complete, then it must allow instantaneous influences between distant systems; the Copenhagen school rejected this and demanded hidden variables.</span></label>
+<label class="opt"><input type="radio" name="q7" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Realists abandoned classical logic in favor of nonlocal explanations, while the Copenhagen school tried to reinterpret completeness mathematically rather than physically.</span></label>
+<label class="opt"><input type="radio" name="q7" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Realists accepted that quantum mechanics is complete but rejected locality, while the Copenhagen school insisted that locality must be preserved.</span></label>
+<label class="opt"><input type="radio" name="q7" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">Realists believed that locality should be preserved, so the perfect correlations in entanglement imply that quantum mechanics is incomplete, whereas the Copenhagen school viewed the theory as complete even if it abandons classical locality.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. Realists believed that locality should be preserved, so the perfect correlations in entanglement imply that quantum mechanics is incomplete, whereas the Copenhagen school viewed the theory as complete even if it abandons classical locality.</div>
+    </section>
+
+    <section class="q" data-i="8">
+      <div class="qh"><span class="qn">9</span><span class="qtext">In the bra–ket formalism, what does the ket ∣ψ⟩ fundamentally represent?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q8" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">A vector describing the quantum state of the system</span></label>
+<label class="opt"><input type="radio" name="q8" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The energy of the system</span></label>
+<label class="opt"><input type="radio" name="q8" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">A classical trajectory through space</span></label>
+<label class="opt"><input type="radio" name="q8" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">A possible measurement outcome</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. A vector describing the quantum state of the system</div>
+    </section>
+
+    <section class="q" data-i="9">
+      <div class="qh"><span class="qn">10</span><span class="qtext">How did the phenomenon of entanglement contribute to the philosophical disagreement between the realists (Einstein, Schrödinger, de Broglie) and the Copenhagen school (Bohr and Heisenberg)?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q9" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Realists viewed entanglement as evidence that quantum mechanics must involve faster-than-light communication, which the Copenhagen school accepted as physically real.</span></label>
+<label class="opt"><input type="radio" name="q9" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Realists claimed entanglement violated the laws of probability, while the Copenhagen school believed it showed classical logic was incorrect.</span></label>
+<label class="opt"><input type="radio" name="q9" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Realists believed entanglement indicated that quantum mechanics was incomplete, since correlated outcomes seemed to require hidden elements of reality, whereas the Copenhagen school accepted the correlations as fundamental and not requiring additional variables.</span></label>
+<label class="opt"><input type="radio" name="q9" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Realists argued that entanglement proved quantum mechanics was fully deterministic, while the Copenhagen school argued it ruled out determinism entirely.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Realists believed entanglement indicated that quantum mechanics was incomplete, since correlated outcomes seemed to require hidden elements of reality, whereas the Copenhagen school accepted the correlations as fundamental and not requiring additional variables.</div>
+    </section>
+
+    <section class="q" data-i="10">
+      <div class="qh"><span class="qn">11</span><span class="qtext">In quantum mechanics, how does the matrix representation of an observable relate to the outcomes of measurements of that observable?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q10" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The diagonal entries of the matrix are the probabilities of each measurement result.</span></label>
+<label class="opt"><input type="radio" name="q10" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The matrix determines the classical trajectory of the system in space.</span></label>
+<label class="opt"><input type="radio" name="q10" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">The eigenvalues of the matrix correspond to the possible measurement outcomes of the observable.</span></label>
+<label class="opt"><input type="radio" name="q10" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The matrix tells you how long a measurement will take to perform.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. The eigenvalues of the matrix correspond to the possible measurement outcomes of the observable.</div>
+    </section>
+
+    <section class="q" data-i="11">
+      <div class="qh"><span class="qn">12</span><span class="qtext">In quantum mechanics, what does a ket vector (e.g., ∣ψ⟩) represent?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q11" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">A classical wavefunction that describes the probability distribution of a particle’s position.</span></label>
+<label class="opt"><input type="radio" name="q11" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">A measurement outcome, such as the result of observing a particle’s spin or energy.</span></label>
+<label class="opt"><input type="radio" name="q11" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">A mathematical notation used to describe the quantum state of a system, such as the position, momentum, or energy of a particle.</span></label>
+<label class="opt"><input type="radio" name="q11" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">A physical particle, like an electron or photon, moving through space.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. A mathematical notation used to describe the quantum state of a system, such as the position, momentum, or energy of a particle.</div>
+    </section>
+
+    <section class="q" data-i="12">
+      <div class="qh"><span class="qn">13</span><span class="qtext">A system is initially in a state |ψ⟩, which is **not** an eigenstate of the observable O. After measuring O, which statement best describes the system’s state?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q12" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The state becomes a superposition of all eigenstates of O regardless of the outcome.</span></label>
+<label class="opt"><input type="radio" name="q12" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">The state collapses into one of O’s eigenstates corresponding to the measured eigenvalue.</span></label>
+<label class="opt"><input type="radio" name="q12" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The state evolves unpredictably and is unrelated to O’s eigenstates.</span></label>
+<label class="opt"><input type="radio" name="q12" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The state remains |ψ⟩ no matter the measurement outcome.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. The state collapses into one of O’s eigenstates corresponding to the measured eigenvalue.</div>
+    </section>
+
+    <section class="q" data-i="13">
+      <div class="qh"><span class="qn">14</span><span class="qtext">Which statement best captures a core philosophical disagreement between the realist thinkers (Einstein, Schrödinger, de Broglie) and the Copenhagen interpretation (Bohr, Heisenberg)?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q13" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Realists believed probability had no place in physics, while the Copenhagen school believed probability was meaningless.</span></label>
+<label class="opt"><input type="radio" name="q13" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Realists argued that quantum mechanics is incomplete because physical properties should exist independently of observation, while the Copenhagen school held that measurement plays a fundamental role in defining those properties.</span></label>
+<label class="opt"><input type="radio" name="q13" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Realists believed quantum mechanics should only describe microscopic systems, while the Copenhagen school believed it applied only to macroscopic systems.</span></label>
+<label class="opt"><input type="radio" name="q13" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Realists denied the mathematical success of quantum mechanics, while the Copenhagen school rejected all use of classical physics.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Realists argued that quantum mechanics is incomplete because physical properties should exist independently of observation, while the Copenhagen school held that measurement plays a fundamental role in defining those properties.</div>
+    </section>
+
+    <section class="q" data-i="14">
+      <div class="qh"><span class="qn">15</span><span class="qtext">Suppose A is an observable and ∣ψ⟩ is an eigenstate of A. Which of the following statements is true about measurements of A on a system in state ∣ψ⟩?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q14" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">The measurement will always yield the eigenvalue associated with ∣ψ⟩.</span></label>
+<label class="opt"><input type="radio" name="q14" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The outcome of the measurement is completely random.</span></label>
+<label class="opt"><input type="radio" name="q14" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The system will evolve into a different eigenstate after the measurement.</span></label>
+<label class="opt"><input type="radio" name="q14" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The probability of obtaining any eigenvalue is equal.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. The measurement will always yield the eigenvalue associated with ∣ψ⟩.</div>
+    </section>
+
+    <section class="q" data-i="15">
+      <div class="qh"><span class="qn">16</span><span class="qtext">What is the essential implication of Bell’s theorem?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q15" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">All quantum systems must be measured simultaneously</span></label>
+<label class="opt"><input type="radio" name="q15" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Entanglement requires faster-than-light communication</span></label>
+<label class="opt"><input type="radio" name="q15" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">No local hidden-variable theory can reproduce all quantum predictions</span></label>
+<label class="opt"><input type="radio" name="q15" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Quantum mechanics is incompatible with energy conservation</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. No local hidden-variable theory can reproduce all quantum predictions</div>
+    </section>
+
+    <section class="q" data-i="16">
+      <div class="qh"><span class="qn">17</span><span class="qtext">What was the central implication of the EPR argument regarding the nature of quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q16" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">That quantum mechanics predicts incorrect measurement outcomes for entangled particles.</span></label>
+<label class="opt"><input type="radio" name="q16" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">That quantum mechanics must allow faster-than-light signaling to explain correlations.</span></label>
+<label class="opt"><input type="radio" name="q16" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">That quantum mechanics is incompatible with classical probability theory and therefore must be replaced entirely.</span></label>
+<label class="opt"><input type="radio" name="q16" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">That if quantum mechanics is correct and respects locality, then it cannot be a complete description of physical reality because it fails to assign definite values to all elements of reality.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. That if quantum mechanics is correct and respects locality, then it cannot be a complete description of physical reality because it fails to assign definite values to all elements of reality.</div>
+    </section>
+
+    <section class="q" data-i="17">
+      <div class="qh"><span class="qn">18</span><span class="qtext">How is the Born rule expressed in terms of bras and kets for the probability of obtaining the outcome associated with the eigenstate |ϕ⟩ when the system is in state |ψ⟩?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q17" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">⟨ϕ|ψ⟩ + ⟨ψ|ϕ⟩</span></label>
+<label class="opt"><input type="radio" name="q17" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">|⟨ϕ|ψ⟩|²</span></label>
+<label class="opt"><input type="radio" name="q17" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">|ψ⟩⟨ψ|ϕ⟩</span></label>
+<label class="opt"><input type="radio" name="q17" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">⟨ψ|ϕ⟩</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. |⟨ϕ|ψ⟩|²</div>
+    </section>
+
+    <section class="q" data-i="18">
+      <div class="qh"><span class="qn">19</span><span class="qtext">What did the experiments by Clauser and Aspect demonstrate about quantum entanglement and the foundations of quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q18" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">They confirmed that quantum entanglement produces correlations between particles that cannot be explained by any local hidden variable theory, as predicted by Bell’s theorem. This supported the idea that quantum mechanics is fundamentally non-local and invalidated Einstein’s vision of a deterministic, local reality.</span></label>
+<label class="opt"><input type="radio" name="q18" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">They showed that entangled particles lose their quantum correlations when measured, providing experimental evidence for the collapse of the wavefunction.</span></label>
+<label class="opt"><input type="radio" name="q18" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">They demonstrated that quantum mechanics is incomplete, as the experiments revealed hidden variables that determine particle properties before measurement.</span></label>
+<label class="opt"><input type="radio" name="q18" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">They proved that entangled particles communicate instantaneously, violating the speed of light and requiring a revision of relativity.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. They confirmed that quantum entanglement produces correlations between particles that cannot be explained by any local hidden variable theory, as predicted by Bell’s theorem. This supported the idea that quantum mechanics is fundamentally non-local and invalidated Einstein’s vision of a deterministic, local reality.</div>
+    </section>
+
+    <section class="q" data-i="19">
+      <div class="qh"><span class="qn">20</span><span class="qtext">What does the expression ⟨ψ∣A∣ψ⟩ represent in quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q19" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">The average value obtained from many measurements of the observable A on state ∣ψ⟩</span></label>
+<label class="opt"><input type="radio" name="q19" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The probability that a measurement of A will give its maximum eigenvalue</span></label>
+<label class="opt"><input type="radio" name="q19" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The energy time evolution of the system</span></label>
+<label class="opt"><input type="radio" name="q19" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The collapse of ∣ψ⟩ into an eigenstate of A</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. The average value obtained from many measurements of the observable A on state ∣ψ⟩</div>
+    </section>
+  </div>
+  <footer>
+    说明：题目与正确答案来自你 Moodle 账号中已完成的测验回顾记录，跨多次尝试去重汇总；可能不是完整题库。
+    同一道题在不同尝试中选项顺序可能不同，这里保留首次出现的版本。
+  </footer>
+</main>
+<script>
+(function(){
+  const qs = Array.from(document.querySelectorAll('.q'));
+  let answered = 0, correct = 0;
+  const score = document.getElementById('score');
+  function update(){
+    document.getElementById('score').textContent = '已答 ' + answered + ' / 20' + (answered ? ' · 正确 ' + correct : '');
+  }
+  qs.forEach(function(sec){
+    const ans = sec.querySelector('.ans');
+    sec.querySelectorAll('input[type=radio]').forEach(function(inp){
+      inp.addEventListener('change', function(){
+        if (sec.dataset.done) return;
+        sec.dataset.done = '1';
+        const right = inp.dataset.correct === '1';
+        answered++; if (right) correct++;
+        sec.querySelectorAll('.opt').forEach(function(l){ if (l.querySelector('input').dataset.correct === '1') l.classList.add('reveal'); });
+        inp.closest('.opt').classList.add(right ? 'correct' : 'wrong');
+        ans.hidden = false;
+        update();
+      });
+    });
+  });
+  document.getElementById('reveal').addEventListener('click', function(){
+    qs.forEach(function(sec){
+      sec.querySelector('.ans').hidden = false;
+      sec.querySelectorAll('.opt').forEach(function(l){ if (l.querySelector('input').dataset.correct === '1') l.classList.add('correct'); });
+      if (!sec.dataset.done) { sec.dataset.done = '1'; }
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    qs.forEach(function(sec){
+      delete sec.dataset.done;
+      sec.querySelectorAll('input').forEach(function(i){ i.checked = false; });
+      sec.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('correct','wrong','reveal'); });
+      sec.querySelector('.ans').hidden = true;
+    });
+    update();
+  });
+})();
+</script>
+</body>
+</html>

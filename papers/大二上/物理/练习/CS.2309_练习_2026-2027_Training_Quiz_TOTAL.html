@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Quiz TOTAL — CS.2309</title>
+<style>
+  :root { --ink:#23281f; --muted:#6b6a5d; --line:#e2dcc9; --paper:#f6f2e6; --green:#1d4d3b; --red:#b23a2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, "Noto Serif SC", "Songti SC", serif; color:var(--ink); background:var(--paper); line-height:1.65; }
+  header { padding:28px 22px 18px; border-bottom:1px solid var(--line); background:#fbf9f2; }
+  main { max-width: 860px; margin:0 auto; padding: 20px 22px 60px; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0; position:sticky; top:0; background:var(--paper); padding:8px 0; z-index:2; }
+  button { font:inherit; padding:6px 14px; border:1px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer; }
+  button:hover { background:var(--green); color:#fff; }
+  .score { margin-left:auto; color:var(--muted); font-size:14px; }
+  .q { background:#fffdf7; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0; }
+  .qh { display:flex; gap:10px; }
+  .qn { color:var(--green); font-weight:bold; }
+  .opts { margin-top:10px; display:grid; gap:6px; }
+  .opt { display:flex; gap:8px; align-items:flex-start; padding:6px 8px; border-radius:6px; cursor:pointer; }
+  .opt:hover { background:#f4efe0; }
+  .opt input { margin-top:5px; }
+  .opt .lab { color:var(--muted); min-width:18px; }
+  .opt.correct { background:#e9f3ea; }
+  .opt.wrong { background:#f9e7e4; }
+  .opt.reveal { outline:1px solid #79a887; }
+  .ans { margin-top:10px; color:var(--green); font-size:14px; }
+  .ok { color:var(--green); font-weight:bold; }
+  .no { color:var(--red); font-weight:bold; }
+  footer { color:var(--muted); font-size:12px; margin-top:24px; border-top:1px solid var(--line); padding-top:10px; }
+  @media print { .bar, button { display:none; } body { background:#fff; } .q { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Training Quiz TOTAL</h1>
+  <div class="meta">CS.2309 · 2026-2027 · Moodle 测验题库汇编 · 共 101 题（单选）</div>
+</header>
+<main>
+  <div class="bar">
+    <button id="reveal">显示全部答案</button>
+    <button id="reset">重新开始</button>
+    <span class="score" id="score">已答 0 / 101</span>
+  </div>
+  <div id="quiz">
+    <section class="q" data-i="0">
+      <div class="qh"><span class="qn">1</span><span class="qtext">What is the significance of the  work function in the photoelectric effect?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q0" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">It is the minimum energy needed to eject an electron from the material</span></label>
+<label class="opt"><input type="radio" name="q0" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">It is the amount of energy required to emit one photon from an atom</span></label>
+<label class="opt"><input type="radio" name="q0" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">It measures how much charge the material can store</span></label>
+<label class="opt"><input type="radio" name="q0" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It determines the wavelength of light absorbed by the material</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. It is the minimum energy needed to eject an electron from the material</div>
+    </section>
+
+    <section class="q" data-i="1">
+      <div class="qh"><span class="qn">2</span><span class="qtext">Which of the following best describes the philosophical disagreement between the &quot;realists&quot; (Einstein, Schrödinger, de Broglie) and the Copenhagen school (Bohr, Heisenberg) in quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q1" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Realists believed in the probabilistic nature of quantum mechanics, while the Copenhagen school insisted on deterministic hidden variables.</span></label>
+<label class="opt"><input type="radio" name="q1" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Realists rejected the idea of wave-particle duality, while the Copenhagen school embraced it as a fundamental principle.</span></label>
+<label class="opt"><input type="radio" name="q1" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Realists focused on the mathematical formalism of quantum mechanics, while the Copenhagen school prioritized experimental observations.</span></label>
+<label class="opt"><input type="radio" name="q1" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">Realists believed quantum mechanics was incomplete and that particles have definite properties before measurement, while the Copenhagen school argued that particles only have probabilities until measured.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. Realists believed quantum mechanics was incomplete and that particles have definite properties before measurement, while the Copenhagen school argued that particles only have probabilities until measured.</div>
+    </section>
+
+    <section class="q" data-i="2">
+      <div class="qh"><span class="qn">3</span><span class="qtext">How does a quantum gate mathematically transform the state vector of a qubit?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q2" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">A quantum gate applies a unitary transformation to the state vector, evolving it to a new state while preserving the vector's norm.</span></label>
+<label class="opt"><input type="radio" name="q2" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">A quantum gate changes the physical location of a qubit in a quantum circuit.</span></label>
+<label class="opt"><input type="radio" name="q2" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">A quantum gate converts a qubit's state vector into a classical bit, removing all quantum properties.</span></label>
+<label class="opt"><input type="radio" name="q2" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">A quantum gate measures the qubit, collapsing its state to either |0⟩ or |1⟩.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. A quantum gate applies a unitary transformation to the state vector, evolving it to a new state while preserving the vector's norm.</div>
+    </section>
+
+    <section class="q" data-i="3">
+      <div class="qh"><span class="qn">4</span><span class="qtext">What is the fundamental difference between a qubit and a classical bit?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q3" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">A qubit can exist in a superposition of states, allowing it to represent both 0 and 1 simultaneously, while a classical bit can only be in one state at a time.</span></label>
+<label class="opt"><input type="radio" name="q3" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">A qubit is physically larger than a classical bit, allowing it to store more information.</span></label>
+<label class="opt"><input type="radio" name="q3" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">A classical bit can exist in a superposition of states, while a qubit can only be in one state at a time.</span></label>
+<label class="opt"><input type="radio" name="q3" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">A classical bit can represent complex numbers, while a qubit is limited to real numbers.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. A qubit can exist in a superposition of states, allowing it to represent both 0 and 1 simultaneously, while a classical bit can only be in one state at a time.</div>
+    </section>
+
+    <section class="q" data-i="4">
+      <div class="qh"><span class="qn">5</span><span class="qtext">Which experiment provided direct evidence for the wave nature of electrons?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q4" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Rutherford’s gold foil experiment</span></label>
+<label class="opt"><input type="radio" name="q4" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Electron diffraction through a crystal</span></label>
+<label class="opt"><input type="radio" name="q4" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Stern-Gerlach experiment</span></label>
+<label class="opt"><input type="radio" name="q4" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Photoelectric effect on metal surfaces</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Electron diffraction through a crystal</div>
+    </section>
+
+    <section class="q" data-i="5">
+      <div class="qh"><span class="qn">6</span><span class="qtext">Why did Einstein’s photon model succeed in explaining the photoelectric effect where wave theory failed?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q5" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">It assumed electrons are always free to leave a surface</span></label>
+<label class="opt"><input type="radio" name="q5" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">It treated light as particles that transfer energy in quantised amounts</span></label>
+<label class="opt"><input type="radio" name="q5" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">It eliminated the need for a work function</span></label>
+<label class="opt"><input type="radio" name="q5" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It showed that light has infinite energy</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. It treated light as particles that transfer energy in quantised amounts</div>
+    </section>
+
+    <section class="q" data-i="6">
+      <div class="qh"><span class="qn">7</span><span class="qtext">What was the key idea introduced by Planck and used by Einstein to explain the photoelectric effect?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q6" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Light is purely a continuous wave with no discrete properties.</span></label>
+<label class="opt"><input type="radio" name="q6" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Light intensity determines the energy of emitted photoelectrons regardless of frequency.</span></label>
+<label class="opt"><input type="radio" name="q6" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Electrons in atoms orbit the nucleus in perfectly circular paths without energy levels.</span></label>
+<label class="opt"><input type="radio" name="q6" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">Light energy is emitted and absorbed in discrete packets called quanta or photons.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. Light energy is emitted and absorbed in discrete packets called quanta or photons.</div>
+    </section>
+
+    <section class="q" data-i="7">
+      <div class="qh"><span class="qn">8</span><span class="qtext">Which of the following is NOT a capability of quantum algorithms?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q7" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Provide exponential speedup for specific problems like factoring large numbers or unstructured search.</span></label>
+<label class="opt"><input type="radio" name="q7" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Guarantee faster performance for every computational task compared to classical algorithms.</span></label>
+<label class="opt"><input type="radio" name="q7" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Enable simulations of quantum systems that are intractable for classical computers.</span></label>
+<label class="opt"><input type="radio" name="q7" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Leverage superposition and entanglement to process information in parallel ways that classical algorithms cannot.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Guarantee faster performance for every computational task compared to classical algorithms.</div>
+    </section>
+
+    <section class="q" data-i="8">
+      <div class="qh"><span class="qn">9</span><span class="qtext">Which particle was discovered at the Large Hadron Collider (LHC) in 2012, confirming a key prediction of the Standard Model?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q8" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The top quark, completing the set of known quarks in the Standard Model.</span></label>
+<label class="opt"><input type="radio" name="q8" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The electron neutrino, confirming the existence of neutrino oscillations.</span></label>
+<label class="opt"><input type="radio" name="q8" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">The Higgs boson, which helps explain how other particles acquire mass.</span></label>
+<label class="opt"><input type="radio" name="q8" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The graviton, providing evidence for quantum gravity.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. The Higgs boson, which helps explain how other particles acquire mass.</div>
+    </section>
+
+    <section class="q" data-i="9">
+      <div class="qh"><span class="qn">10</span><span class="qtext">How did the phenomenon of entanglement contribute to the philosophical disagreement between the realists (Einstein, Schrödinger, de Broglie) and the Copenhagen school (Bohr and Heisenberg)?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q9" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">Realists believed entanglement indicated that quantum mechanics was incomplete, since correlated outcomes seemed to require hidden elements of reality, whereas the Copenhagen school accepted the correlations as fundamental and not requiring additional variables.</span></label>
+<label class="opt"><input type="radio" name="q9" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Realists argued that entanglement proved quantum mechanics was fully deterministic, while the Copenhagen school argued it ruled out determinism entirely.</span></label>
+<label class="opt"><input type="radio" name="q9" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Realists claimed entanglement violated the laws of probability, while the Copenhagen school believed it showed classical logic was incorrect.</span></label>
+<label class="opt"><input type="radio" name="q9" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Realists viewed entanglement as evidence that quantum mechanics must involve faster-than-light communication, which the Copenhagen school accepted as physically real.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. Realists believed entanglement indicated that quantum mechanics was incomplete, since correlated outcomes seemed to require hidden elements of reality, whereas the Copenhagen school accepted the correlations as fundamental and not requiring additional variables.</div>
+    </section>
+
+    <section class="q" data-i="10">
+      <div class="qh"><span class="qn">11</span><span class="qtext">What condition must the total probability calculated from the wavefunction satisfy?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q10" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">It must be zero everywhere.</span></label>
+<label class="opt"><input type="radio" name="q10" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">It must equal one when integrated over all space.</span></label>
+<label class="opt"><input type="radio" name="q10" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">It can have any value.</span></label>
+<label class="opt"><input type="radio" name="q10" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It must be greater than one.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. It must equal one when integrated over all space.</div>
+    </section>
+
+    <section class="q" data-i="11">
+      <div class="qh"><span class="qn">12</span><span class="qtext">According to the Bohr model of the atom, how do electrons move between energy levels?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q11" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">They move freely with no restrictions.</span></label>
+<label class="opt"><input type="radio" name="q11" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">They change speed gradually while staying in the same orbit.</span></label>
+<label class="opt"><input type="radio" name="q11" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">They jump instantaneously between allowed orbits, emitting or absorbing a photon.</span></label>
+<label class="opt"><input type="radio" name="q11" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">They continuously spiral inward until they hit the nucleus.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. They jump instantaneously between allowed orbits, emitting or absorbing a photon.</div>
+    </section>
+
+    <section class="q" data-i="12">
+      <div class="qh"><span class="qn">13</span><span class="qtext">What is the de Broglie wavelength of a particle most directly related to?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q12" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Its spin direction</span></label>
+<label class="opt"><input type="radio" name="q12" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Its momentum</span></label>
+<label class="opt"><input type="radio" name="q12" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Its electric charge</span></label>
+<label class="opt"><input type="radio" name="q12" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Its temperature</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Its momentum</div>
+    </section>
+
+    <section class="q" data-i="13">
+      <div class="qh"><span class="qn">14</span><span class="qtext">Why don’t electrons in Bohr’s atom radiate energy while in a stable orbit?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q13" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">They are too far from the nucleus</span></label>
+<label class="opt"><input type="radio" name="q13" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">The Bohr model assumes they do not radiate in quantised orbits</span></label>
+<label class="opt"><input type="radio" name="q13" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Classical physics says all circular motion is stable</span></label>
+<label class="opt"><input type="radio" name="q13" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">They are stationary in those orbits</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. The Bohr model assumes they do not radiate in quantised orbits</div>
+    </section>
+
+    <section class="q" data-i="14">
+      <div class="qh"><span class="qn">15</span><span class="qtext">What is a key reason some quantum algorithms can outperform classical algorithms?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q14" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Quantum algorithms work only for problems that classical computers cannot solve at all.</span></label>
+<label class="opt"><input type="radio" name="q14" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Quantum algorithms never require error correction.</span></label>
+<label class="opt"><input type="radio" name="q14" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Quantum algorithms can exploit superposition and entanglement to process certain kinds of information more efficiently than classical computers.</span></label>
+<label class="opt"><input type="radio" name="q14" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Quantum computers can try every possible answer at the same time in a fully classical way.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Quantum algorithms can exploit superposition and entanglement to process certain kinds of information more efficiently than classical computers.</div>
+    </section>
+
+    <section class="q" data-i="15">
+      <div class="qh"><span class="qn">16</span><span class="qtext">In the photoelectric effect, why is there a threshold frequency below which no electrons are ejected?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q15" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">Photons at low frequency do not have enough energy to overcome the work function</span></label>
+<label class="opt"><input type="radio" name="q15" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Electrons cannot move at low temperatures</span></label>
+<label class="opt"><input type="radio" name="q15" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The intensity of light is too low at low frequencies</span></label>
+<label class="opt"><input type="radio" name="q15" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Electrons absorb energy only continuously</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. Photons at low frequency do not have enough energy to overcome the work function</div>
+    </section>
+
+    <section class="q" data-i="16">
+      <div class="qh"><span class="qn">17</span><span class="qtext">What was Planck’s revolutionary proposal about the way energy is emitted or absorbed?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q16" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Energy depends only on the intensity of light.</span></label>
+<label class="opt"><input type="radio" name="q16" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Energy is only emitted or absorbed in discrete packets called quanta.</span></label>
+<label class="opt"><input type="radio" name="q16" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Energy is emitted continuously at all frequencies.</span></label>
+<label class="opt"><input type="radio" name="q16" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Energy is unrelated to frequency.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Energy is only emitted or absorbed in discrete packets called quanta.</div>
+    </section>
+
+    <section class="q" data-i="17">
+      <div class="qh"><span class="qn">18</span><span class="qtext">How do donor impurities create an n-type semiconductor?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q17" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Donor impurities expand the band gap, making electron conduction more difficult.</span></label>
+<label class="opt"><input type="radio" name="q17" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Donor impurities remove electrons from the material, creating holes in the valence band.</span></label>
+<label class="opt"><input type="radio" name="q17" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Donor impurities contribute extra electrons that can move into the conduction band, increasing electron-based conductivity.</span></label>
+<label class="opt"><input type="radio" name="q17" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Donor impurities convert the semiconductor into a perfect conductor at all temperatures.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Donor impurities contribute extra electrons that can move into the conduction band, increasing electron-based conductivity.</div>
+    </section>
+
+    <section class="q" data-i="18">
+      <div class="qh"><span class="qn">19</span><span class="qtext">A system is initially in a state |ψ⟩, which is **not** an eigenstate of the observable O. After measuring O, which statement best describes the system’s state?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q18" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The state evolves unpredictably and is unrelated to O’s eigenstates.</span></label>
+<label class="opt"><input type="radio" name="q18" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">The state collapses into one of O’s eigenstates corresponding to the measured eigenvalue.</span></label>
+<label class="opt"><input type="radio" name="q18" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The state becomes a superposition of all eigenstates of O regardless of the outcome.</span></label>
+<label class="opt"><input type="radio" name="q18" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The state remains |ψ⟩ no matter the measurement outcome.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. The state collapses into one of O’s eigenstates corresponding to the measured eigenvalue.</div>
+    </section>
+
+    <section class="q" data-i="19">
+      <div class="qh"><span class="qn">20</span><span class="qtext">Why does an electrical current persist indefinitely in a superconducting loop?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q19" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Because the loop continually supplies energy to the electrons from the environment.</span></label>
+<label class="opt"><input type="radio" name="q19" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Because the electrons flow without scattering, so no energy is dissipated.</span></label>
+<label class="opt"><input type="radio" name="q19" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Because resistance becomes extremely small but still nonzero.</span></label>
+<label class="opt"><input type="radio" name="q19" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Because the superconductor amplifies the current to maintain it over time.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Because the electrons flow without scattering, so no energy is dissipated.</div>
+    </section>
+
+    <section class="q" data-i="20">
+      <div class="qh"><span class="qn">21</span><span class="qtext">In quantum mechanics, how does the matrix representation of an observable relate to the outcomes of measurements of that observable?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q20" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The matrix determines the classical trajectory of the system in space.</span></label>
+<label class="opt"><input type="radio" name="q20" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The diagonal entries of the matrix are the probabilities of each measurement result.</span></label>
+<label class="opt"><input type="radio" name="q20" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">The eigenvalues of the matrix correspond to the possible measurement outcomes of the observable.</span></label>
+<label class="opt"><input type="radio" name="q20" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The matrix tells you how long a measurement will take to perform.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. The eigenvalues of the matrix correspond to the possible measurement outcomes of the observable.</div>
+    </section>
+
+    <section class="q" data-i="21">
+      <div class="qh"><span class="qn">22</span><span class="qtext">What did the experiments by Clauser and Aspect demonstrate about quantum entanglement and the foundations of quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q21" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">They proved that entangled particles communicate instantaneously, violating the speed of light and requiring a revision of relativity.</span></label>
+<label class="opt"><input type="radio" name="q21" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">They showed that entangled particles lose their quantum correlations when measured, providing experimental evidence for the collapse of the wavefunction.</span></label>
+<label class="opt"><input type="radio" name="q21" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">They confirmed that quantum entanglement produces correlations between particles that cannot be explained by any local hidden variable theory, as predicted by Bell’s theorem. This supported the idea that quantum mechanics is fundamentally non-local and invalidated Einstein’s vision of a deterministic, local reality.</span></label>
+<label class="opt"><input type="radio" name="q21" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">They demonstrated that quantum mechanics is incomplete, as the experiments revealed hidden variables that determine particle properties before measurement.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. They confirmed that quantum entanglement produces correlations between particles that cannot be explained by any local hidden variable theory, as predicted by Bell’s theorem. This supported the idea that quantum mechanics is fundamentally non-local and invalidated Einstein’s vision of a deterministic, local reality.</div>
+    </section>
+
+    <section class="q" data-i="22">
+      <div class="qh"><span class="qn">23</span><span class="qtext">In the Bohr model, what determines the energy of a photon emitted by an atom?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q22" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">The difference in energy between two quantised electron levels</span></label>
+<label class="opt"><input type="radio" name="q22" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The temperature of the atom</span></label>
+<label class="opt"><input type="radio" name="q22" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The speed of the electron in its orbit</span></label>
+<label class="opt"><input type="radio" name="q22" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The distance between the nucleus and the electron</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. The difference in energy between two quantised electron levels</div>
+    </section>
+
+    <section class="q" data-i="23">
+      <div class="qh"><span class="qn">24</span><span class="qtext">Why are particle colliders like the Large Hadron Collider (LHC) essential for studying the Standard Model of particle physics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q23" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">They are used to generate large amounts of electricity for scientific experiments.</span></label>
+<label class="opt"><input type="radio" name="q23" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">They allow scientists to directly observe dark matter particles in real time.</span></label>
+<label class="opt"><input type="radio" name="q23" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">They accelerate particles to high energies and create collisions that produce rare or unstable particles, enabling the study of fundamental forces and particles predicted by the Standard Model.</span></label>
+<label class="opt"><input type="radio" name="q23" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">They simulate conditions inside stars to study nuclear fusion as a clean energy source.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. They accelerate particles to high energies and create collisions that produce rare or unstable particles, enabling the study of fundamental forces and particles predicted by the Standard Model.</div>
+    </section>
+
+    <section class="q" data-i="24">
+      <div class="qh"><span class="qn">25</span><span class="qtext">What feature of atomic spectra did the Bohr model successfully explain?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q24" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Random variations in emitted light colour</span></label>
+<label class="opt"><input type="radio" name="q24" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">The precise, discrete spectral lines observed for hydrogen</span></label>
+<label class="opt"><input type="radio" name="q24" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Continuous emission of all wavelengths</span></label>
+<label class="opt"><input type="radio" name="q24" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The ultraviolet catastrophe</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. The precise, discrete spectral lines observed for hydrogen</div>
+    </section>
+
+    <section class="q" data-i="25">
+      <div class="qh"><span class="qn">26</span><span class="qtext">Which statement best reflects the philosophical shift introduced by the uncertainty principle?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q25" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Measurement limits are only due to bad technology.</span></label>
+<label class="opt"><input type="radio" name="q25" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Particles stopped having any measurable properties.</span></label>
+<label class="opt"><input type="radio" name="q25" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Nature itself has fundamental limits on what can be known simultaneously.</span></label>
+<label class="opt"><input type="radio" name="q25" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Physics became completely deterministic.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Nature itself has fundamental limits on what can be known simultaneously.</div>
+    </section>
+
+    <section class="q" data-i="26">
+      <div class="qh"><span class="qn">27</span><span class="qtext">In the bra–ket formalism, what does the ket ∣ψ⟩ fundamentally represent?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q26" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">A possible measurement outcome</span></label>
+<label class="opt"><input type="radio" name="q26" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The energy of the system</span></label>
+<label class="opt"><input type="radio" name="q26" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">A classical trajectory through space</span></label>
+<label class="opt"><input type="radio" name="q26" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">A vector describing the quantum state of the system</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. A vector describing the quantum state of the system</div>
+    </section>
+
+    <section class="q" data-i="27">
+      <div class="qh"><span class="qn">28</span><span class="qtext">What does the expression ⟨ψ∣A∣ψ⟩ represent in quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q27" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The probability that a measurement of A will give its maximum eigenvalue</span></label>
+<label class="opt"><input type="radio" name="q27" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The collapse of ∣ψ⟩ into an eigenstate of A</span></label>
+<label class="opt"><input type="radio" name="q27" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">The average value obtained from many measurements of the observable A on state ∣ψ⟩</span></label>
+<label class="opt"><input type="radio" name="q27" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The energy time evolution of the system</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. The average value obtained from many measurements of the observable A on state ∣ψ⟩</div>
+    </section>
+
+    <section class="q" data-i="28">
+      <div class="qh"><span class="qn">29</span><span class="qtext">In quantum computing, what fundamentally distinguishes a qubit from a classical bit?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q28" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">A qubit can only represent the value 1, whereas a classical bit can represent 0 or 1.</span></label>
+<label class="opt"><input type="radio" name="q28" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">A qubit can store more data than a classical bit by using higher voltages.</span></label>
+<label class="opt"><input type="radio" name="q28" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">A qubit avoids measurement collapse, allowing its state to be read without disturbance.</span></label>
+<label class="opt"><input type="radio" name="q28" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">A qubit can exist in a superposition of basis states, giving rise to measurement probabilities not present in classical bits.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. A qubit can exist in a superposition of basis states, giving rise to measurement probabilities not present in classical bits.</div>
+    </section>
+
+    <section class="q" data-i="29">
+      <div class="qh"><span class="qn">30</span><span class="qtext">What does &quot;quantum advantage&quot; refer to in the context of quantum computing?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q29" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">The point at which a quantum computer can perform specific tasks that are practically impossible for classical computers.</span></label>
+<label class="opt"><input type="radio" name="q29" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The ability of quantum computers to solve any problem faster than classical computers, regardless of the number of qubits.</span></label>
+<label class="opt"><input type="radio" name="q29" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The advantage of using quantum algorithms to simulate classical systems more efficiently.</span></label>
+<label class="opt"><input type="radio" name="q29" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The ability of quantum computers to store more data than classical computers due to their larger physical size.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. The point at which a quantum computer can perform specific tasks that are practically impossible for classical computers.</div>
+    </section>
+
+    <section class="q" data-i="30">
+      <div class="qh"><span class="qn">31</span><span class="qtext">Why is silicon such a widely used material in semiconductor technologies?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q30" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">Its electrical properties can be precisely controlled through doping, making it highly tunable for electronic devices.</span></label>
+<label class="opt"><input type="radio" name="q30" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">It naturally behaves as a perfect conductor at room temperature.</span></label>
+<label class="opt"><input type="radio" name="q30" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">It has no band gap, allowing electrons to move freely like in metals.</span></label>
+<label class="opt"><input type="radio" name="q30" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It automatically emits photons when a voltage is applied.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. Its electrical properties can be precisely controlled through doping, making it highly tunable for electronic devices.</div>
+    </section>
+
+    <section class="q" data-i="31">
+      <div class="qh"><span class="qn">32</span><span class="qtext">What was the central implication of the EPR argument regarding the nature of quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q31" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">That if quantum mechanics is correct and respects locality, then it cannot be a complete description of physical reality because it fails to assign definite values to all elements of reality.</span></label>
+<label class="opt"><input type="radio" name="q31" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">That quantum mechanics is incompatible with classical probability theory and therefore must be replaced entirely.</span></label>
+<label class="opt"><input type="radio" name="q31" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">That quantum mechanics must allow faster-than-light signaling to explain correlations.</span></label>
+<label class="opt"><input type="radio" name="q31" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">That quantum mechanics predicts incorrect measurement outcomes for entangled particles.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. That if quantum mechanics is correct and respects locality, then it cannot be a complete description of physical reality because it fails to assign definite values to all elements of reality.</div>
+    </section>
+
+    <section class="q" data-i="32">
+      <div class="qh"><span class="qn">33</span><span class="qtext">How does the wavelength of a particle change if its momentum increases?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q32" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The wavelength stays the same</span></label>
+<label class="opt"><input type="radio" name="q32" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">The wavelength decreases</span></label>
+<label class="opt"><input type="radio" name="q32" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The wavelength becomes infinite</span></label>
+<label class="opt"><input type="radio" name="q32" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The wavelength increases</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. The wavelength decreases</div>
+    </section>
+
+    <section class="q" data-i="33">
+      <div class="qh"><span class="qn">34</span><span class="qtext">According to classical physics, why was the photoelectric effect puzzling?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q33" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Light was not expected to affect electrons at all</span></label>
+<label class="opt"><input type="radio" name="q33" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Electrons should have been emitted regardless of light frequency</span></label>
+<label class="opt"><input type="radio" name="q33" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Electron emission was thought to be random and unrelated to light</span></label>
+<label class="opt"><input type="radio" name="q33" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Increasing light intensity should have changed the color of the emitted light</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Electrons should have been emitted regardless of light frequency</div>
+    </section>
+
+    <section class="q" data-i="34">
+      <div class="qh"><span class="qn">35</span><span class="qtext">Why do large particle colliders like the Large Hadron Collider (LHC) play a central role in modern particle physics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q34" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">They cool particles to very low temperatures, making quantum effects appear.</span></label>
+<label class="opt"><input type="radio" name="q34" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">They accelerate particles to extremely high energies, allowing the creation and detection of new fundamental particles.</span></label>
+<label class="opt"><input type="radio" name="q34" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">They convert classical particles into quantum particles for easier measurement.</span></label>
+<label class="opt"><input type="radio" name="q34" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">They amplify electromagnetic waves to improve communication technologies.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. They accelerate particles to extremely high energies, allowing the creation and detection of new fundamental particles.</div>
+    </section>
+
+    <section class="q" data-i="35">
+      <div class="qh"><span class="qn">36</span><span class="qtext">What experimental observation did Einstein explain by proposing that light consists of photons?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q35" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">The photoelectric effect, where electrons are ejected from a surface by light</span></label>
+<label class="opt"><input type="radio" name="q35" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The diffraction of light through a slit</span></label>
+<label class="opt"><input type="radio" name="q35" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The bending of light in a gravitational field</span></label>
+<label class="opt"><input type="radio" name="q35" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The dispersion of light through a prism</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. The photoelectric effect, where electrons are ejected from a surface by light</div>
+    </section>
+
+    <section class="q" data-i="36">
+      <div class="qh"><span class="qn">37</span><span class="qtext">What happens to the magnetic field inside a superconductor when it enters the superconducting state?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q36" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The magnetic field becomes trapped and amplified indefinitely.</span></label>
+<label class="opt"><input type="radio" name="q36" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The magnetic field increases dramatically inside the material.</span></label>
+<label class="opt"><input type="radio" name="q36" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The magnetic field becomes completely random and chaotic.</span></label>
+<label class="opt"><input type="radio" name="q36" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">The magnetic field is expelled from the material, a phenomenon known as the Meissner effect.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. The magnetic field is expelled from the material, a phenomenon known as the Meissner effect.</div>
+    </section>
+
+    <section class="q" data-i="37">
+      <div class="qh"><span class="qn">38</span><span class="qtext">Which of the following pairs of quantities are also subject to an uncertainty relation, similar to position and momentum?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q37" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Mass and charge</span></label>
+<label class="opt"><input type="radio" name="q37" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Temperature and pressure</span></label>
+<label class="opt"><input type="radio" name="q37" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Energy and time</span></label>
+<label class="opt"><input type="radio" name="q37" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Distance and speed</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Energy and time</div>
+    </section>
+
+    <section class="q" data-i="38">
+      <div class="qh"><span class="qn">39</span><span class="qtext">Which of the following is **not** implied by Bell’s theorem or typical Bell test experiments?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q38" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">That any theory aiming to replace quantum mechanics must abandon at least one classical assumption such as locality, realism, or measurement independence.</span></label>
+<label class="opt"><input type="radio" name="q38" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">That entangled particles exhibit correlations that cannot be explained by any theory respecting both locality and predetermined values.</span></label>
+<label class="opt"><input type="radio" name="q38" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">That quantum mechanics necessarily involves faster-than-light causal signals traveling between entangled particles.</span></label>
+<label class="opt"><input type="radio" name="q38" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">That no local hidden-variable theory can reproduce all the predictions of quantum mechanics.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. That quantum mechanics necessarily involves faster-than-light causal signals traveling between entangled particles.</div>
+    </section>
+
+    <section class="q" data-i="39">
+      <div class="qh"><span class="qn">40</span><span class="qtext">What does Planck’s introduction of quantised energy mean in the context of blackbody radiation?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q39" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Energy is spread evenly over all wavelengths.</span></label>
+<label class="opt"><input type="radio" name="q39" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Energy does not depend on temperature.</span></label>
+<label class="opt"><input type="radio" name="q39" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Energy is only emitted or absorbed in discrete amounts proportional to frequency.</span></label>
+<label class="opt"><input type="radio" name="q39" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Energy can be any value regardless of frequency.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Energy is only emitted or absorbed in discrete amounts proportional to frequency.</div>
+    </section>
+
+    <section class="q" data-i="40">
+      <div class="qh"><span class="qn">41</span><span class="qtext">How many possible values can the spin quantum number of an electron have?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q40" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Infinite</span></label>
+<label class="opt"><input type="radio" name="q40" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Two</span></label>
+<label class="opt"><input type="radio" name="q40" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">One</span></label>
+<label class="opt"><input type="radio" name="q40" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Three</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Two</div>
+    </section>
+
+    <section class="q" data-i="41">
+      <div class="qh"><span class="qn">42</span><span class="qtext">How does a quantum gate mathematically transform the state of a qubit?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q41" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">By applying a probabilistic function that randomly changes the state to either |0⟩ or |1⟩.</span></label>
+<label class="opt"><input type="radio" name="q41" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">By collapsing the state into one of the eigenstates of the quantum gate's matrix.</span></label>
+<label class="opt"><input type="radio" name="q41" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">By performing a simple matrix multiplication of the quantum gate's matrix with the state vector.</span></label>
+<label class="opt"><input type="radio" name="q41" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">By converting the qubit state into a classical bit, removing all quantum properties.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. By performing a simple matrix multiplication of the quantum gate's matrix with the state vector.</div>
+    </section>
+
+    <section class="q" data-i="42">
+      <div class="qh"><span class="qn">43</span><span class="qtext">What is the primary significance of Shor’s algorithm in quantum computing?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q42" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">It enables quantum computers to perform error correction more effectively, ensuring reliable computation even in the presence of decoherence.</span></label>
+<label class="opt"><input type="radio" name="q42" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">It provides an exponential speedup for solving unstructured search problems, such as finding an item in an unsorted database.</span></label>
+<label class="opt"><input type="radio" name="q42" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">It demonstrates how quantum computers can simulate complex chemical reactions more efficiently than classical computers.</span></label>
+<label class="opt"><input type="radio" name="q42" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">It can factor large integers exponentially faster than the best-known classical algorithms, posing a potential threat to classical cryptographic systems like RSA.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. It can factor large integers exponentially faster than the best-known classical algorithms, posing a potential threat to classical cryptographic systems like RSA.</div>
+    </section>
+
+    <section class="q" data-i="43">
+      <div class="qh"><span class="qn">44</span><span class="qtext">In the photoelectric effect, what determines the energy of the emitted photoelectrons?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q43" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The angle at which light strikes the surface</span></label>
+<label class="opt"><input type="radio" name="q43" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The temperature of the metal</span></label>
+<label class="opt"><input type="radio" name="q43" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The intensity (brightness) of the light only</span></label>
+<label class="opt"><input type="radio" name="q43" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">The frequency (colour) of the incident light</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. The frequency (colour) of the incident light</div>
+    </section>
+
+    <section class="q" data-i="44">
+      <div class="qh"><span class="qn">45</span><span class="qtext">Which quantity is directly proportional to a photon's energy?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q44" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Its speed</span></label>
+<label class="opt"><input type="radio" name="q44" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Its amplitude</span></label>
+<label class="opt"><input type="radio" name="q44" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Its frequency</span></label>
+<label class="opt"><input type="radio" name="q44" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Its mass</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Its frequency</div>
+    </section>
+
+    <section class="q" data-i="45">
+      <div class="qh"><span class="qn">46</span><span class="qtext">According to BCS theory, why can superconductors carry current without resistance?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q45" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">Electrons form Cooper pairs that move collectively without scattering.</span></label>
+<label class="opt"><input type="radio" name="q45" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Electrons completely stop moving, preventing energy loss.</span></label>
+<label class="opt"><input type="radio" name="q45" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Electrons travel faster than light, avoiding scattering.</span></label>
+<label class="opt"><input type="radio" name="q45" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The material heats up, allowing defects to be smoothed out.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. Electrons form Cooper pairs that move collectively without scattering.</div>
+    </section>
+
+    <section class="q" data-i="46">
+      <div class="qh"><span class="qn">47</span><span class="qtext">Why are individual quarks never observed in isolation in experiments?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q46" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Quarks instantly decay into electrons the moment they are created.</span></label>
+<label class="opt"><input type="radio" name="q46" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Quarks only exist inside supermassive stars, not in laboratory environments.</span></label>
+<label class="opt"><input type="radio" name="q46" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">The energy needed to separate quarks is so large that it creates new quark–antiquark pairs, which immediately combine with the separated quarks instead of letting them exist alone.</span></label>
+<label class="opt"><input type="radio" name="q46" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Quarks have no electric charge, making them impossible to detect.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. The energy needed to separate quarks is so large that it creates new quark–antiquark pairs, which immediately combine with the separated quarks instead of letting them exist alone.</div>
+    </section>
+
+    <section class="q" data-i="47">
+      <div class="qh"><span class="qn">48</span><span class="qtext">Which classical idea about particles do we abandon because of the uncertainty principle?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q47" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">That particles have mass</span></label>
+<label class="opt"><input type="radio" name="q47" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">That particles have electric charge</span></label>
+<label class="opt"><input type="radio" name="q47" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">That particles move in well defined trajectories</span></label>
+<label class="opt"><input type="radio" name="q47" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">That particles can emit light</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. That particles move in well defined trajectories</div>
+    </section>
+
+    <section class="q" data-i="48">
+      <div class="qh"><span class="qn">49</span><span class="qtext">How did the Bohr model explain the discrete spectral lines observed in hydrogen?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q48" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">By allowing electrons to jump between quantised energy levels, emitting or absorbing photons with specific energies</span></label>
+<label class="opt"><input type="radio" name="q48" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">By treating electrons as stationary particles with no transitions</span></label>
+<label class="opt"><input type="radio" name="q48" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">By assuming electrons emit continuous waves when accelerating</span></label>
+<label class="opt"><input type="radio" name="q48" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">By postulating electrons absorb all frequencies of light equally</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. By allowing electrons to jump between quantised energy levels, emitting or absorbing photons with specific energies</div>
+    </section>
+
+    <section class="q" data-i="49">
+      <div class="qh"><span class="qn">50</span><span class="qtext">Why is quantum entanglement considered essential for quantum computing?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q49" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Entanglement allows quantum computers to physically connect qubits over long distances, increasing processing speed.</span></label>
+<label class="opt"><input type="radio" name="q49" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Entanglement is only important for quantum communication and has no role in quantum computation.</span></label>
+<label class="opt"><input type="radio" name="q49" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Entanglement allows qubits to be correlated in ways that enable parallel processing and exponential speedup for certain algorithms, such as Shor's and Grover's algorithms.</span></label>
+<label class="opt"><input type="radio" name="q49" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Entanglement enables qubits to exist in a superposition of states, but it does not affect computational power.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Entanglement allows qubits to be correlated in ways that enable parallel processing and exponential speedup for certain algorithms, such as Shor's and Grover's algorithms.</div>
+    </section>
+
+    <section class="q" data-i="50">
+      <div class="qh"><span class="qn">51</span><span class="qtext">Suppose A is an observable and ∣ψ⟩ is an eigenstate of A. Which of the following statements is true about measurements of A on a system in state ∣ψ⟩?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q50" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The probability of obtaining any eigenvalue is equal.</span></label>
+<label class="opt"><input type="radio" name="q50" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The outcome of the measurement is completely random.</span></label>
+<label class="opt"><input type="radio" name="q50" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">The measurement will always yield the eigenvalue associated with ∣ψ⟩.</span></label>
+<label class="opt"><input type="radio" name="q50" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The system will evolve into a different eigenstate after the measurement.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. The measurement will always yield the eigenvalue associated with ∣ψ⟩.</div>
+    </section>
+
+    <section class="q" data-i="51">
+      <div class="qh"><span class="qn">52</span><span class="qtext">What role does a transistor play in electronic devices?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q51" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">It converts electrical energy directly into light</span></label>
+<label class="opt"><input type="radio" name="q51" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">It acts as a switch or amplifier, controlling the flow of electrical current in circuits.</span></label>
+<label class="opt"><input type="radio" name="q51" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">It stores large amounts of data permanently.</span></label>
+<label class="opt"><input type="radio" name="q51" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It measures the temperature of electronic components.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. It acts as a switch or amplifier, controlling the flow of electrical current in circuits.</div>
+    </section>
+
+    <section class="q" data-i="52">
+      <div class="qh"><span class="qn">53</span><span class="qtext">Which of the following is a real-world physical implementation of qubits?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q52" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Macroscopic objects like pendulums.</span></label>
+<label class="opt"><input type="radio" name="q52" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Superconducting loops.</span></label>
+<label class="opt"><input type="radio" name="q52" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Mechanical gears and levers.</span></label>
+<label class="opt"><input type="radio" name="q52" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Classical bits stored in traditional silicon chips.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Superconducting loops.</div>
+    </section>
+
+    <section class="q" data-i="53">
+      <div class="qh"><span class="qn">54</span><span class="qtext">What is the primary purpose of the BB84 quantum key distribution protocol?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q53" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">To simulate complex quantum systems that are difficult to model using classical computers.</span></label>
+<label class="opt"><input type="radio" name="q53" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">To perform unstructured search tasks more efficiently than classical algorithms.</span></label>
+<label class="opt"><input type="radio" name="q53" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">To factor large numbers exponentially faster than classical algorithms, making it useful for breaking RSA encryption.</span></label>
+<label class="opt"><input type="radio" name="q53" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">To create a secure, unbreakable encryption key between two parties by using the principles of quantum superposition and measurement, ensuring that any eavesdropping attempt is detectable.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. To create a secure, unbreakable encryption key between two parties by using the principles of quantum superposition and measurement, ensuring that any eavesdropping attempt is detectable.</div>
+    </section>
+
+    <section class="q" data-i="54">
+      <div class="qh"><span class="qn">55</span><span class="qtext">Which statement best describes a photon?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q54" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">An electromagnetic wave with no associated particle properties</span></label>
+<label class="opt"><input type="radio" name="q54" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">A massless particle that carries a continuous stream of energy</span></label>
+<label class="opt"><input type="radio" name="q54" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">A tiny piece of charged matter emitted by hot objects</span></label>
+<label class="opt"><input type="radio" name="q54" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">A packet of electromagnetic energy with energy proportional to its frequency</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. A packet of electromagnetic energy with energy proportional to its frequency</div>
+    </section>
+
+    <section class="q" data-i="55">
+      <div class="qh"><span class="qn">56</span><span class="qtext">What physical property of the electron does its spin quantum number describe?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q55" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">Its intrinsic angular momentum</span></label>
+<label class="opt"><input type="radio" name="q55" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Its position in space</span></label>
+<label class="opt"><input type="radio" name="q55" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Its electric charge</span></label>
+<label class="opt"><input type="radio" name="q55" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Its mass</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. Its intrinsic angular momentum</div>
+    </section>
+
+    <section class="q" data-i="56">
+      <div class="qh"><span class="qn">57</span><span class="qtext">What is the role of **hidden variables** in some interpretations of quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q56" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Hidden variables are used to prove that particles do not exist until they are observed.</span></label>
+<label class="opt"><input type="radio" name="q56" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Hidden variables are mathematical tools that replace the need for wavefunctions in quantum mechanics.</span></label>
+<label class="opt"><input type="radio" name="q56" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Hidden variables are proposed to explain that particles have definite properties before measurement, even if quantum mechanics only predicts probabilities.</span></label>
+<label class="opt"><input type="radio" name="q56" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Hidden variables describe how particles move faster than light to avoid the uncertainty principle.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Hidden variables are proposed to explain that particles have definite properties before measurement, even if quantum mechanics only predicts probabilities.</div>
+    </section>
+
+    <section class="q" data-i="57">
+      <div class="qh"><span class="qn">58</span><span class="qtext">In quantum mechanics, what does a ket vector (e.g., ∣ψ⟩) represent?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q57" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">A physical particle, like an electron or photon, moving through space.</span></label>
+<label class="opt"><input type="radio" name="q57" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">A classical wavefunction that describes the probability distribution of a particle’s position.</span></label>
+<label class="opt"><input type="radio" name="q57" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">A mathematical notation used to describe the quantum state of a system, such as the position, momentum, or energy of a particle.</span></label>
+<label class="opt"><input type="radio" name="q57" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">A measurement outcome, such as the result of observing a particle’s spin or energy.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. A mathematical notation used to describe the quantum state of a system, such as the position, momentum, or energy of a particle.</div>
+    </section>
+
+    <section class="q" data-i="58">
+      <div class="qh"><span class="qn">59</span><span class="qtext">According to the Born rule, what does the square of the wavefunction represent?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q58" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The energy of the particle</span></label>
+<label class="opt"><input type="radio" name="q58" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">The probability density of finding the particle at a given position</span></label>
+<label class="opt"><input type="radio" name="q58" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The charge of the particle</span></label>
+<label class="opt"><input type="radio" name="q58" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The speed of the particle</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. The probability density of finding the particle at a given position</div>
+    </section>
+
+    <section class="q" data-i="59">
+      <div class="qh"><span class="qn">60</span><span class="qtext">What is the significance of Cooper pairs in the BCS theory of superconductivity, and how do they enable lossless electrical conduction?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q59" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Cooper pairs are defects in the crystal lattice that trap electrons, preventing resistance and allowing superconductivity.</span></label>
+<label class="opt"><input type="radio" name="q59" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Cooper pairs are pairs of protons that move freely through the lattice, reducing resistance and enabling superconductivity.</span></label>
+<label class="opt"><input type="radio" name="q59" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Cooper pairs are pairs of electrons that form a collective quantum state, allowing them to move through the lattice without scattering, thus enabling lossless electrical conduction.</span></label>
+<label class="opt"><input type="radio" name="q59" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Cooper pairs are pairs of photons that create an energy field, allowing electrons to flow without resistance.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Cooper pairs are pairs of electrons that form a collective quantum state, allowing them to move through the lattice without scattering, thus enabling lossless electrical conduction.</div>
+    </section>
+
+    <section class="q" data-i="60">
+      <div class="qh"><span class="qn">61</span><span class="qtext">What key idea did Bohr introduce to explain the stability of electron orbits in atoms?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q60" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">Electrons can occupy only specific, quantised energy levels without radiating</span></label>
+<label class="opt"><input type="radio" name="q60" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Electrons move freely without any forces acting on them</span></label>
+<label class="opt"><input type="radio" name="q60" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Electrons are stationary within the nucleus</span></label>
+<label class="opt"><input type="radio" name="q60" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Electrons lose energy continuously as they orbit</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. Electrons can occupy only specific, quantised energy levels without radiating</div>
+    </section>
+
+    <section class="q" data-i="61">
+      <div class="qh"><span class="qn">62</span><span class="qtext">What are the two main categories of fundamental particles in the Standard Model?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q61" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Quarks and leptons only, as they are the only particles that make up matter.</span></label>
+<label class="opt"><input type="radio" name="q61" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Protons and neutrons, which are the building blocks of atoms.</span></label>
+<label class="opt"><input type="radio" name="q61" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Photons and electrons, as they are the most common particles in the universe.</span></label>
+<label class="opt"><input type="radio" name="q61" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">Fermions (matter particles) and bosons (force carriers).</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. Fermions (matter particles) and bosons (force carriers).</div>
+    </section>
+
+    <section class="q" data-i="62">
+      <div class="qh"><span class="qn">63</span><span class="qtext">What does it mean when we say electron spin is “quantised”?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q62" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Spin causes electrons to stop moving</span></label>
+<label class="opt"><input type="radio" name="q62" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Spin can take any continuous value</span></label>
+<label class="opt"><input type="radio" name="q62" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Electrons spin faster as they gain energy</span></label>
+<label class="opt"><input type="radio" name="q62" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">Spin has only certain allowed values (like “up” or “down”)</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. Spin has only certain allowed values (like “up” or “down”)</div>
+    </section>
+
+    <section class="q" data-i="63">
+      <div class="qh"><span class="qn">64</span><span class="qtext">How did the Stern-Gerlach experiment demonstrate the quantisation of electron spin?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q63" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">By showing electrons orbit in circles around nuclei</span></label>
+<label class="opt"><input type="radio" name="q63" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">By splitting a beam of atoms into two distinct parts in a magnetic field</span></label>
+<label class="opt"><input type="radio" name="q63" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">By measuring the mass of electrons precisely</span></label>
+<label class="opt"><input type="radio" name="q63" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">By heating atoms until they emitted light</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. By splitting a beam of atoms into two distinct parts in a magnetic field</div>
+    </section>
+
+    <section class="q" data-i="64">
+      <div class="qh"><span class="qn">65</span><span class="qtext">Which of the following does NOT describe the formation or behavior of Cooper pairs?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q64" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Cooper pairs act as bosons and can condense into a collective quantum state.</span></label>
+<label class="opt"><input type="radio" name="q64" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Cooper pairs move through the crystal without scattering, enabling zero electrical resistance.</span></label>
+<label class="opt"><input type="radio" name="q64" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Cooper pairs form because electrons strongly repel each other at short distances.</span></label>
+<label class="opt"><input type="radio" name="q64" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Cooper pairs arise from an effective attractive interaction between electrons mediated by lattice vibrations.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Cooper pairs form because electrons strongly repel each other at short distances.</div>
+    </section>
+
+    <section class="q" data-i="65">
+      <div class="qh"><span class="qn">66</span><span class="qtext">What does Heisenberg’s uncertainty principle say about measuring position and momentum?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q65" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Neither can be measured at all.</span></label>
+<label class="opt"><input type="radio" name="q65" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Both can be measured exactly at the same time.</span></label>
+<label class="opt"><input type="radio" name="q65" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Measuring one precisely limits the precision of the other.</span></label>
+<label class="opt"><input type="radio" name="q65" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">They are always equal in value.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Measuring one precisely limits the precision of the other.</div>
+    </section>
+
+    <section class="q" data-i="66">
+      <div class="qh"><span class="qn">67</span><span class="qtext">Which fundamental force is NOT described by the Standard Model?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q66" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Weak nuclear force.</span></label>
+<label class="opt"><input type="radio" name="q66" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Strong nuclear force.</span></label>
+<label class="opt"><input type="radio" name="q66" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Electromagnetic force.</span></label>
+<label class="opt"><input type="radio" name="q66" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">Gravitational force.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. Gravitational force.</div>
+    </section>
+
+    <section class="q" data-i="67">
+      <div class="qh"><span class="qn">68</span><span class="qtext">Which statement best captures a core philosophical disagreement between the realist thinkers (Einstein, Schrödinger, de Broglie) and the Copenhagen interpretation (Bohr, Heisenberg)?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q67" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">Realists argued that quantum mechanics is incomplete because physical properties should exist independently of observation, while the Copenhagen school held that measurement plays a fundamental role in defining those properties.</span></label>
+<label class="opt"><input type="radio" name="q67" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Realists believed quantum mechanics should only describe microscopic systems, while the Copenhagen school believed it applied only to macroscopic systems.</span></label>
+<label class="opt"><input type="radio" name="q67" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Realists believed probability had no place in physics, while the Copenhagen school believed probability was meaningless.</span></label>
+<label class="opt"><input type="radio" name="q67" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Realists denied the mathematical success of quantum mechanics, while the Copenhagen school rejected all use of classical physics.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. Realists argued that quantum mechanics is incomplete because physical properties should exist independently of observation, while the Copenhagen school held that measurement plays a fundamental role in defining those properties.</div>
+    </section>
+
+    <section class="q" data-i="68">
+      <div class="qh"><span class="qn">69</span><span class="qtext">What distinguishes quantum algorithms from classical algorithms?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q68" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Quantum algorithms always run faster than classical algorithms, regardless of the problem.</span></label>
+<label class="opt"><input type="radio" name="q68" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Quantum algorithms require more computational steps than classical algorithms to achieve the same result.</span></label>
+<label class="opt"><input type="radio" name="q68" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Quantum algorithms leverage superposition and entanglement to solve specific problems exponentially faster than the best-known classical algorithms.</span></label>
+<label class="opt"><input type="radio" name="q68" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Quantum algorithms are only used for simulating chemical reactions and have no other applications.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Quantum algorithms leverage superposition and entanglement to solve specific problems exponentially faster than the best-known classical algorithms.</div>
+    </section>
+
+    <section class="q" data-i="69">
+      <div class="qh"><span class="qn">70</span><span class="qtext">What is one of the main difficulties in building a practical quantum computer?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q69" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Quantum computers require too much electrical power to operate.</span></label>
+<label class="opt"><input type="radio" name="q69" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Quantum algorithms cannot run on more than one qubit at a time.</span></label>
+<label class="opt"><input type="radio" name="q69" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Qubits easily lose their quantum state when they interact with the environment, a problem known as decoherence.</span></label>
+<label class="opt"><input type="radio" name="q69" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Qubits cannot be created using any physical system.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Qubits easily lose their quantum state when they interact with the environment, a problem known as decoherence.</div>
+    </section>
+
+    <section class="q" data-i="70">
+      <div class="qh"><span class="qn">71</span><span class="qtext">What happens if you measure an electron’s spin along the x-axis after measuring it along the z-axis?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q70" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The electron’s spin vanishes</span></label>
+<label class="opt"><input type="radio" name="q70" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The spin will stay in the same state as the z-axis measurement</span></label>
+<label class="opt"><input type="radio" name="q70" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">The spin will now be along the x-axis</span></label>
+<label class="opt"><input type="radio" name="q70" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The spin collapses into both x and z values at once</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. The spin will now be along the x-axis</div>
+    </section>
+
+    <section class="q" data-i="71">
+      <div class="qh"><span class="qn">72</span><span class="qtext">What makes Shor’s algorithm a potential threat to classical cryptographic systems like RSA?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q71" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">It can factor large integers exponentially faster than classical algorithms, potentially breaking RSA encryption, which relies on the difficulty of factoring large numbers.</span></label>
+<label class="opt"><input type="radio" name="q71" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">It uses quantum parallelism to perform unstructured search exponentially faster, breaking symmetric encryption keys.</span></label>
+<label class="opt"><input type="radio" name="q71" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">It simulates quantum systems that are intractable for classical computers, allowing for the discovery of new cryptographic vulnerabilities.</span></label>
+<label class="opt"><input type="radio" name="q71" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It estimates Gauss sums and other complex mathematical functions, enabling the decryption of messages encrypted with elliptic curve cryptography.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. It can factor large integers exponentially faster than classical algorithms, potentially breaking RSA encryption, which relies on the difficulty of factoring large numbers.</div>
+    </section>
+
+    <section class="q" data-i="72">
+      <div class="qh"><span class="qn">73</span><span class="qtext">What happens to electrical resistance in a superconductor when it is cooled below its critical temperature?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q72" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">The electrical resistance drops to zero, allowing current to flow without losing energy.</span></label>
+<label class="opt"><input type="radio" name="q72" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The electrical resistance increases significantly, making the material an insulator.</span></label>
+<label class="opt"><input type="radio" name="q72" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The electrical resistance remains the same, but the material becomes magnetic.</span></label>
+<label class="opt"><input type="radio" name="q72" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The electrical resistance fluctuates unpredictably, causing instability in circuits.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. The electrical resistance drops to zero, allowing current to flow without losing energy.</div>
+    </section>
+
+    <section class="q" data-i="73">
+      <div class="qh"><span class="qn">74</span><span class="qtext">Which of the following technologies makes direct use of superconductivity?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q73" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Standard household electrical wiring used for power distribution.</span></label>
+<label class="opt"><input type="radio" name="q73" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Maglev trains that float above tracks using magnetic levitation.</span></label>
+<label class="opt"><input type="radio" name="q73" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Conventional hard-disk drives storing magnetic data at room temperature.</span></label>
+<label class="opt"><input type="radio" name="q73" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Solar panels converting sunlight into electrical current.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Maglev trains that float above tracks using magnetic levitation.</div>
+    </section>
+
+    <section class="q" data-i="74">
+      <div class="qh"><span class="qn">75</span><span class="qtext">What is one way to describe the uncertainty principle using waves?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q74" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Waves cannot exist in three dimensions.</span></label>
+<label class="opt"><input type="radio" name="q74" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Shorter wavelength means worse energy conservation.</span></label>
+<label class="opt"><input type="radio" name="q74" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">A perfectly localized wave packet has a completely defined wavelength.</span></label>
+<label class="opt"><input type="radio" name="q74" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">The more localized a wave packet is in space, the less well-defined its wavelength (and momentum) is.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. The more localized a wave packet is in space, the less well-defined its wavelength (and momentum) is.</div>
+    </section>
+
+    <section class="q" data-i="75">
+      <div class="qh"><span class="qn">76</span><span class="qtext">What was the **primary implication** Schrödinger aimed to highlight with his famous &quot;cat&quot; thought experiment in relation to quantum mechanics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q75" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">To argue that **hidden variables** must exist, as the cat cannot logically be both alive and dead without some underlying deterministic mechanism.</span></label>
+<label class="opt"><input type="radio" name="q75" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">To illustrate that **quantum superposition**—when extended to macroscopic systems like a cat—leads to absurd or paradoxical conclusions, suggesting that the standard interpretation of quantum mechanics might be incomplete or problematic when applied to everyday objects.</span></label>
+<label class="opt"><input type="radio" name="q75" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">To prove that **quantum entanglement** causes the cat to be simultaneously alive and dead, demonstrating that entangled systems can exist in correlated superpositions regardless of scale.</span></label>
+<label class="opt"><input type="radio" name="q75" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">To show that **observation collapses the wavefunction** instantly, meaning the cat’s fate is determined the moment someone looks inside the box, regardless of any entangled particles.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. To illustrate that **quantum superposition**—when extended to macroscopic systems like a cat—leads to absurd or paradoxical conclusions, suggesting that the standard interpretation of quantum mechanics might be incomplete or problematic when applied to everyday objects.</div>
+    </section>
+
+    <section class="q" data-i="76">
+      <div class="qh"><span class="qn">77</span><span class="qtext">What defines an entangled 2-qubit state?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q76" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">A 2-qubit state that is only possible in classical computing, not in quantum systems.</span></label>
+<label class="opt"><input type="radio" name="q76" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">A 2-qubit state where each qubit can be described independently, without reference to the other.</span></label>
+<label class="opt"><input type="radio" name="q76" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">A 2-qubit state where both qubits are always measured in the same state, either |0⟩ or |1⟩.</span></label>
+<label class="opt"><input type="radio" name="q76" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">A 2-qubit state that cannot be written as a simple product of the states of the individual qubits, meaning the state of one qubit is dependent on the state of the other.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. A 2-qubit state that cannot be written as a simple product of the states of the individual qubits, meaning the state of one qubit is dependent on the state of the other.</div>
+    </section>
+
+    <section class="q" data-i="77">
+      <div class="qh"><span class="qn">78</span><span class="qtext">What observation about the photoelectric effect could not be explained by classical wave theory?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q77" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Light travels in straight lines</span></label>
+<label class="opt"><input type="radio" name="q77" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Light has a finite speed</span></label>
+<label class="opt"><input type="radio" name="q77" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Increasing light intensity increases the number of emitted electrons but not their energy</span></label>
+<label class="opt"><input type="radio" name="q77" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Changing the colour of the incident light changes the number of emitted electrons but not their energy</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Increasing light intensity increases the number of emitted electrons but not their energy</div>
+    </section>
+
+    <section class="q" data-i="78">
+      <div class="qh"><span class="qn">79</span><span class="qtext">What does the quantity ∣⟨ϕ∣ψ⟩∣ 2 represent?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q78" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The overlap between two observables</span></label>
+<label class="opt"><input type="radio" name="q78" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The rate at which the states ∣ϕ⟩ and |ψ⟩ evolve in time</span></label>
+<label class="opt"><input type="radio" name="q78" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The probability of obtaining any eigenvalue in a measurement</span></label>
+<label class="opt"><input type="radio" name="q78" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">The probability that a system prepared in ∣ψ⟩ is found in state ∣ϕ⟩</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. The probability that a system prepared in ∣ψ⟩ is found in state ∣ϕ⟩</div>
+    </section>
+
+    <section class="q" data-i="79">
+      <div class="qh"><span class="qn">80</span><span class="qtext">What is the primary role of a CNOT gate in a quantum circuit?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q79" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">It flips the state of a single qubit from 0 to 1 or from 1 to 0, similar to a classical NOT gate.</span></label>
+<label class="opt"><input type="radio" name="q79" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">It creates entanglement between two qubits, allowing the state of one qubit to influence the state of another.</span></label>
+<label class="opt"><input type="radio" name="q79" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">It measures the state of a qubit and outputs the result as a classical bit.</span></label>
+<label class="opt"><input type="radio" name="q79" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It initializes all qubits in a quantum circuit to the state |0⟩.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. It creates entanglement between two qubits, allowing the state of one qubit to influence the state of another.</div>
+    </section>
+
+    <section class="q" data-i="80">
+      <div class="qh"><span class="qn">81</span><span class="qtext">Which of the following is a real physical system that can be used to implement a qubit?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q80" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">A classical transistor switching between 0 and 1</span></label>
+<label class="opt"><input type="radio" name="q80" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">A vibrating tuning fork</span></label>
+<label class="opt"><input type="radio" name="q80" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">A photon whose polarization can be controlled</span></label>
+<label class="opt"><input type="radio" name="q80" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">A standard computer memory cell</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. A photon whose polarization can be controlled</div>
+    </section>
+
+    <section class="q" data-i="81">
+      <div class="qh"><span class="qn">82</span><span class="qtext">What is the essential implication of Bell’s theorem?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q81" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">All quantum systems must be measured simultaneously</span></label>
+<label class="opt"><input type="radio" name="q81" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">No local hidden-variable theory can reproduce all quantum predictions</span></label>
+<label class="opt"><input type="radio" name="q81" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Entanglement requires faster-than-light communication</span></label>
+<label class="opt"><input type="radio" name="q81" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Quantum mechanics is incompatible with energy conservation</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. No local hidden-variable theory can reproduce all quantum predictions</div>
+    </section>
+
+    <section class="q" data-i="82">
+      <div class="qh"><span class="qn">83</span><span class="qtext">What do the results of Bell test experiments imply about the assumptions behind the EPR argument?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q82" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">They confirm that quantum correlations arise from faster-than-light communication between entangled particles.</span></label>
+<label class="opt"><input type="radio" name="q82" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">They show that quantum mechanics is incorrect because entanglement correlations never appear in real experiments.</span></label>
+<label class="opt"><input type="radio" name="q82" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">They prove that measurement outcomes are predetermined and independent of the experimental setup.</span></label>
+<label class="opt"><input type="radio" name="q82" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">They demonstrate that the EPR requirement of locality and the existence of hidden variables cannot both be true, since observed violations of Bell inequalities rule out all local hidden-variable theories.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. They demonstrate that the EPR requirement of locality and the existence of hidden variables cannot both be true, since observed violations of Bell inequalities rule out all local hidden-variable theories.</div>
+    </section>
+
+    <section class="q" data-i="83">
+      <div class="qh"><span class="qn">84</span><span class="qtext">In the context of the EPR argument, how does the debate over locality versus completeness reflect the philosophical divide between the realists (Einstein, Schrödinger, de Broglie) and the Copenhagen school (Bohr, Heisenberg)?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q83" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Realists argued that if quantum mechanics is complete, then it must allow instantaneous influences between distant systems; the Copenhagen school rejected this and demanded hidden variables.</span></label>
+<label class="opt"><input type="radio" name="q83" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Realists abandoned classical logic in favor of nonlocal explanations, while the Copenhagen school tried to reinterpret completeness mathematically rather than physically.</span></label>
+<label class="opt"><input type="radio" name="q83" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Realists accepted that quantum mechanics is complete but rejected locality, while the Copenhagen school insisted that locality must be preserved.</span></label>
+<label class="opt"><input type="radio" name="q83" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">Realists believed that locality should be preserved, so the perfect correlations in entanglement imply that quantum mechanics is incomplete, whereas the Copenhagen school viewed the theory as complete even if it abandons classical locality.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. Realists believed that locality should be preserved, so the perfect correlations in entanglement imply that quantum mechanics is incomplete, whereas the Copenhagen school viewed the theory as complete even if it abandons classical locality.</div>
+    </section>
+
+    <section class="q" data-i="84">
+      <div class="qh"><span class="qn">85</span><span class="qtext">Why is the wavefunction often described as a &quot;probability amplitude&quot;?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q84" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Because it measures the particle’s speed</span></label>
+<label class="opt"><input type="radio" name="q84" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Because it directly gives the energy of the particle</span></label>
+<label class="opt"><input type="radio" name="q84" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Because its square gives the probability density of finding the particle</span></label>
+<label class="opt"><input type="radio" name="q84" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Because it is always real and positive</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Because its square gives the probability density of finding the particle</div>
+    </section>
+
+    <section class="q" data-i="85">
+      <div class="qh"><span class="qn">86</span><span class="qtext">How does the photon model explain the dependence of photoelectron energy on light color (frequency)?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q85" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Photon energy is independent of frequency.</span></label>
+<label class="opt"><input type="radio" name="q85" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Each photon’s energy increases with frequency, so higher frequency light transfers more energy to electrons.</span></label>
+<label class="opt"><input type="radio" name="q85" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Higher frequency light has lower photon energy.</span></label>
+<label class="opt"><input type="radio" name="q85" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The number of photons depends on frequency, not energy.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Each photon’s energy increases with frequency, so higher frequency light transfers more energy to electrons.</div>
+    </section>
+
+    <section class="q" data-i="86">
+      <div class="qh"><span class="qn">87</span><span class="qtext">What would classical physics predict for the outcome of the Stern-Gerlach experiment?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q86" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">The beam would split into three parts</span></label>
+<label class="opt"><input type="radio" name="q86" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The beam would stay together and pass straight through</span></label>
+<label class="opt"><input type="radio" name="q86" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The beam would disappear entirely</span></label>
+<label class="opt"><input type="radio" name="q86" value="3" data-correct="1"><span class="lab">d.</span><span class="txt">The beam would spread continuously along the magnetic field direction</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：d. The beam would spread continuously along the magnetic field direction</div>
+    </section>
+
+    <section class="q" data-i="87">
+      <div class="qh"><span class="qn">88</span><span class="qtext">What makes neutrinos particularly difficult to detect?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q87" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">They interact extremely weakly with matter, allowing them to pass through entire planets without being stopped.</span></label>
+<label class="opt"><input type="radio" name="q87" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">They move too slowly for any detector to register.</span></label>
+<label class="opt"><input type="radio" name="q87" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">They constantly switch between being matter and antimatter.</span></label>
+<label class="opt"><input type="radio" name="q87" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">They emit strong electromagnetic radiation that disables detectors.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. They interact extremely weakly with matter, allowing them to pass through entire planets without being stopped.</div>
+    </section>
+
+    <section class="q" data-i="88">
+      <div class="qh"><span class="qn">89</span><span class="qtext">How do quantum gates enable quantum computers to process information differently than classical logic gates?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q88" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Quantum gates are physically faster than classical gates, but they operate on bits in the same way as classical logic gates.</span></label>
+<label class="opt"><input type="radio" name="q88" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Quantum gates only perform measurements, collapsing qubit states to classical bits for further processing.</span></label>
+<label class="opt"><input type="radio" name="q88" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Quantum gates allow qubits to exist in a superposition of states and perform parallel computations through unitary transformations, unlike classical gates that process bits sequentially.</span></label>
+<label class="opt"><input type="radio" name="q88" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Quantum gates convert qubits into classical bits, making them easier to process with traditional logic gates.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Quantum gates allow qubits to exist in a superposition of states and perform parallel computations through unitary transformations, unlike classical gates that process bits sequentially.</div>
+    </section>
+
+    <section class="q" data-i="89">
+      <div class="qh"><span class="qn">90</span><span class="qtext">How does doping change the behaviour of a semiconductor?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q89" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">It forces the semiconductor to behave like a superconductor at room temperature.</span></label>
+<label class="opt"><input type="radio" name="q89" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">It introduces extra electrons or holes, increasing the material’s ability to conduct electricity.</span></label>
+<label class="opt"><input type="radio" name="q89" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">It makes the material perfectly insulating by removing all charge carriers.</span></label>
+<label class="opt"><input type="radio" name="q89" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It causes the semiconductor to emit light instead of conducting electricity.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. It introduces extra electrons or holes, increasing the material’s ability to conduct electricity.</div>
+    </section>
+
+    <section class="q" data-i="90">
+      <div class="qh"><span class="qn">91</span><span class="qtext">How is the Born rule expressed in terms of bras and kets for the probability of obtaining the outcome associated with the eigenstate |ϕ⟩ when the system is in state |ψ⟩?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q90" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">|ψ⟩⟨ψ|ϕ⟩</span></label>
+<label class="opt"><input type="radio" name="q90" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">⟨ϕ|ψ⟩ + ⟨ψ|ϕ⟩</span></label>
+<label class="opt"><input type="radio" name="q90" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">|⟨ϕ|ψ⟩|²</span></label>
+<label class="opt"><input type="radio" name="q90" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">⟨ψ|ϕ⟩</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. |⟨ϕ|ψ⟩|²</div>
+    </section>
+
+    <section class="q" data-i="91">
+      <div class="qh"><span class="qn">92</span><span class="qtext">What is the meaning of the critical temperature of a superconductor?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q91" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">The temperature below which the material enters the superconducting phase and exhibits zero electrical resistance.</span></label>
+<label class="opt"><input type="radio" name="q91" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">The temperature above which the material becomes a perfect conductor.</span></label>
+<label class="opt"><input type="radio" name="q91" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">The temperature at which magnetic fields become stronger inside the material.</span></label>
+<label class="opt"><input type="radio" name="q91" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The temperature at which electrons stop vibrating and freeze in place.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. The temperature below which the material enters the superconducting phase and exhibits zero electrical resistance.</div>
+    </section>
+
+    <section class="q" data-i="92">
+      <div class="qh"><span class="qn">93</span><span class="qtext">Why was de Broglie’s hypothesis important for understanding atomic structure?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q92" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">It explained why electrons have charge</span></label>
+<label class="opt"><input type="radio" name="q92" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">It proved that atoms are made of smaller particles</span></label>
+<label class="opt"><input type="radio" name="q92" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">It provided a way to understand quantised orbits as standing waves</span></label>
+<label class="opt"><input type="radio" name="q92" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It showed that energy is conserved</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. It provided a way to understand quantised orbits as standing waves</div>
+    </section>
+
+    <section class="q" data-i="93">
+      <div class="qh"><span class="qn">94</span><span class="qtext">What is the purpose of applying a quantum gate to a qubit?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q93" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">To change the qubit’s state in a controlled way, such as flipping it or creating a superposition</span></label>
+<label class="opt"><input type="radio" name="q93" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">To remove all superposition and return the qubit to a classical bit</span></label>
+<label class="opt"><input type="radio" name="q93" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">To measure the qubit without disturbing its state</span></label>
+<label class="opt"><input type="radio" name="q93" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">To permanently fix the qubit to the value |0⟩ or |1⟩</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. To change the qubit’s state in a controlled way, such as flipping it or creating a superposition</div>
+    </section>
+
+    <section class="q" data-i="94">
+      <div class="qh"><span class="qn">95</span><span class="qtext">What does the concept of electron spin help explain in atomic physics?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q94" value="0" data-correct="1"><span class="lab">a.</span><span class="txt">The splitting of spectral lines in a magnetic field</span></label>
+<label class="opt"><input type="radio" name="q94" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Why electrons radiate light</span></label>
+<label class="opt"><input type="radio" name="q94" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Why electrons have mass</span></label>
+<label class="opt"><input type="radio" name="q94" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">The shape of atomic nuclei</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：a. The splitting of spectral lines in a magnetic field</div>
+    </section>
+
+    <section class="q" data-i="95">
+      <div class="qh"><span class="qn">96</span><span class="qtext">What key assumption did Bohr make about electrons in atoms?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q95" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Electrons can have any energy and move freely within the atom</span></label>
+<label class="opt"><input type="radio" name="q95" value="1" data-correct="1"><span class="lab">b.</span><span class="txt">Electrons occupy specific orbits with quantised energy levels</span></label>
+<label class="opt"><input type="radio" name="q95" value="2" data-correct="0"><span class="lab">c.</span><span class="txt">Electrons move in elliptical orbits without losing energy</span></label>
+<label class="opt"><input type="radio" name="q95" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Electrons are fixed in place and do not move</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：b. Electrons occupy specific orbits with quantised energy levels</div>
+    </section>
+
+    <section class="q" data-i="96">
+      <div class="qh"><span class="qn">97</span><span class="qtext">How do acceptor impurities create a p-type semiconductor?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q96" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Acceptor impurities eliminate all charge carriers, making the material insulating.</span></label>
+<label class="opt"><input type="radio" name="q96" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Acceptor impurities add extra electrons to the conduction band, increasing electron conduction.</span></label>
+<label class="opt"><input type="radio" name="q96" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Acceptor impurities create “holes” in the valence band by capturing electrons, enabling hole-based conductivity.</span></label>
+<label class="opt"><input type="radio" name="q96" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Acceptor impurities shrink the band gap, turning the semiconductor into a metal.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Acceptor impurities create “holes” in the valence band by capturing electrons, enabling hole-based conductivity.</div>
+    </section>
+
+    <section class="q" data-i="97">
+      <div class="qh"><span class="qn">98</span><span class="qtext">How does a quantum gate mathematically change the state of a qubit?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q97" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">It forces the qubit to collapse into either 0 or 1 before continuing the computation.</span></label>
+<label class="opt"><input type="radio" name="q97" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">It replaces the qubit’s state with a random new state chosen by the computer.</span></label>
+<label class="opt"><input type="radio" name="q97" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">It multiplies the qubit’s state vector by a matrix that represents the gate, producing a new state.</span></label>
+<label class="opt"><input type="radio" name="q97" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It stores extra copies of the qubit’s state so the computation can be undone later.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. It multiplies the qubit’s state vector by a matrix that represents the gate, producing a new state.</div>
+    </section>
+
+    <section class="q" data-i="98">
+      <div class="qh"><span class="qn">99</span><span class="qtext">Which of the following does NOT describe the Meissner effect?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q98" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">It causes magnetic field lines to be expelled from the interior of the superconductor.</span></label>
+<label class="opt"><input type="radio" name="q98" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">It is observed only when the material is below its critical temperature and in the superconducting phase.</span></label>
+<label class="opt"><input type="radio" name="q98" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">It increases the magnetic field inside the material when it becomes superconducting.</span></label>
+<label class="opt"><input type="radio" name="q98" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">It results in magnetic field lines bending around the superconducting region.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. It increases the magnetic field inside the material when it becomes superconducting.</div>
+    </section>
+
+    <section class="q" data-i="99">
+      <div class="qh"><span class="qn">100</span><span class="qtext">What is the fundamental nature of quantum entanglement, as revealed by experiments and theory?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q99" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Quantum entanglement is an illusion created by incomplete measurements. If all hidden variables were known, the correlations between particles could be fully explained using classical physics.</span></label>
+<label class="opt"><input type="radio" name="q99" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Quantum entanglement is a temporary state that occurs only when particles are close to each other. Once separated, the particles lose their entangled properties and behave independently.</span></label>
+<label class="opt"><input type="radio" name="q99" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Quantum entanglement is a phenomenon where two or more particles become correlated in such a way that the state of one particle is dependent on the state of the other, regardless of distance. This non-local connection cannot be explained by classical physics or local hidden variables, as demonstrated by Bell’s theorem and experiments like those of Clauser and Aspect.</span></label>
+<label class="opt"><input type="radio" name="q99" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Quantum entanglement is a result of particles exchanging information faster than the speed of light, which allows them to coordinate their properties in real-time.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Quantum entanglement is a phenomenon where two or more particles become correlated in such a way that the state of one particle is dependent on the state of the other, regardless of distance. This non-local connection cannot be explained by classical physics or local hidden variables, as demonstrated by Bell’s theorem and experiments like those of Clauser and Aspect.</div>
+    </section>
+
+    <section class="q" data-i="100">
+      <div class="qh"><span class="qn">101</span><span class="qtext">What was de Broglie’s key hypothesis about particles?</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q100" value="0" data-correct="0"><span class="lab">a.</span><span class="txt">Particles cannot move in a vacuum.</span></label>
+<label class="opt"><input type="radio" name="q100" value="1" data-correct="0"><span class="lab">b.</span><span class="txt">Particles lose energy over time.</span></label>
+<label class="opt"><input type="radio" name="q100" value="2" data-correct="1"><span class="lab">c.</span><span class="txt">Particles have wave-like properties, with a wavelength related to their momentum.</span></label>
+<label class="opt"><input type="radio" name="q100" value="3" data-correct="0"><span class="lab">d.</span><span class="txt">Particles always move in straight lines.</span></label>
+      </div>
+      <div class="ans" hidden>正确答案：c. Particles have wave-like properties, with a wavelength related to their momentum.</div>
+    </section>
+  </div>
+  <footer>
+    说明：题目与正确答案来自你 Moodle 账号中已完成的测验回顾记录，跨多次尝试去重汇总；可能不是完整题库。
+    同一道题在不同尝试中选项顺序可能不同，这里保留首次出现的版本。
+  </footer>
+</main>
+<script>
+(function(){
+  const qs = Array.from(document.querySelectorAll('.q'));
+  let answered = 0, correct = 0;
+  const score = document.getElementById('score');
+  function update(){
+    document.getElementById('score').textContent = '已答 ' + answered + ' / 101' + (answered ? ' · 正确 ' + correct : '');
+  }
+  qs.forEach(function(sec){
+    const ans = sec.querySelector('.ans');
+    sec.querySelectorAll('input[type=radio]').forEach(function(inp){
+      inp.addEventListener('change', function(){
+        if (sec.dataset.done) return;
+        sec.dataset.done = '1';
+        const right = inp.dataset.correct === '1';
+        answered++; if (right) correct++;
+        sec.querySelectorAll('.opt').forEach(function(l){ if (l.querySelector('input').dataset.correct === '1') l.classList.add('reveal'); });
+        inp.closest('.opt').classList.add(right ? 'correct' : 'wrong');
+        ans.hidden = false;
+        update();
+      });
+    });
+  });
+  document.getElementById('reveal').addEventListener('click', function(){
+    qs.forEach(function(sec){
+      sec.querySelector('.ans').hidden = false;
+      sec.querySelectorAll('.opt').forEach(function(l){ if (l.querySelector('input').dataset.correct === '1') l.classList.add('correct'); });
+      if (!sec.dataset.done) { sec.dataset.done = '1'; }
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    qs.forEach(function(sec){
+      delete sec.dataset.done;
+      sec.querySelectorAll('input').forEach(function(i){ i.checked = false; });
+      sec.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('correct','wrong','reveal'); });
+      sec.querySelector('.ans').hidden = true;
+    });
+    update();
+  });
+})();
+</script>
+</body>
+</html>

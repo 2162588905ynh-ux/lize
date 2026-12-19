@@ -1,0 +1,1101 @@
+/* ============================================================
+  丽泽 — 前端逻辑（原生 JS，无依赖）
+   ============================================================ */
+(() => {
+  "use strict";
+
+  const PREVIEWABLE = new Set(["pdf", "png", "jpg", "jpeg", "webp", "gif", "html", "htm", "svg"]);
+  const IMAGE_EXTS = new Set(["png", "jpg", "jpeg", "webp", "gif", "svg"]);
+  const TEXT_EXTS = new Set(["txt", "m", "tex", "md", "csv", "url", "json"]);
+  const AUDIO_EXTS = new Set(["wav", "mp3", "ogg", "m4a", "flac"]);
+  // 来源优先级：ISEP 的排前面，UTT 等外部学校的排最后
+  const SOURCE_RANK = { ISEP: 0, UTT: 2 };
+  const LS_LANG = "annales-lang";
+  const IS_LOCAL = ["127.0.0.1", "localhost", "[::1]", "::1"].includes(location.hostname);
+  const STATIC_MODE = window.ISEP_STATIC === true;
+  const ADMIN_TOKEN_KEY = "isep-admin-token";
+
+  const state = {
+    lang: "zh",
+    papers: [],
+    courses: {},
+    taxonomy: { semesters: [], subjects: [], categories: [] },
+    query: "",
+    semester: "",
+    subject: "",
+    year: "",
+    category: "all",
+    generatedAt: null,
+    batchMode: false,
+    batchDeleting: false,
+    visibleIds: [],
+    selected: new Set()
+  };
+
+  const $ = (sel) => document.querySelector(sel);
+  const el = {
+    search: $("#search"),
+    langBtns: document.querySelectorAll(".lang-switch button"),
+    statTotal: $("#statTotal"),
+    statCourses: $("#statCourses"),
+    statYears: $("#statYears"),
+    filterSemester: $("#filterSemester"),
+    filterSubject: $("#filterSubject"),
+    filterYear: $("#filterYear"),
+    chips: $("#categoryChips"),
+    rescan: $("#rescan"),
+    batchToggle: $("#batchToggle"),
+    batchBar: $("#batchBar"),
+    batchCount: $("#batchCount"),
+    batchSelectAll: $("#batchSelectAll"),
+    batchClear: $("#batchClear"),
+    batchDelete: $("#batchDelete"),
+    grid: $("#grid"),
+    empty: $("#empty"),
+    resultCount: $("#resultCount"),
+    builtAt: $("#builtAt"),
+    viewer: $("#viewer"),
+    viewerType: $("#viewerType"),
+    viewerTitle: $("#viewerTitle"),
+    viewerSub: $("#viewerSub"),
+    pdfBox: $("#pdfBox"),
+    viewerImage: $("#viewerImage"),
+    viewerFrame: $("#viewerFrame"),
+    viewerText: $("#viewerText"),
+    viewerAudio: $("#viewerAudio"),
+    viewerFallback: $("#viewerFallback"),
+    viewerDownload: $("#viewerDownload"),
+    viewerOpen: $("#viewerOpen"),
+    viewerClose: $("#viewerClose"),
+    buildTag: $("#buildTag")
+  };
+
+  /* ---------------- i18n / 分类标签 ---------------- */
+
+  function t(key) {
+    const dict = window.I18N[state.lang] || window.I18N.zh;
+    return dict[key] ?? key;
+  }
+
+  function taxLabel(kind, key) {
+    if (!key) return "";
+    const list = state.taxonomy[kind] || [];
+    const entry = list.find((x) => x.key === key);
+    if (entry && state.lang === "fr") return entry.fr || key;
+    return key;
+  }
+
+  function taxKeys(kind) {
+    const list = state.taxonomy[kind] || [];
+    return list.map((x) => x.key);
+  }
+
+  function orderedKeys(kind, present) {
+    const order = taxKeys(kind);
+    const extra = [...present].filter((k) => !order.includes(k)).sort();
+    return order.filter((k) => present.has(k)).concat(extra);
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "fr";
+    document.title = t("pageTitle");
+
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      node.textContent = t(node.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+      node.placeholder = t(node.dataset.i18nPlaceholder);
+    });
+
+    el.langBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
+    });
+
+    localStorage.setItem(LS_LANG, state.lang);
+  }
+
+  function setLang(lang) {
+    if (lang !== "fr" && lang !== "zh") return;
+    if (lang === state.lang) return;
+    state.lang = lang;
+    applyI18n();
+    renderFilters();
+    render();
+  }
+
+  /* ---------------- 数据 ---------------- */
+
+  function courseLabel(code) {
+    const meta = state.courses[code] || {};
+    const name = state.lang === "fr" ? (meta.name || meta.nameZh) : (meta.nameZh || meta.name);
+    return name ? `${code} · ${name}` : code;
+  }
+
+  function courseNameOnly(p) {
+    const meta = state.courses[p.course] || {};
+    const custom = state.lang === "fr" ? (p.courseName || p.courseNameZh) : (p.courseNameZh || p.courseName);
+    if (custom) return custom;
+    return state.lang === "fr" ? (meta.name || "") : (meta.nameZh || "");
+  }
+
+  function categoryLabel(p) {
+    if (p.category) return taxLabel("categories", p.category);
+    return t(`type_${p.type || "autre"}`) || p.type || "autre";
+  }
+
+  function yearLabel(p) {
+    if (p.academicYear) return p.academicYear;
+    return typeof p.year === "number" ? String(p.year) : "";
+  }
+
+  function formatSize(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return "";
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+    return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  }
+
+  async function loadData() {
+    const bust = `?v=${Date.now()}`;
+    let idx;
+    try {
+      const res = await fetch(`data/index.json${bust}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      idx = await res.json();
+    } catch (err) {
+      showFatal(
+        state.lang === "fr"
+          ? "Impossible de lire data/index.json. Lancez node tools/build-index.mjs, puis servez le site via node serve.mjs (n'ouvrez pas index.html en double-clic)."
+          : "读取 data/index.json 失败。请先运行 node tools/build-index.mjs 生成索引，再用 node serve.mjs 启动本地服务器打开（不要双击 index.html）。"
+      );
+      return;
+    }
+
+    state.papers = Array.isArray(idx.papers) ? idx.papers : [];
+    state.generatedAt = idx.generatedAt || null;
+    const validIds = new Set(state.papers.map((p) => p.id));
+    for (const id of [...state.selected]) {
+      if (!validIds.has(id)) state.selected.delete(id);
+    }
+
+    try {
+      const res = await fetch(`data/courses.json${bust}`, { cache: "no-store" });
+      state.courses = res.ok ? await res.json() : {};
+    } catch {
+      state.courses = {};
+    }
+    try {
+      const res = await fetch(`data/taxonomy.json${bust}`, { cache: "no-store" });
+      state.taxonomy = res.ok ? await res.json() : { semesters: [], subjects: [], categories: [] };
+    } catch {
+      state.taxonomy = { semesters: [], subjects: [], categories: [] };
+    }
+
+    renderFilters();
+    renderStats();
+    render();
+    maybeOpenFromHash();
+
+    if (state.generatedAt) {
+      const d = new Date(state.generatedAt);
+      el.builtAt.textContent = Number.isNaN(d.getTime())
+        ? ""
+        : d.toLocaleString(state.lang === "zh" ? "zh-CN" : "fr-FR", {
+            year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit"
+          });
+    }
+  }
+
+  /* ---------------- 筛选控件 ---------------- */
+
+  function fillSelect(select, options, current) {
+    select.innerHTML = "";
+    const all = document.createElement("option");
+    all.value = "";
+    all.textContent = t("all");
+    select.appendChild(all);
+    for (const { value, label } of options) {
+      const opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = label;
+      select.appendChild(opt);
+    }
+    select.value = current;
+    if (select.value !== current) select.value = "";
+  }
+
+  function renderFilters() {
+    const semPresent = new Set(state.papers.map((p) => p.semester).filter(Boolean));
+    const subPresent = new Set(state.papers.map((p) => p.subject).filter(Boolean));
+    const catPresent = new Set(state.papers.map((p) => p.category).filter(Boolean));
+    const years = [...new Set(state.papers.map((p) => p.year).filter((y) => typeof y === "number"))]
+      .sort((a, b) => b - a);
+    const hasUnknownYear = state.papers.some((p) => typeof p.year !== "number");
+
+    if (state.semester && !semPresent.has(state.semester)) state.semester = "";
+    if (state.subject && !subPresent.has(state.subject)) state.subject = "";
+    if (state.year && state.year !== "none" && !years.includes(Number(state.year))) state.year = "";
+    if (state.category !== "all" && !catPresent.has(state.category)) state.category = "all";
+
+    fillSelect(
+      el.filterSemester,
+      orderedKeys("semesters", semPresent).map((k) => ({ value: k, label: taxLabel("semesters", k) })),
+      state.semester
+    );
+    fillSelect(
+      el.filterSubject,
+      orderedKeys("subjects", subPresent).map((k) => ({ value: k, label: taxLabel("subjects", k) })),
+      state.subject
+    );
+    const yearOpts = years.map((y) => ({ value: String(y), label: String(y) }));
+    if (hasUnknownYear) yearOpts.push({ value: "none", label: t("yearUnknown") });
+    fillSelect(el.filterYear, yearOpts, state.year);
+
+    const order = ["all", ...orderedKeys("categories", catPresent)];
+    el.chips.innerHTML = "";
+    for (const cat of order) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.dataset.category = cat;
+      btn.setAttribute("aria-pressed", String(state.category === cat));
+      btn.textContent = cat === "all" ? t("all") : taxLabel("categories", cat);
+      btn.addEventListener("click", () => {
+        state.category = cat;
+        renderFilters();
+        render();
+      });
+      el.chips.appendChild(btn);
+    }
+  }
+
+  function renderStats() {
+    const courses = new Set(state.papers.map((p) => p.course || p.subject).filter(Boolean));
+    const years = new Set(state.papers.map((p) => p.year).filter((y) => typeof y === "number"));
+    el.statTotal.textContent = String(state.papers.length);
+    el.statCourses.textContent = String(courses.size);
+    el.statYears.textContent = String(years.size);
+  }
+
+  /* ---------------- 渲染 ---------------- */
+
+  function rankOf(kind, key) {
+    const i = taxKeys(kind).indexOf(key);
+    return i < 0 ? 999 : i;
+  }
+
+  function sourceRank(p) {
+    const s = String(p.source || "").toUpperCase();
+    if (s === "ISEP") return 0;
+    if (s === "UTT") return 2;
+    return 1;
+  }
+
+  function matches(p) {
+    if (state.semester && p.semester !== state.semester) return false;
+    if (state.subject && p.subject !== state.subject) return false;
+
+    if (state.year === "none" && typeof p.year === "number") return false;
+    if (state.year && state.year !== "none" && String(p.year) !== state.year) return false;
+
+    if (state.category !== "all" && p.category !== state.category) return false;
+
+    if (!state.query) return true;
+    const q = state.query.toLowerCase();
+    const meta = state.courses[p.course] || {};
+    const haystack = [
+      p.title, p.course, p.year, p.academicYear, p.type,
+      p.semester, p.subject, p.category, p.source,
+      p.courseName, p.courseNameZh,
+      meta.name, meta.nameZh,
+      ...(p.tags || [])
+    ].filter(Boolean).join(" ").toLowerCase();
+    return haystack.includes(q);
+  }
+
+  function render() {
+    const list = state.papers
+      .filter(matches)
+      .sort((a, b) => {
+        const ra = sourceRank(a), rb = sourceRank(b);
+        if (ra !== rb) return ra - rb;
+        const sa = rankOf("semesters", a.semester), sb = rankOf("semesters", b.semester);
+        if (sa !== sb) return sa - sb;
+        const ua = rankOf("subjects", a.subject), ub = rankOf("subjects", b.subject);
+        if (ua !== ub) return ua - ub;
+        const ca = rankOf("categories", a.category), cb = rankOf("categories", b.category);
+        if (ca !== cb) return ca - cb;
+        const ya = typeof a.year === "number" ? a.year : -1;
+        const yb = typeof b.year === "number" ? b.year : -1;
+        if (yb !== ya) return yb - ya;
+        if (a.course !== b.course) return a.course.localeCompare(b.course);
+        return a.title.localeCompare(b.title, state.lang === "zh" ? "zh" : "fr");
+      });
+
+    state.visibleIds = list.map((p) => p.id);
+    updateResultCount(list.length);
+    el.grid.innerHTML = "";
+
+    if (state.papers.length === 0) {
+      showEmptyState(t("emptyTitle"), t("emptyBody"), t("emptyHint"));
+      updateBatchUI();
+      return;
+    }
+    if (list.length === 0) {
+      showEmptyState(t("noResultsTitle"), t("noResultsBody"), null);
+      updateBatchUI();
+      return;
+    }
+
+    el.empty.hidden = true;
+    el.grid.hidden = false;
+
+    const frag = document.createDocumentFragment();
+    for (const p of list) makeCard(p, frag);
+    el.grid.appendChild(frag);
+    updateBatchUI();
+  }
+
+  function updateResultCount(shown) {
+    if (!el.resultCount) return;
+    el.resultCount.textContent = t("resultCount")
+      .replace("{shown}", String(shown))
+      .replace("{total}", String(state.papers.length));
+  }
+
+  function showEmptyState(title, bodyHtml, hint) {
+    el.grid.hidden = true;
+    el.empty.hidden = false;
+    el.empty.innerHTML = "";
+
+    const art = document.createElement("div");
+    art.className = "empty-art";
+    art.setAttribute("aria-hidden", "true");
+    art.innerHTML = '<svg viewBox="0 0 64 64"><path d="M14 8h26l10 10v38H14z"/><path d="M40 8v10h10"/><path d="M22 30h20M22 38h20M22 46h12"/></svg>';
+
+    const h2 = document.createElement("h2");
+    h2.textContent = title;
+
+    const p = document.createElement("p");
+    p.innerHTML = bodyHtml;
+
+    el.empty.append(art, h2, p);
+
+    if (hint) {
+      const hp = document.createElement("p");
+      hp.className = "empty-hint";
+      hp.innerHTML = hint;
+      el.empty.appendChild(hp);
+    }
+  }
+
+  function showFatal(msg) {
+    el.grid.hidden = true;
+    el.empty.hidden = false;
+    el.empty.innerHTML = "";
+    const h2 = document.createElement("h2");
+    h2.textContent = state.lang === "fr" ? "Erreur de chargement" : "加载失败";
+    const p = document.createElement("p");
+    p.textContent = msg;
+    el.empty.append(h2, p);
+  }
+
+  function askAdminToken(force) {
+    if (IS_LOCAL) return "";
+    let token = force ? "" : localStorage.getItem(ADMIN_TOKEN_KEY) || "";
+    if (!token) {
+      const input = window.prompt(t("adminPrompt"));
+      if (input === null) return null;
+      token = input.trim();
+      if (!token) return null;
+    }
+    return token;
+  }
+
+  async function postWrite(url, body) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const token = askAdminToken(attempt > 0);
+      if (token === null) {
+        const err = new Error(t("adminCancelled"));
+        err.cancelled = true;
+        throw err;
+      }
+      const headers = { "Content-Type": "application/json" };
+      if (token) headers["x-admin-token"] = token;
+      const res = await fetch(url, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body)
+      });
+      if (res.status === 403 && !IS_LOCAL && attempt === 0) {
+        localStorage.removeItem(ADMIN_TOKEN_KEY);
+        continue;
+      }
+      if (res.ok) {
+        if (!IS_LOCAL && token) localStorage.setItem(ADMIN_TOKEN_KEY, token);
+      } else if (res.status === 403 && !IS_LOCAL) {
+        localStorage.removeItem(ADMIN_TOKEN_KEY);
+      }
+      return res;
+    }
+    throw new Error(t("adminCancelled"));
+  }
+
+  async function deletePaper(p, btn) {
+    const msg = t("deleteConfirm").replace("{title}", p.title || p.file || "");
+    if (!window.confirm(msg)) return;
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = t("deleting");
+    }
+    try {
+      const res = await postWrite("api/delete", { file: p.file });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      await loadData();
+    } catch (err) {
+      if (err && err.cancelled) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = t("delete");
+        }
+        return;
+      }
+      console.error("删除失败：", err);
+      window.alert(`${t("deleteFail")}：${err.message || err}`);
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = t("delete");
+      }
+    }
+  }
+
+  function updateBatchUI() {
+    if (el.batchToggle) {
+      el.batchToggle.hidden = STATIC_MODE;
+      el.batchToggle.classList.toggle("active", state.batchMode);
+      el.batchToggle.textContent = t(state.batchMode ? "batchExit" : "batchSelect");
+    }
+    if (el.batchBar) el.batchBar.hidden = !state.batchMode;
+    if (el.batchCount) {
+      el.batchCount.textContent = t("batchCount").replace("{n}", String(state.selected.size));
+    }
+    if (el.batchDelete) {
+      el.batchDelete.disabled = state.selected.size === 0 || state.batchDeleting;
+      el.batchDelete.textContent = state.batchDeleting
+        ? t("deleting")
+        : t("batchDelete") + (state.selected.size ? ` (${state.selected.size})` : "");
+    }
+    if (el.batchSelectAll) el.batchSelectAll.disabled = state.visibleIds.length === 0;
+  }
+
+  function toggleBatchMode() {
+    state.batchMode = !state.batchMode;
+    if (!state.batchMode) state.selected.clear();
+    render();
+  }
+
+  function toggleSelected(id, force) {
+    if (!state.batchMode) return;
+    const on = force === undefined ? !state.selected.has(id) : Boolean(force);
+    if (on) state.selected.add(id);
+    else state.selected.delete(id);
+    const card = [...el.grid.querySelectorAll(".card")].find((c) => c.dataset.id === id);
+    if (card) {
+      card.classList.toggle("selected", on);
+      const check = card.querySelector(".card-check");
+      if (check) check.checked = on;
+    }
+    updateBatchUI();
+  }
+
+  function selectAllVisible() {
+    for (const id of state.visibleIds) state.selected.add(id);
+    render();
+  }
+
+  function clearSelection() {
+    state.selected.clear();
+    render();
+  }
+
+  async function deleteSelected() {
+    if (state.batchDeleting) return;
+    const files = state.papers
+      .filter((p) => state.selected.has(p.id))
+      .map((p) => p.file);
+    if (files.length === 0) return;
+    const msg = t("batchConfirm").replace("{n}", String(files.length));
+    if (!window.confirm(msg)) return;
+    state.batchDeleting = true;
+    updateBatchUI();
+    try {
+      const res = await postWrite("api/delete-batch", { files });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      state.selected.clear();
+      state.batchMode = false;
+      await loadData();
+    } catch (err) {
+      if (err && err.cancelled) return;
+      console.error("批量删除失败：", err);
+      window.alert(`${t("batchDeleteFail")}：${err.message || err}`);
+    } finally {
+      state.batchDeleting = false;
+      updateBatchUI();
+    }
+  }
+
+  function makeCard(p, parent) {
+    const card = document.createElement("div");
+    card.className = "card" + (state.batchMode && state.selected.has(p.id) ? " selected" : "");
+    card.dataset.type = p.type || "autre";
+    card.dataset.id = p.id;
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", p.title);
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    if (state.batchMode) {
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.className = "card-check";
+      check.checked = state.selected.has(p.id);
+      check.setAttribute("aria-label", t("batchSelect"));
+      check.addEventListener("click", (e) => e.stopPropagation());
+      check.addEventListener("change", () => toggleSelected(p.id, check.checked));
+      top.appendChild(check);
+    }
+
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.dataset.type = p.type || "autre";
+    badge.textContent = categoryLabel(p);
+    top.appendChild(badge);
+
+    const course = document.createElement("span");
+    course.className = "card-course";
+    course.textContent = p.course || taxLabel("subjects", p.subject) || "—";
+    top.appendChild(course);
+
+    const yearText = yearLabel(p);
+    if (yearText) {
+      const year = document.createElement("span");
+      year.className = "card-year";
+      year.textContent = yearText;
+      top.appendChild(year);
+    }
+
+    if (!state.batchMode && !STATIC_MODE) {
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "card-delete";
+      del.textContent = t("delete");
+      del.title = t("delete");
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        deletePaper(p, del);
+      });
+      del.addEventListener("keydown", (e) => e.stopPropagation());
+      top.appendChild(del);
+    }
+
+    const title = document.createElement("h3");
+    title.className = "card-title";
+    title.textContent = p.title || p.file;
+    card.title = title.textContent;
+
+    const sub = document.createElement("div");
+    sub.className = "card-source";
+    const pathBits = [taxLabel("semesters", p.semester), taxLabel("subjects", p.subject)].filter(Boolean);
+    if (p.source) pathBits.push(p.source);
+    sub.textContent = pathBits.join(" · ");
+    sub.title = pathBits.join(" · ");
+
+    const foot = document.createElement("div");
+    foot.className = "card-foot";
+
+    const ext = document.createElement("span");
+    ext.className = "ext";
+    ext.textContent = (p.ext || "file").toUpperCase();
+    foot.appendChild(ext);
+
+    const cname = document.createElement("span");
+    cname.textContent = courseNameOnly(p);
+    foot.appendChild(cname);
+
+    const size = document.createElement("span");
+    size.className = "size";
+    size.textContent = formatSize(p.size);
+    foot.appendChild(size);
+
+    card.append(top, title, sub, foot);
+    card.addEventListener("click", () => {
+      if (state.batchMode) toggleSelected(p.id);
+      else openViewer(p);
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (state.batchMode) toggleSelected(p.id);
+        else openViewer(p);
+      }
+    });
+    parent.appendChild(card);
+  }
+
+  /* ---------------- 详情 / 预览 ---------------- */
+
+  // PDF.js：把每页渲染成 canvas，任何浏览器都能滚动翻页（iframe 内嵌 PDF 在手机上不行）
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/pdfjs/pdf.worker.min.js";
+  }
+
+  let pdfRenderToken = 0;
+  let activePdfDoc = null;
+  let activePdfObserver = null;
+  let viewerToken = 0;
+
+  function destroyActivePdf() {
+    if (activePdfObserver) {
+      activePdfObserver.disconnect();
+      activePdfObserver = null;
+    }
+    if (activePdfDoc) {
+      const doc = activePdfDoc;
+      activePdfDoc = null;
+      try { doc.destroy(); } catch (_) { /* ignore */ }
+    }
+  }
+
+  /**
+   * PDF.js 渲染：大文件（教材可达 500 页 / 140MB）不能一次性把每页都渲染成 canvas，
+   * 否则浏览器内存会爆、弹窗卡死。这里先放占位、滚动到附近才渲染，最多并发 2 页。
+   */
+  async function renderPdfInto(box, url) {
+    const token = ++pdfRenderToken;
+    box.hidden = false;
+    box.innerHTML = "";
+    const loading = document.createElement("p");
+    loading.className = "pdf-loading";
+    loading.textContent = t("loadingDoc");
+    box.appendChild(loading);
+
+    try {
+      destroyActivePdf();
+      const task = window.pdfjsLib.getDocument(url);
+      task.onProgress = ({ loaded, total }) => {
+        if (token !== pdfRenderToken || !total) return;
+        loading.textContent = `${t("loadingDoc")} ${Math.round((loaded / total) * 100)}%`;
+      };
+      const doc = await task.promise;
+      if (token !== pdfRenderToken) { try { doc.destroy(); } catch (_) { /* ignore */ } return false; }
+      activePdfDoc = doc;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const boxWidth = Math.max(320, (box.clientWidth || 900) - 32);
+      const first = await doc.getPage(1);
+      if (token !== pdfRenderToken) return false;
+      const firstBase = first.getViewport({ scale: 1 });
+      const pageCssWidth = Math.floor(boxWidth);
+      const ratio = firstBase.height / firstBase.width;
+      const estHeight = Math.max(80, Math.round(pageCssWidth * ratio));
+
+      box.innerHTML = "";
+      el.viewerFallback.hidden = true;
+      const numPages = doc.numPages;
+
+      const slots = [];
+      for (let i = 1; i <= numPages; i++) {
+        const slot = document.createElement("div");
+        slot.className = "pdf-slot";
+        slot.dataset.page = String(i);
+        slot.style.width = `${pageCssWidth}px`;
+        slot.style.height = `${estHeight}px`;
+        box.appendChild(slot);
+        slots.push(slot);
+      }
+
+      let activeRenders = 0;
+      const pending = [];
+      let closed = false;
+
+      const renderPage = async (slot, pageNum) => {
+        try {
+          const page = await doc.getPage(pageNum);
+          if (token !== pdfRenderToken || closed) return;
+          const vp1 = page.getViewport({ scale: 1 });
+          const scale = pageCssWidth / vp1.width;
+          const viewport = page.getViewport({ scale: scale * dpr });
+          const canvas = document.createElement("canvas");
+          canvas.className = "pdf-page";
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          canvas.style.width = `${pageCssWidth}px`;
+          canvas.style.height = `${Math.floor(pageCssWidth * (vp1.height / vp1.width))}px`;
+          await page.render({ canvasContext: canvas.getContext("2d", { alpha: false }), viewport }).promise;
+          if (token !== pdfRenderToken || closed) return;
+          slot.style.height = "auto";
+          slot.style.background = "transparent";
+          slot.replaceChildren(canvas);
+          slot.dataset.state = "done";
+        } catch (err) {
+          if (token !== pdfRenderToken || closed) return;
+          console.error(`PDF 第 ${pageNum} 页渲染失败：`, err);
+          slot.dataset.state = "error";
+          slot.style.height = "auto";
+          slot.innerHTML = "";
+          const p = document.createElement("p");
+          p.className = "pdf-page-error";
+          p.textContent = t("pdfPageError");
+          slot.appendChild(p);
+        }
+      };
+
+      const pump = () => {
+        if (closed || token !== pdfRenderToken) return;
+        while (activeRenders < 2 && pending.length) {
+          const item = pending.shift();
+          activeRenders++;
+          renderPage(item.slot, item.num).finally(() => {
+            activeRenders--;
+            if (token === pdfRenderToken && !closed) pump();
+          });
+        }
+      };
+
+      const schedule = (slot) => {
+        if (slot.dataset.state) return;
+        slot.dataset.state = "queued";
+        pending.push({ slot, num: Number(slot.dataset.page) });
+        pump();
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const slot = entry.target;
+            io.unobserve(slot);
+            schedule(slot);
+          }
+        },
+        { root: box, rootMargin: "800px 0px", threshold: 0 }
+      );
+      activePdfObserver = io;
+      for (const s of slots) io.observe(s);
+      return true;
+    } catch (err) {
+      if (token !== pdfRenderToken) return false;
+      console.error("PDF 渲染失败：", err, {
+        url,
+        workerSrc: window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions.workerSrc,
+        version: window.pdfjsLib && window.pdfjsLib.version,
+      });
+      box.hidden = true;
+      box.innerHTML = "";
+      return false;
+    }
+  }
+
+  /** 显示兜底提示（无法预览时给出明确文案，而不是留一块空白） */
+  function showFallback(message) {
+    if (!el.viewerFallback) return;
+    el.viewerFallback.hidden = false;
+    const fp = el.viewerFallback.querySelector("p");
+    if (fp) fp.textContent = message;
+  }
+
+  function openViewer(p) {
+    const myToken = ++viewerToken;
+    pdfRenderToken++;
+    destroyActivePdf();
+    el.viewerType.textContent = categoryLabel(p);
+    el.viewerType.dataset.type = p.type || "autre";
+    el.viewerTitle.textContent = p.title || p.file;
+
+    const parts = [];
+    const pathBits = [taxLabel("semesters", p.semester), taxLabel("subjects", p.subject)].filter(Boolean);
+    if (pathBits.length) parts.push(pathBits.join(" / "));
+    if (p.course) parts.push(p.course);
+    const cname = courseNameOnly(p);
+    if (cname) parts.push(cname);
+    const yl = yearLabel(p);
+    if (yl) parts.push(yl);
+    const size = formatSize(p.size);
+    if (size) parts.push(size);
+    el.viewerSub.textContent = parts.join(" · ");
+
+    const ext = (p.ext || "").toLowerCase();
+    const canPreview = PREVIEWABLE.has(ext);
+    const isImage = IMAGE_EXTS.has(ext);
+    const wantsPdf = ext === "pdf";
+    // PDF 一律用 PDF.js canvas 渲染：桌面 Edge/Chrome 的 <iframe> 内嵌 PDF 可能空白，
+    // 之前已经出现过白屏。渲染失败则显示兜底提示，不留白。
+    const useCanvas = wantsPdf && !!window.pdfjsLib && !!el.pdfBox;
+
+    if (el.pdfBox) {
+      el.pdfBox.hidden = true;
+      el.pdfBox.innerHTML = "";
+    }
+    if (el.viewerImage) {
+      el.viewerImage.hidden = true;
+      el.viewerImage.removeAttribute("src");
+    }
+    el.viewerFrame.hidden = true;
+    el.viewerFrame.removeAttribute("src");
+    el.viewerFallback.hidden = true;
+    if (el.viewerText) {
+      el.viewerText.hidden = true;
+      el.viewerText.textContent = "";
+    }
+    if (el.viewerAudio) {
+      el.viewerAudio.pause();
+      el.viewerAudio.hidden = true;
+      el.viewerAudio.removeAttribute("src");
+    }
+
+    el.viewerDownload.href = p.file;
+    el.viewerDownload.setAttribute("download", "");
+    el.viewerOpen.href = p.file;
+
+    // 先打开弹窗，再渲染：否则隐藏状态下 box.clientWidth 为 0，canvas 宽度会算错
+    if (!el.viewer.open) el.viewer.showModal();
+
+    if (isImage && el.viewerImage) {
+      el.viewerImage.src = p.file;
+      el.viewerImage.alt = p.title || p.file;
+      el.viewerImage.hidden = false;
+    } else if (wantsPdf) {
+      if (useCanvas) {
+        renderPdfInto(el.pdfBox, p.file).then((ok) => {
+          if (!ok) showFallback(t("pdfError"));
+        });
+      } else {
+        showFallback(t("pdfError"));
+      }
+    } else if (AUDIO_EXTS.has(ext) && el.viewerAudio) {
+      el.viewerAudio.src = p.file;
+      el.viewerAudio.hidden = false;
+    } else if (TEXT_EXTS.has(ext) && el.viewerText) {
+      el.viewerText.hidden = false;
+      el.viewerText.textContent = t("loadingDoc");
+      fetch(p.file, { cache: "no-store" })
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.text();
+        })
+        .then((text) => {
+          if (myToken !== viewerToken) return;
+          const MAX = 400000;
+          if (text.length > MAX) text = text.slice(0, MAX) + "\n\n…（文件较长，已截断，完整内容请下载查看）";
+          el.viewerText.textContent = text;
+        })
+        .catch((err) => {
+          if (myToken !== viewerToken) return;
+          console.error("文本预览失败：", err);
+          el.viewerText.hidden = true;
+          el.viewerText.textContent = "";
+          showFallback(t("previewUnavailable"));
+        });
+    } else if (ext === "html" || ext === "htm") {
+      // 说明页等纯静态 HTML 直接提取文字显示：部分手机/内嵌浏览器里 iframe 会白屏
+      el.viewerText.hidden = false;
+      el.viewerText.textContent = t("loadingDoc");
+      fetch(p.file, { cache: "no-store" })
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.text();
+        })
+        .then((raw) => {
+          if (myToken !== viewerToken) return;
+          const doc = new DOMParser().parseFromString(raw, "text/html");
+          const interactive = doc.querySelector(
+            "script, iframe, canvas, video, audio, form, input, select, textarea, button, object, embed"
+          );
+          if (interactive) {
+            el.viewerText.hidden = true;
+            el.viewerText.textContent = "";
+            el.viewerFrame.hidden = false;
+            el.viewerFrame.src = p.file;
+            return;
+          }
+          doc.querySelectorAll("script, style, noscript, template").forEach((n) => n.remove());
+          doc.querySelectorAll("br").forEach((n) => n.replaceWith("\n"));
+          doc
+            .querySelectorAll("p, div, li, tr, h1, h2, h3, h4, h5, h6, section, article, table, ul, ol")
+            .forEach((n) => n.append("\n"));
+          const text = ((doc.body && doc.body.textContent) || "")
+            .replace(/\u00a0/g, " ")
+            .replace(/[ \t]+\n/g, "\n")
+            .replace(/\n{3,}/g, "\n\n")
+            .trim();
+          if (!text) {
+            el.viewerText.hidden = true;
+            el.viewerText.textContent = "";
+            el.viewerFrame.hidden = false;
+            el.viewerFrame.src = p.file;
+            return;
+          }
+          el.viewerText.textContent = text;
+        })
+        .catch(() => {
+          if (myToken !== viewerToken) return;
+          el.viewerText.hidden = true;
+          el.viewerText.textContent = "";
+          el.viewerFrame.hidden = false;
+          el.viewerFrame.src = p.file;
+        });
+    } else if (canPreview) {
+      el.viewerFrame.hidden = false;
+      el.viewerFrame.src = p.file;
+    } else {
+      showFallback(t("previewUnavailable"));
+    }
+
+    history.replaceState(null, "", `#${encodeURIComponent(p.id)}`);
+  }
+
+  function cleanupViewer() {
+    pdfRenderToken++;
+    viewerToken++;
+    destroyActivePdf();
+    if (el.pdfBox) {
+      el.pdfBox.hidden = true;
+      el.pdfBox.innerHTML = "";
+    }
+    if (el.viewerImage) {
+      el.viewerImage.hidden = true;
+      el.viewerImage.removeAttribute("src");
+    }
+    if (el.viewerText) {
+      el.viewerText.hidden = true;
+      el.viewerText.textContent = "";
+    }
+    if (el.viewerAudio) {
+      el.viewerAudio.pause();
+      el.viewerAudio.hidden = true;
+      el.viewerAudio.removeAttribute("src");
+    }
+    el.viewerFrame.hidden = true;
+    el.viewerFrame.removeAttribute("src");
+    if (el.viewerFallback) el.viewerFallback.hidden = true;
+  }
+
+  function closeViewer() {
+    if (el.viewer.open) {
+      el.viewer.close(); // close 事件里统一清理
+    } else {
+      cleanupViewer();
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+
+  function maybeOpenFromHash() {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!id) return;
+    const p = state.papers.find((x) => x.id === id);
+    if (p) openViewer(p);
+  }
+
+  /* ---------------- 事件 ---------------- */
+
+  /** 让本地服务器重跑 tools/build-index.mjs，然后重新载入索引 */
+  async function rescan() {
+    const btn = el.rescan;
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = t("rescanning");
+    let ok = false;
+    try {
+      const res = await fetch("api/rebuild", { cache: "no-store" });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.output || "rebuild failed");
+      await loadData();
+      ok = true;
+      btn.textContent = t("rescanOk");
+    } catch (err) {
+      console.error("重新扫描失败：", err);
+      btn.textContent = t("rescanFail");
+    } finally {
+      setTimeout(() => {
+        btn.textContent = t("rescan");
+        btn.disabled = false;
+      }, ok ? 1600 : 2600);
+    }
+  }
+
+  function bind() {
+    el.langBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    let timer;
+    el.search.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        state.query = el.search.value.trim();
+        render();
+      }, 140);
+    });
+
+    el.filterSemester.addEventListener("change", () => {
+      state.semester = el.filterSemester.value;
+      render();
+    });
+
+    el.filterSubject.addEventListener("change", () => {
+      state.subject = el.filterSubject.value;
+      render();
+    });
+
+    el.filterYear.addEventListener("change", () => {
+      state.year = el.filterYear.value;
+      render();
+    });
+
+    el.rescan?.addEventListener("click", rescan);
+    el.batchToggle?.addEventListener("click", toggleBatchMode);
+    el.batchSelectAll?.addEventListener("click", selectAllVisible);
+    el.batchClear?.addEventListener("click", clearSelection);
+    el.batchDelete?.addEventListener("click", deleteSelected);
+
+    el.viewer.addEventListener("click", (e) => {
+      if (e.target === el.viewer) closeViewer();
+    });
+
+    el.viewer.addEventListener("close", () => {
+      cleanupViewer();
+      history.replaceState(null, "", location.pathname + location.search);
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (!location.hash) {
+        if (el.viewer.open) el.viewer.close();
+        return;
+      }
+      maybeOpenFromHash();
+    });
+  }
+
+  /* ---------------- 启动 ---------------- */
+
+  function init() {
+    const saved = localStorage.getItem(LS_LANG);
+    state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
+    if (el.buildTag) el.buildTag.textContent = "v15";
+    if (STATIC_MODE) {
+      document.querySelectorAll(".upload-top-link, #upload, #rescan, #batchToggle")
+        .forEach((node) => { node.hidden = true; });
+    }
+    applyI18n();
+    bind();
+    loadData();
+  }
+
+  init();
+})();

@@ -1,0 +1,36 @@
+{
+  "semesters": [
+    { "key": "大一上", "fr": "1re année · S1" },
+    { "key": "大一下", "fr": "1re année · S2" },
+    { "key": "大二上", "fr": "2e année · S3" },
+    { "key": "大二下", "fr": "2e année · S4" },
+    { "key": "大三上", "fr": "3e année · S5" },
+    { "key": "大三下", "fr": "3e année · S6" },
+    { "key": "大四上", "fr": "4e année · S7" },
+    { "key": "大四下", "fr": "4e année · S8" }
+  ],
+  "subjects": [
+    { "key": "数学", "fr": "Mathématiques" },
+    { "key": "线性代数", "fr": "Algèbre linéaire" },
+    { "key": "物理", "fr": "Physique" },
+    { "key": "信号与系统", "fr": "Signaux & Systèmes" },
+    { "key": "编程", "fr": "Informatique / Programmation" },
+    { "key": "电子", "fr": "Électronique" },
+    { "key": "环境", "fr": "Société, environnement & entreprise" },
+    { "key": "商业管理", "fr": "Entreprise / Gestion" },
+    { "key": "语言", "fr": "Langues" },
+    { "key": "项目", "fr": "Projets" },
+    { "key": "其他", "fr": "Autres" }
+  ],
+  "categories": [
+    { "key": "试卷", "fr": "Examens" },
+    { "key": "课件", "fr": "Cours" },
+    { "key": "笔记", "fr": "Notes" },
+    { "key": "练习", "fr": "Exercices / TD" },
+    { "key": "实验", "fr": "TP / Labs" },
+    { "key": "项目", "fr": "Projets" },
+    { "key": "教材", "fr": "Manuels" },
+    { "key": "截图", "fr": "Captures" },
+    { "key": "其他", "fr": "Autres" }
+  ]
+}

@@ -1,0 +1,10 @@
+--- p1 ---
+REPORT  Part 1 is divided into two sections. The first section is an analysis of a positive power supply.
+--- p2 ---
+The second part is the study of the negative power supply, which is divided into two sections. On the left is  the charge pump, and its operation consists of two different phases. One phase is the charging phase, as  shown in the left figure; the second phase is the discharging phase, as shown in the right figure. During the  second phase, the output voltage is approximately 7V.  For the oscillator, we first calculate its relevant data.  We then simulate this part using the TINA software. It can be observed that the final experimental data agrees  with the theoretical value ， the output voltage is approximately 7V.
+--- p3 ---
+Since the Schottky diode BAT48 is not available in TINA, we use the diode model SD1 MBRM120L for  simulation.  Implementation
+--- p4 ---
+Validation and any issues encountered  In the TINA software simulation part, I incorrectly connected one wire in the oscillator section, which  prevented the simulation from succeeding. Additionally, incorrect input values for some capacitors also  contributed to the simulation failure. In the soldering part, the main issue was the disorganized soldering  sequence, which ultimately led to the discovery that one capacitor was not soldered onto the circuit board. I  believe this was the main reason why the actual measurement was not successful.  In summary, I believe the main takeaway from this project is the importance of reasonable time allocation.  The most direct manifestation was that I spent too much time on the TINA software, which made the final  soldering stage too rushed and led to the issue of missing a capacitor. As for TINA, I lacked effective methods  for verification, or rather, the checking process was too disorganized, which caused the problems to go  unnoticed for a long time.  Part   4  This section includes a circuit for detecting the arrival of a new cycle and a pulse generator circuit.  For   the   first   part,the   wave   detector:
+--- p5 ---
+For   the   second   part,the   pulse   generator:

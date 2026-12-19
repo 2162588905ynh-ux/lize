@@ -1,0 +1,122 @@
+{
+  "CS.1106": {
+    "name": "Electromagnétisme I — Électrocinétique",
+    "nameZh": "电磁学 I（电路）"
+  },
+  "CS.1108": {
+    "name": "Informatique / Computer Science",
+    "nameZh": "计算机科学"
+  },
+  "CS.1109": {
+    "name": "Outils de développement",
+    "nameZh": "开发工具"
+  },
+  "CS.1207": {
+    "name": "Physique — Électromagnétisme II",
+    "nameZh": "物理：电磁学 II"
+  },
+  "CS.1258": {
+    "name": "Deterministic and Probabilistic Modeling",
+    "nameZh": "确定性建模与概率建模"
+  },
+  "CS.2306": {
+    "name": "Vibrations et Ondes",
+    "nameZh": "振动与波"
+  },
+  "CS.2307": {
+    "name": "Algèbre linéaire / Méthodes numériques",
+    "nameZh": "线性代数与数值方法"
+  },
+  "CS.2309": {
+    "name": "Mécanique quantique et applications",
+    "nameZh": "量子力学与应用"
+  },
+  "CT.1103": {
+    "name": "Informatique",
+    "nameZh": "计算机科学"
+  },
+  "CT.1105": {
+    "name": "Bureau d'études — Électronique et Humanités",
+    "nameZh": "工程实践（电子与人文）"
+  },
+  "CT.1207": {
+    "name": "Informatique / Computer Science (S2)",
+    "nameZh": "计算机科学 II"
+  },
+  "CT.1207-BE": {
+    "name": "Bureau d'études — Électronique",
+    "nameZh": "工程实践：电子"
+  },
+  "CT.1208": {
+    "name": "Signals & Systems I",
+    "nameZh": "信号与系统 I"
+  },
+  "CT.2306": {
+    "name": "Signaux & Systèmes II",
+    "nameZh": "信号与系统 II"
+  },
+  "CT.2406": {
+    "name": "Signaux & Systèmes III",
+    "nameZh": "信号与系统 III"
+  },
+  "CT.2451": {
+    "name": "Digital Communication Project",
+    "nameZh": "数字通信项目"
+  },
+  "CH.1106": {
+    "name": "Société, Environnement et Entreprise",
+    "nameZh": "社会、环境与企业"
+  },
+  "CH.1109": {
+    "name": "Anglais",
+    "nameZh": "英语"
+  },
+  "CH.1204": {
+    "name": "Humanisme et numérique",
+    "nameZh": "人文与数字"
+  },
+  "CH.2307": {
+    "name": "Introduction Numérique Responsable / Fonctions des Entreprises",
+    "nameZh": "负责任的数字 / 企业职能"
+  },
+  "CH.2309": {
+    "name": "Anglais",
+    "nameZh": "英语"
+  },
+  "CH.2411": {
+    "name": "Anglais",
+    "nameZh": "英语"
+  },
+  "PTS": {
+    "name": "Projet Technique Spécifique",
+    "nameZh": "专业技术项目"
+  },
+  "ISEP-DEV": {
+    "name": "Développement logiciel & Shell",
+    "nameZh": "软件开发与 Shell"
+  },
+  "MT01": {
+    "name": "Analyse I (UTT)",
+    "nameZh": "分析 I（UTT）"
+  },
+  "MT02": {
+    "name": "Algèbre 1 & Compléments d'Analyse (UTT)",
+    "nameZh": "代数 1 与分析补充（UTT）"
+  },
+  "PHYS11": {
+    "name": "Mécanique du point (UTT)",
+    "nameZh": "质点力学（UTT）"
+  },
+  "MS11": {
+    "name": "Mesure physique et Instrumentation (UTT)",
+    "nameZh": "物理测量与仪器（UTT）"
+  },
+  "FR": {
+    "name": "Français",
+    "nameZh": "法语"
+  },
+  "CS.1107": {
+    "name": "Mathématiques",
+    "nameZh": "数学"
+  }
+}

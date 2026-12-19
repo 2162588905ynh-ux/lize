@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏰 Lab: Tower Defense - Inheritance & Polymorphism in Python</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1b2838 0%, #2a3f54 50%, #1a332e 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: drift linear infinite;
+        }
+
+        .particle.fire {
+            background: radial-gradient(circle, rgba(255, 120, 50, 0.9) 0%, transparent 70%);
+        }
+
+        .particle.ice {
+            background: radial-gradient(circle, rgba(100, 200, 255, 0.8) 0%, transparent 70%);
+        }
+
+        .particle.poison {
+            background: radial-gradient(circle, rgba(120, 255, 80, 0.7) 0%, transparent 70%);
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 170, 50, 0.5);
+            background: linear-gradient(90deg, #ffaa33, #ff6644, #ffaa33);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 5px;
+            margin: 20px 0 30px;
+            border: 2px solid rgba(255, 170, 50, 0.3);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #ffaa33, #ff6644);
+            height: 25px;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1b2838;
+            font-weight: bold;
+            font-size: 0.9em;
+            min-width: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            color: #d45500;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ffaa33;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: #1b2838;
+            margin: 20px 0 10px;
+            font-size: 1.1em;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #fff8ee, #ffe8c2);
+            border-left: 4px solid #ffaa33;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        .info-box strong {
+            color: #b35900;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-left: 4px solid #e94560;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-left: 4px solid #28a745;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        .concept-box {
+            background: linear-gradient(135deg, #e7e9fd, #d4d7f5);
+            border-left: 4px solid #6c5ce7;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: linear-gradient(135deg, #1b2838, #2a3f54);
+            color: #ffaa33;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #2d3436;
+            color: #ffaa33;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85em;
+            line-height: 1.5;
+            margin: 15px 0;
+            position: relative;
+            border: 2px solid #ffaa33;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 0.75em;
+            color: #ffaa33;
+            text-transform: uppercase;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 70px;
+            background: #d45500;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.75em;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #b34700;
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        .comment { color: #6b7280; }
+        .keyword { color: #f472b6; }
+        .string { color: #a5f3fc; }
+        .function { color: #fbbf24; }
+        .number { color: #a5f3fc; }
+        .decorator { color: #22d3ee; }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-radius: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .task-item:hover {
+            background: #fff8ee;
+            border-color: #ffaa33;
+        }
+
+        .task-item.completed {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .task-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #d45500;
+        }
+
+        .task-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .task-item.completed label {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+
+        ul, ol {
+            margin: 10px 0 10px 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .bonus-section {
+            background: linear-gradient(135deg, #2d3436, #1b2838);
+            color: white;
+            border: 2px solid #ffaa33;
+        }
+
+        .bonus-section h2 {
+            color: #ffaa33;
+            border-bottom-color: #ff6644;
+        }
+
+        .bonus-section p, .bonus-section li {
+            color: #e2e8f0;
+        }
+
+        .bonus-section .task-item {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .bonus-section .task-item:hover {
+            background: rgba(255, 170, 50, 0.2);
+        }
+
+        .bonus-section .task-item.completed {
+            background: rgba(40, 167, 69, 0.3);
+        }
+
+        .bonus-section .task-item label {
+            color: white;
+        }
+
+        .bonus-section .task-item.completed label {
+            color: #aaa;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #d45500, #ff6644);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .checklist-section {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border: 2px solid #28a745;
+            margin-top: 30px;
+        }
+
+        .checklist-section h2 {
+            color: #155724;
+            border-bottom-color: #28a745;
+        }
+
+        .hierarchy-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            line-height: 1.8;
+            margin: 15px 0;
+            border: 2px solid #6c5ce7;
+        }
+
+        .hierarchy-box .cls-abstract { color: #ff6b6b; }
+        .hierarchy-box .cls-parent { color: #fbbf24; }
+        .hierarchy-box .cls-child { color: #4ade80; }
+        .hierarchy-box .cls-mixin { color: #22d3ee; }
+        .hierarchy-box .arrow { color: #6b7280; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9em;
+        }
+
+        .tower-icon {
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .game-preview {
+            background: #1b2838;
+            border: 2px solid #ffaa33;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+            color: #e2e8f0;
+        }
+
+        .game-preview .path {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1.5em;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8em; }
+            .card { padding: 20px; }
+            .code-block { font-size: 0.75em; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <h1><span class="tower-icon">🏰</span> Lab: Tower Defense <span class="tower-icon">⚔️</span></h1>
+            <p>Inheritance & Polymorphism with Pygame</p>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%">0%</div>
+            </div>
+        </header>
+
+        <!-- Context -->
+        <div class="card">
+            <h2>📋 Context</h2>
+            <p>Waves of enemies are invading your territory by following a path! Your mission: place <strong>defensive towers</strong> that automatically shoot to stop them. Each enemy type and each tower type has a <strong>unique behavior</strong>, made possible through <strong>inheritance</strong> and <strong>polymorphism</strong>.</p>
+
+            <div class="game-preview">
+                <strong>🎮 Game Preview</strong>
+                <div class="path">
+                    🚪 → 💀 → 💀 → 🧟 → 💀 → 👹 → → → → 🏠
+                </div>
+                <p style="font-size: 0.9em; opacity: 0.8;">Enemies follow the path. Your towers (🔫) eliminate them before they reach your base (🏠)</p>
+            </div>
+
+            <div class="info-box">
+                <strong>⏱️ Duration:</strong> 1 hour<br>
+                <strong>📚 Prerequisites:</strong> Lesson on inheritance and polymorphism, Aquarium and Arena Labs
+            </div>
+        </div>
+
+        <!-- Learning Objectives -->
+        <div class="card">
+            <h2>🎯 Learning Objectives</h2>
+            <ul>
+                <li>Create a <strong>class hierarchy</strong> using inheritance (<code>class Child(Parent)</code>)</li>
+                <li>Use <code>super().__init__()</code> to call the parent constructor</li>
+                <li><strong>Override</strong> methods in child classes</li>
+                <li>Leverage <strong>polymorphism</strong>: one loop, different behaviors</li>
+                <li>Use an <strong>abstract class</strong> (<code>ABC</code>) to enforce a contract</li>
+                <li>Create a <strong>Mixin</strong> to add cross-cutting functionality</li>
+            </ul>
+        </div>
+
+        <!-- Key Concepts -->
+        <div class="card">
+            <h2>📚 Key Concepts Review</h2>
+
+            <div class="concept-box">
+                <strong>🧬 Inheritance:</strong> A child class inherits attributes and methods from its parent class. It can <strong>override</strong> them for different behavior.<br>
+                <code>class Skeleton(Enemy):</code> → Skeleton <em>is an</em> Enemy
+            </div>
+
+            <div class="concept-box">
+                <strong>🎭 Polymorphism:</strong> You call the same method on objects of different types, and each reacts in its own way.<br>
+                <code>for entity in list: entity.act()</code> → each type does something different
+            </div>
+
+            <div class="concept-box">
+                <strong>🔒 Abstract Class (ABC):</strong> A class that cannot be instantiated directly. It <strong>forces</strong> subclasses to implement certain methods.<br>
+                <code>@abstractmethod</code> → "You MUST override this method!"
+            </div>
+
+            <div class="concept-box">
+                <strong>🧩 Mixin:</strong> A small class that adds reusable behavior without being a "real" parent.<br>
+                <code>class Skeleton(LootMixin, Enemy):</code> → the Skeleton can drop loot
+            </div>
+        </div>
+
+        <!-- Class Hierarchy -->
+        <div class="card">
+            <h2>🗺️ Class Hierarchy to Build</h2>
+            <p>Here is the complete architecture you will implement step by step:</p>
+
+            <div class="hierarchy-box">
+<span class="cls-abstract">Entity (ABC)</span> <span class="arrow">── abstract class, cannot be instantiated</span>
+<span class="arrow">  ├──</span> <span class="cls-parent">Enemy(Entity)</span> <span class="arrow">── parent class for all enemies</span>
+<span class="arrow">  │     ├──</span> <span class="cls-child">FastEnemy(Enemy)</span>
+<span class="arrow">  │     ├──</span> <span class="cls-child">TankEnemy(Enemy)</span>
+<span class="arrow">  │     └──</span> <span class="cls-child">BossEnemy(Enemy)</span>
+<span class="arrow">  │</span>
+<span class="arrow">  └──</span> <span class="cls-parent">Tower(Entity)</span> <span class="arrow">── parent class for all towers</span>
+<span class="arrow">        ├──</span> <span class="cls-child">ArcherTower(Tower)</span>
+<span class="arrow">        ├──</span> <span class="cls-child">CannonTower(Tower)</span>
+<span class="arrow">        └──</span> <span class="cls-child">FrostTower(Tower)</span>
+<span class="arrow"></span>
+<span class="cls-mixin">LootMixin</span> <span class="arrow">── mixin, added to enemies to drop loot</span>
+            </div>
+        </div>
+
+        <!-- Starter Code -->
+        <div class="card">
+            <h2>💻 Starter Code</h2>
+            <p>Create a file called <code>tower_defense.py</code> and copy this code. The game loop, path, wave system, and projectiles are already in place. <strong>You only need to code the classes.</strong></p>
+
+            <div class="warning-box">
+                ⚠️ <strong>Important:</strong> Read the provided code carefully before starting! Look for the comments <code># === TO COMPLETE ===</code> and understand how the main loop works.
+            </div>
+
+            <div class="code-block" id="starterCode">
+                <button class="copy-btn" onclick="copyStarterCode()">📋 Copy</button>
+<span class="keyword">import</span> pygame
+<span class="keyword">import</span> random
+<span class="keyword">import</span> math
+<span class="keyword">from</span> abc <span class="keyword">import</span> ABC, abstractmethod
+
+pygame.init()
+
+<span class="comment"># ── Constants ──</span>
+WIDTH = <span class="number">900</span>
+HEIGHT = <span class="number">600</span>
+FPS = <span class="number">60</span>
+BLACK = (<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>)
+WHITE = (<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>)
+GRAY = (<span class="number">50</span>, <span class="number">50</span>, <span class="number">50</span>)
+DARK_GREEN = (<span class="number">34</span>, <span class="number">60</span>, <span class="number">34</span>)
+BROWN = (<span class="number">139</span>, <span class="number">119</span>, <span class="number">101</span>)
+
+<span class="comment"># The path that enemies follow (list of points)</span>
+PATH = [
+    (<span class="number">0</span>, <span class="number">300</span>), (<span class="number">150</span>, <span class="number">300</span>), (<span class="number">150</span>, <span class="number">100</span>), (<span class="number">350</span>, <span class="number">100</span>),
+    (<span class="number">350</span>, <span class="number">450</span>), (<span class="number">550</span>, <span class="number">450</span>), (<span class="number">550</span>, <span class="number">200</span>), (<span class="number">750</span>, <span class="number">200</span>),
+    (<span class="number">750</span>, <span class="number">500</span>), (<span class="number">900</span>, <span class="number">500</span>)
+]
+
+<span class="comment"># ── Window ──</span>
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(<span class="string">"🏰 Tower Defense"</span>)
+clock = pygame.time.Clock()
+font = pygame.font.SysFont(<span class="string">"Arial"</span>, <span class="number">20</span>)
+font_big = pygame.font.SysFont(<span class="string">"Arial"</span>, <span class="number">36</span>, bold=<span class="keyword">True</span>)
+
+
+<span class="comment"># ═══════════════════════════════════════════════</span>
+<span class="comment"># === ABSTRACT CLASS ENTITY - TO COMPLETE ===</span>
+<span class="comment"># ═══════════════════════════════════════════════</span>
+
+<span class="comment"># Your Entity(ABC) class here...</span>
+
+
+<span class="comment"># ═══════════════════════════════════════════════</span>
+<span class="comment"># === ENEMY CLASSES - TO COMPLETE ===</span>
+<span class="comment"># ═══════════════════════════════════════════════</span>
+
+<span class="comment"># Your Enemy(Entity) class here...</span>
+<span class="comment"># Your FastEnemy, TankEnemy, BossEnemy classes here...</span>
+
+
+<span class="comment"># ═══════════════════════════════════════════════</span>
+<span class="comment"># === TOWER CLASSES - TO COMPLETE ===</span>
+<span class="comment"># ═══════════════════════════════════════════════</span>
+
+<span class="comment"># Your Tower(Entity) class here...</span>
+<span class="comment"># Your ArcherTower, CannonTower, FrostTower classes here...</span>
+
+
+<span class="comment"># ═══════════════════════════════════════════════</span>
+<span class="comment"># === PROJECTILE CLASS (PROVIDED) ===</span>
+<span class="comment"># ═══════════════════════════════════════════════</span>
+
+<span class="keyword">class</span> <span class="function">Projectile</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, x, y, target, damage, color, speed=<span class="number">5</span>):
+        self.x = x
+        self.y = y
+        self.target = target
+        self.damage = damage
+        self.color = color
+        self.speed = speed
+        self.active = <span class="keyword">True</span>
+
+    <span class="keyword">def</span> <span class="function">move</span>(self):
+        <span class="keyword">if not</span> self.target <span class="keyword">or</span> self.target.is_dead():
+            self.active = <span class="keyword">False</span>
+            <span class="keyword">return</span>
+        dx = self.target.x - self.x
+        dy = self.target.y - self.y
+        dist = math.hypot(dx, dy)
+        <span class="keyword">if</span> dist < <span class="number">10</span>:
+            self.target.take_damage(self.damage)
+            self.active = <span class="keyword">False</span>
+        <span class="keyword">else</span>:
+            self.x += self.speed * dx / dist
+            self.y += self.speed * dy / dist
+
+    <span class="keyword">def</span> <span class="function">draw</span>(self, screen):
+        pygame.draw.circle(screen, self.color, (<span class="keyword">int</span>(self.x), <span class="keyword">int</span>(self.y)), <span class="number">4</span>)
+
+
+<span class="comment"># ═══════════════════════════════════════════════</span>
+<span class="comment"># === UTILITY FUNCTIONS (PROVIDED) ===</span>
+<span class="comment"># ═══════════════════════════════════════════════</span>
+
+<span class="keyword">def</span> <span class="function">draw_path</span>(screen):
+    <span class="keyword">for</span> i <span class="keyword">in</span> range(len(PATH) - <span class="number">1</span>):
+        pygame.draw.line(screen, BROWN, PATH[i], PATH[i+<span class="number">1</span>], <span class="number">30</span>)
+    <span class="keyword">for</span> point <span class="keyword">in</span> PATH:
+        pygame.draw.circle(screen, BROWN, point, <span class="number">15</span>)
+
+<span class="keyword">def</span> <span class="function">create_wave</span>(wave_number):
+    <span class="string">"""Creates a list of enemies for the given wave."""</span>
+    enemies = []
+    <span class="keyword">for</span> i <span class="keyword">in</span> range(<span class="number">3</span> + wave_number):
+        <span class="comment"># Spawn delay so they don't all arrive at once</span>
+        delay = i * <span class="number">60</span>
+        r = random.random()
+        <span class="keyword">if</span> r < <span class="number">0.5</span>:
+            enemies.append(FastEnemy(delay))
+        <span class="keyword">elif</span> r < <span class="number">0.8</span>:
+            enemies.append(TankEnemy(delay))
+        <span class="keyword">else</span>:
+            enemies.append(BossEnemy(delay))
+    <span class="keyword">return</span> enemies
+
+<span class="keyword">def</span> <span class="function">draw_ui</span>(screen, gold, lives, wave, selected_tower):
+    <span class="comment"># Gold</span>
+    gold_text = font.render(<span class="string">f"💰 Gold: {gold}"</span>, <span class="keyword">True</span>, (<span class="number">255</span>, <span class="number">215</span>, <span class="number">0</span>))
+    screen.blit(gold_text, (<span class="number">10</span>, <span class="number">10</span>))
+    <span class="comment"># Lives</span>
+    lives_text = font.render(<span class="string">f"❤️ Lives: {lives}"</span>, <span class="keyword">True</span>, (<span class="number">255</span>, <span class="number">100</span>, <span class="number">100</span>))
+    screen.blit(lives_text, (<span class="number">10</span>, <span class="number">35</span>))
+    <span class="comment"># Wave</span>
+    wave_text = font.render(<span class="string">f"🌊 Wave: {wave}"</span>, <span class="keyword">True</span>, WHITE)
+    screen.blit(wave_text, (<span class="number">10</span>, <span class="number">60</span>))
+    <span class="comment"># Available towers</span>
+    y = <span class="number">560</span>
+    instructions = [
+        <span class="string">f"[1] Archer (30💰)"</span>,
+        <span class="string">f"[2] Cannon (50💰)"</span>,
+        <span class="string">f"[3] Frost (40💰)"</span>,
+    ]
+    <span class="keyword">for</span> i, txt <span class="keyword">in</span> enumerate(instructions):
+        surf = font.render(txt, <span class="keyword">True</span>, WHITE)
+        screen.blit(surf, (<span class="number">200</span> + i * <span class="number">220</span>, y))
+
+
+<span class="comment"># ═══════════════════════════════════════════════</span>
+<span class="comment"># === MAIN LOOP (PROVIDED) ===</span>
+<span class="comment"># ═══════════════════════════════════════════════</span>
+
+<span class="comment"># Game state</span>
+gold = <span class="number">100</span>
+lives = <span class="number">20</span>
+wave_num = <span class="number">1</span>
+towers = []
+enemies = create_wave(wave_num)
+projectiles = []
+selected_tower = <span class="keyword">None</span>  <span class="comment"># 1=Archer, 2=Cannon, 3=Frost</span>
+tower_costs = {<span class="number">1</span>: <span class="number">30</span>, <span class="number">2</span>: <span class="number">50</span>, <span class="number">3</span>: <span class="number">40</span>}
+
+running = <span class="keyword">True</span>
+<span class="keyword">while</span> running:
+    <span class="keyword">for</span> event <span class="keyword">in</span> pygame.event.get():
+        <span class="keyword">if</span> event.type == pygame.QUIT:
+            running = <span class="keyword">False</span>
+
+        <span class="keyword">if</span> event.type == pygame.KEYDOWN:
+            <span class="keyword">if</span> event.key == pygame.K_1:
+                selected_tower = <span class="number">1</span>
+            <span class="keyword">elif</span> event.key == pygame.K_2:
+                selected_tower = <span class="number">2</span>
+            <span class="keyword">elif</span> event.key == pygame.K_3:
+                selected_tower = <span class="number">3</span>
+
+        <span class="keyword">if</span> event.type == pygame.MOUSEBUTTONDOWN <span class="keyword">and</span> selected_tower:
+            mx, my = pygame.mouse.get_pos()
+            cost = tower_costs[selected_tower]
+            <span class="keyword">if</span> gold >= cost:
+                <span class="keyword">if</span> selected_tower == <span class="number">1</span>:
+                    towers.append(ArcherTower(mx, my))
+                <span class="keyword">elif</span> selected_tower == <span class="number">2</span>:
+                    towers.append(CannonTower(mx, my))
+                <span class="keyword">elif</span> selected_tower == <span class="number">3</span>:
+                    towers.append(FrostTower(mx, my))
+                gold -= cost
+                selected_tower = <span class="keyword">None</span>
+
+    <span class="comment"># ─── Update ───</span>
+
+    <span class="comment"># Polymorphism: each enemy acts in its own way</span>
+    <span class="keyword">for</span> enemy <span class="keyword">in</span> enemies:
+        <span class="keyword">if not</span> enemy.is_dead():
+            enemy.act()
+            <span class="comment"># If enemy reaches the end of the path</span>
+            <span class="keyword">if</span> enemy.has_finished_path():
+                lives -= <span class="number">1</span>
+                enemy.take_damage(<span class="number">9999</span>)
+
+    <span class="comment"># Polymorphism: each tower acts in its own way</span>
+    <span class="keyword">for</span> tower <span class="keyword">in</span> towers:
+        new_projectile = tower.act(enemies)
+        <span class="keyword">if</span> new_projectile:
+            projectiles.append(new_projectile)
+
+    <span class="comment"># Projectiles</span>
+    <span class="keyword">for</span> proj <span class="keyword">in</span> projectiles:
+        proj.move()
+    projectiles = [p <span class="keyword">for</span> p <span class="keyword">in</span> projectiles <span class="keyword">if</span> p.active]
+
+    <span class="comment"># Reward for killed enemies</span>
+    <span class="keyword">for</span> enemy <span class="keyword">in</span> enemies:
+        <span class="keyword">if</span> enemy.is_dead() <span class="keyword">and not</span> <span class="keyword">getattr</span>(enemy, <span class="string">'reward_given'</span>, <span class="keyword">False</span>):
+            gold += enemy.reward
+            enemy.reward_given = <span class="keyword">True</span>
+
+    <span class="comment"># Next wave?</span>
+    <span class="keyword">if</span> all(e.is_dead() <span class="keyword">for</span> e <span class="keyword">in</span> enemies):
+        wave_num += <span class="number">1</span>
+        enemies = create_wave(wave_num)
+
+    <span class="comment"># ─── Rendering ───</span>
+    screen.fill(DARK_GREEN)
+    draw_path(screen)
+
+    <span class="comment"># Polymorphism: each entity draws itself in its own way</span>
+    <span class="keyword">for</span> enemy <span class="keyword">in</span> enemies:
+        <span class="keyword">if not</span> enemy.is_dead():
+            enemy.draw(screen)
+
+    <span class="keyword">for</span> tower <span class="keyword">in</span> towers:
+        tower.draw(screen)
+
+    <span class="keyword">for</span> proj <span class="keyword">in</span> projectiles:
+        proj.draw(screen)
+
+    draw_ui(screen, gold, lives, wave_num, selected_tower)
+
+    <span class="comment"># Game over?</span>
+    <span class="keyword">if</span> lives <= <span class="number">0</span>:
+        text = font_big.render(<span class="string">"GAME OVER"</span>, <span class="keyword">True</span>, (<span class="number">255</span>, <span class="number">50</span>, <span class="number">50</span>))
+        screen.blit(text, (WIDTH//<span class="number">2</span> - <span class="number">100</span>, HEIGHT//<span class="number">2</span>))
+
+    pygame.display.flip()
+    clock.tick(FPS)
+
+pygame.quit()
+            </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="card">
+            <h2><span class="step-number">1</span> The Abstract Class Entity (10 min)</h2>
+
+            <h3>1.1 Definition</h3>
+            <p>Create the <code>Entity</code> class that inherits from <code>ABC</code>. This is the base for every entity in the game (enemies AND towers).</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>x</code></td><td>float</td><td>Horizontal position</td></tr>
+                    <tr><td><code>y</code></td><td>float</td><td>Vertical position</td></tr>
+                    <tr><td><code>color</code></td><td>tuple</td><td>RGB color</td></tr>
+                    <tr><td><code>size</code></td><td>int</td><td>Radius for display</td></tr>
+                </tbody>
+            </table>
+
+            <h3>1.2 Abstract Methods</h3>
+            <p>Declare two abstract methods with <code>@abstractmethod</code>:</p>
+            <ul>
+                <li><code>act()</code> → will be overridden differently by enemies and towers</li>
+                <li><code>draw(screen)</code> → each entity draws itself in its own way</li>
+            </ul>
+
+            <div class="tip-box">
+                💡 <strong>Reminder:</strong> An abstract method just has <code>pass</code> in its body. It's a <strong>contract</strong>: every subclass must implement it, otherwise Python will raise an error.
+            </div>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task1" onchange="updateProgress()">
+                <label for="task1">I created <code>Entity(ABC)</code> with <code>__init__</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task2" onchange="updateProgress()">
+                <label for="task2">I declared <code>act()</code> and <code>draw()</code> as <code>@abstractmethod</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task3" onchange="updateProgress()">
+                <label for="task3">I verified: <code>Entity(0, 0, (0,0,0), 5)</code> raises a <code>TypeError</code></label>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card">
+            <h2><span class="step-number">2</span> The Enemy Class and Its Variants (20 min)</h2>
+
+            <h3>2.1 Enemy Class (parent)</h3>
+            <p><code>Enemy</code> inherits from <code>Entity</code>. It's a generic enemy that follows the path point by point.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Additional Attribute</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>hp</code></td><td>int</td><td>Hit points</td></tr>
+                    <tr><td><code>max_hp</code></td><td>int</td><td>Maximum HP (for health bar)</td></tr>
+                    <tr><td><code>speed</code></td><td>float</td><td>Pixels per frame</td></tr>
+                    <tr><td><code>reward</code></td><td>int</td><td>Gold earned when it dies</td></tr>
+                    <tr><td><code>path_index</code></td><td>int</td><td>Next path point to reach</td></tr>
+                    <tr><td><code>delay</code></td><td>int</td><td>Frames to wait before starting</td></tr>
+                </tbody>
+            </table>
+
+            <p>Methods to implement in <code>Enemy</code>:</p>
+            <ul>
+                <li><code>act()</code>: move the enemy toward the next point in <code>PATH</code>. When close enough to a point (distance &lt; speed), move to the next one (<code>path_index += 1</code>). Remember the delay: don't move while <code>delay > 0</code> (decrement it each frame).</li>
+                <li><code>draw(screen)</code>: draw a circle + a health bar above (green rectangle proportional to remaining HP).</li>
+                <li><code>take_damage(damage)</code>: reduce HP (minimum 0).</li>
+                <li><code>is_dead()</code>: returns <code>True</code> if HP &lt;= 0.</li>
+                <li><code>has_finished_path()</code>: returns <code>True</code> if the enemy reached the last point of the path.</li>
+            </ul>
+
+            <div class="tip-box">
+                💡 <strong>Moving toward a point:</strong> Calculate direction with <code>dx = target_x - self.x</code> and <code>dy = target_y - self.y</code>, distance with <code>math.hypot(dx, dy)</code>, then move by <code>self.speed * dx / dist</code> and <code>self.speed * dy / dist</code>.
+            </div>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task4" onchange="updateProgress()">
+                <label for="task4">I created <code>Enemy(Entity)</code> with <code>super().__init__()</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task5" onchange="updateProgress()">
+                <label for="task5">I implemented <code>act()</code>: the enemy follows the path</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task6" onchange="updateProgress()">
+                <label for="task6">I implemented <code>draw()</code> with circle + health bar</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task7" onchange="updateProgress()">
+                <label for="task7">I implemented <code>take_damage()</code>, <code>is_dead()</code>, <code>has_finished_path()</code></label>
+            </div>
+
+            <h3>2.2 The Variants — This is where inheritance shines!</h3>
+            <p>Create three subclasses of <code>Enemy</code>. Each one <strong>overrides</strong> the constructor (via <code>super().__init__()</code>) to change stats, and can override <code>act()</code> or <code>draw()</code> for unique behavior.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>HP</th>
+                        <th>Speed</th>
+                        <th>Reward</th>
+                        <th>Color</th>
+                        <th>Size</th>
+                        <th>Specialty</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>FastEnemy</code></td>
+                        <td>50</td>
+                        <td>3.0</td>
+                        <td>10</td>
+                        <td>(255, 200, 50)</td>
+                        <td>8</td>
+                        <td>Small and fast, nothing special</td>
+                    </tr>
+                    <tr>
+                        <td><code>TankEnemy</code></td>
+                        <td>200</td>
+                        <td>1.0</td>
+                        <td>25</td>
+                        <td>(100, 100, 100)</td>
+                        <td>16</td>
+                        <td>Big and slow, draws a square instead of a circle</td>
+                    </tr>
+                    <tr>
+                        <td><code>BossEnemy</code></td>
+                        <td>500</td>
+                        <td>1.5</td>
+                        <td>100</td>
+                        <td>(200, 50, 50)</td>
+                        <td>20</td>
+                        <td>Changes color based on HP (&gt;50% → red, &lt;50% → purple, &lt;25% → black)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                ⚠️ <strong>Key point:</strong> For <code>TankEnemy</code> and <code>BossEnemy</code>, you need to <strong>override</strong> the <code>draw()</code> method. The rest (movement, damage) is inherited automatically from <code>Enemy</code> — no need to rewrite it!
+            </div>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task8" onchange="updateProgress()">
+                <label for="task8">I created <code>FastEnemy(Enemy)</code> with the correct stats</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task9" onchange="updateProgress()">
+                <label for="task9">I created <code>TankEnemy(Enemy)</code> and overrode <code>draw()</code> (square)</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task10" onchange="updateProgress()">
+                <label for="task10">I created <code>BossEnemy(Enemy)</code> and overrode <code>draw()</code> (dynamic color)</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task11" onchange="updateProgress()">
+                <label for="task11">✅ I run the game: all 3 enemy types appear and follow the path</label>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card">
+            <h2><span class="step-number">3</span> Defensive Towers (20 min)</h2>
+
+            <h3>3.1 Tower Class (parent)</h3>
+            <p><code>Tower</code> inherits from <code>Entity</code>. It's placed by the player and automatically shoots at enemies.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Additional Attribute</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>range</code></td><td>int</td><td>Maximum shooting distance (in pixels)</td></tr>
+                    <tr><td><code>damage</code></td><td>int</td><td>Damage per projectile</td></tr>
+                    <tr><td><code>fire_rate</code></td><td>int</td><td>Frames between each shot</td></tr>
+                    <tr><td><code>timer</code></td><td>int</td><td>Internal counter (decrement each frame)</td></tr>
+                    <tr><td><code>projectile_color</code></td><td>tuple</td><td>Color of fired projectiles</td></tr>
+                </tbody>
+            </table>
+
+            <p>Methods to implement in <code>Tower</code>:</p>
+            <ul>
+                <li><code>find_target(enemies)</code>: iterate through the list, find the closest living enemy within range. Returns the enemy or <code>None</code>.</li>
+                <li><code>act(enemies)</code>: decrement timer. When it reaches 0, look for a target, and if found, create and return a <code>Projectile</code>. Otherwise return <code>None</code>.</li>
+                <li><code>draw(screen)</code>: draw the tower (square) + a transparent circle showing the range.</li>
+            </ul>
+
+            <div class="tip-box">
+                💡 <strong>Distance between two points:</strong> <code>math.hypot(enemy.x - self.x, enemy.y - self.y)</code>
+            </div>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task12" onchange="updateProgress()">
+                <label for="task12">I created <code>Tower(Entity)</code> with <code>super().__init__()</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task13" onchange="updateProgress()">
+                <label for="task13">I implemented <code>find_target()</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task14" onchange="updateProgress()">
+                <label for="task14">I implemented <code>act()</code> with the timer and shooting</label>
+            </div>
+
+            <h3>3.2 Tower Variants</h3>
+            <p>Same principle as enemies: each tower type overrides the constructor and can override methods.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Range</th>
+                        <th>Damage</th>
+                        <th>Fire Rate</th>
+                        <th>Color</th>
+                        <th>Specialty</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>ArcherTower</code></td>
+                        <td>150</td>
+                        <td>15</td>
+                        <td>30 frames</td>
+                        <td>(180, 120, 60)</td>
+                        <td>Fast fire, low damage. No override needed.</td>
+                    </tr>
+                    <tr>
+                        <td><code>CannonTower</code></td>
+                        <td>120</td>
+                        <td>50</td>
+                        <td>90 frames</td>
+                        <td>(80, 80, 80)</td>
+                        <td>Slow fire, high damage. Override <code>draw()</code> to draw a larger square.</td>
+                    </tr>
+                    <tr>
+                        <td><code>FrostTower</code></td>
+                        <td>130</td>
+                        <td>5</td>
+                        <td>45 frames</td>
+                        <td>(100, 200, 255)</td>
+                        <td>Low damage but <strong>slows</strong> the target. Override <code>act()</code> to reduce enemy speed.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="concept-box">
+                <strong>🎭 Polymorphism in action:</strong> In the main loop, the code simply does <code>tower.act(enemies)</code> for <strong>every</strong> tower, without knowing if it's an Archer, a Cannon, or a Frost tower. Each type reacts differently thanks to the <code>act()</code> override.
+            </div>
+
+            <div class="tip-box">
+                💡 <strong>For FrostTower:</strong> In the overridden <code>act()</code>, first call <code>super().act(enemies)</code> for normal shooting, then reduce the target's speed: <code>target.speed = max(0.5, target.speed * 0.95)</code>
+            </div>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task15" onchange="updateProgress()">
+                <label for="task15">I created <code>ArcherTower(Tower)</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task16" onchange="updateProgress()">
+                <label for="task16">I created <code>CannonTower(Tower)</code> with a custom <code>draw()</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task17" onchange="updateProgress()">
+                <label for="task17">I created <code>FrostTower(Tower)</code> with an <code>act()</code> that slows enemies</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task18" onchange="updateProgress()">
+                <label for="task18">✅ I place towers with [1], [2], [3] + click, and they shoot at enemies!</label>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="card">
+            <h2><span class="step-number">4</span> The Mixin: LootMixin (10 min)</h2>
+
+            <h3>4.1 Concept</h3>
+            <p>A <strong>Mixin</strong> is a small class that adds functionality without being a "real" parent class. Here, <code>LootMixin</code> allows an enemy to drop a visual bonus when it dies.</p>
+
+            <h3>4.2 Implementation</h3>
+            <p>Create the <code>LootMixin</code> class with:</p>
+            <ul>
+                <li>An attribute <code>loot_type</code> randomly chosen from <code>["gold_bonus", "heal", "nothing"]</code></li>
+                <li>A method <code>drop_loot()</code> that returns a message: <code>"💰 +20 gold bonus!"</code> or <code>"💚 +5 lives!"</code> or <code>None</code></li>
+            </ul>
+
+            <h3>4.3 Integration</h3>
+            <p>Modify <code>BossEnemy</code> so it also inherits from <code>LootMixin</code>:</p>
+
+            <div class="code-block" style="padding: 15px; border: none;">
+<span class="keyword">class</span> <span class="function">BossEnemy</span>(LootMixin, Enemy):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, delay):
+        Enemy.__init__(self, delay, hp=<span class="number">500</span>, ...)
+        LootMixin.__init__(self)  <span class="comment"># Initialize the mixin</span>
+            </div>
+
+            <div class="warning-box">
+                ⚠️ <strong>Parent order:</strong> The Mixin goes <strong>first</strong>: <code>class BossEnemy(LootMixin, Enemy)</code>. This is a Python convention.
+            </div>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task19" onchange="updateProgress()">
+                <label for="task19">I created the <code>LootMixin</code> class with <code>drop_loot()</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task20" onchange="updateProgress()">
+                <label for="task20">I integrated <code>LootMixin</code> into <code>BossEnemy</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="task21" onchange="updateProgress()">
+                <label for="task21"><code>isinstance(boss, LootMixin)</code> and <code>isinstance(boss, Enemy)</code> both return <code>True</code></label>
+            </div>
+        </div>
+
+        <!-- Bonus -->
+        <div class="card bonus-section">
+            <h2>🌟 Bonus (if you finished early)</h2>
+
+            <p><strong>Bonus 1 — New enemy type:</strong> Create a <code>FlyingEnemy(Enemy)</code> that doesn't follow the path but flies in a straight line from left to right. Override <code>act()</code> entirely. <em>Verify that the main loop doesn't need any modification</em> → this proves polymorphism works!</p>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="bonus1" onchange="updateProgress()">
+                <label for="bonus1">Bonus 1: <code>FlyingEnemy</code> created and working without modifying the loop</label>
+            </div>
+
+            <p style="margin-top: 15px;"><strong>Bonus 2 — Upgradeable towers:</strong> Create an upgrade system: right-click on an existing tower to "upgrade" it (increase its damage and range). Use an <code>upgrade()</code> method defined in <code>Tower</code> and overridden in each subclass.</p>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="bonus2" onchange="updateProgress()">
+                <label for="bonus2">Bonus 2: Tower upgrade system</label>
+            </div>
+
+            <p style="margin-top: 15px;"><strong>Bonus 3 — AnimationMixin:</strong> Create an <code>AnimationMixin</code> that makes the entity's size pulse (sinusoidal oscillation). Apply it to <code>BossEnemy</code> to make it visually intimidating.</p>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="bonus3" onchange="updateProgress()">
+                <label for="bonus3">Bonus 3: <code>AnimationMixin</code> created and applied</label>
+            </div>
+        </div>
+
+        <!-- Final Checklist -->
+        <div class="card checklist-section">
+            <h2>✅ Skills Summary</h2>
+            <p>Check off the concepts you've mastered:</p>
+
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final1" onchange="updateProgress()">
+                <label for="final1">I can create an <strong>abstract class</strong> with <code>ABC</code> and <code>@abstractmethod</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final2" onchange="updateProgress()">
+                <label for="final2">I can make a class inherit with <code>class Child(Parent)</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final3" onchange="updateProgress()">
+                <label for="final3">I can call the parent constructor with <code>super().__init__()</code></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final4" onchange="updateProgress()">
+                <label for="final4">I can <strong>override</strong> a method in a child class</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final5" onchange="updateProgress()">
+                <label for="final5">I understand <strong>polymorphism</strong>: one loop, different behaviors</label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final6" onchange="updateProgress()">
+                <label for="final6">I can create and use a <strong>Mixin</strong></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final7" onchange="updateProgress()">
+                <label for="final7">I can add a new enemy/tower type <strong>without modifying the main loop</strong></label>
+            </div>
+            <div class="task-item" onclick="toggleTask(this)">
+                <input type="checkbox" id="final8" onchange="updateProgress()">
+                <label for="final8">🏰 My Tower Defense is playable and fun!</label>
+            </div>
+        </div>
+
+        <footer>
+            <p>Defend your territory! 🏰⚔️🛡️</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">Your progress is automatically saved in your browser.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const types = ['fire', 'ice', 'poison'];
+            for (let i = 0; i < 18; i++) {
+                const particle = document.createElement('div');
+                const type = types[Math.floor(Math.random() * types.length)];
+                particle.className = 'particle ' + type;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 12 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = Math.random() * 15 + 12 + 's';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Task management
+        function toggleTask(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed', checkbox.checked);
+            updateProgress();
+            saveProgress();
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const total = checkboxes.length;
+            const percentage = Math.round((checked / total) * 100);
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+
+            checkboxes.forEach(cb => {
+                cb.closest('.task-item').classList.toggle('completed', cb.checked);
+            });
+        }
+
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const state = {};
+            checkboxes.forEach(cb => {
+                state[cb.id] = cb.checked;
+            });
+            localStorage.setItem('tower_defense_lab_progress_en', JSON.stringify(state));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('tower_defense_lab_progress_en');
+            if (saved) {
+                const state = JSON.parse(saved);
+                Object.keys(state).forEach(id => {
+                    const checkbox = document.getElementById(id);
+                    if (checkbox) {
+                        checkbox.checked = state[id];
+                        checkbox.closest('.task-item').classList.toggle('completed', state[id]);
+                    }
+                });
+                updateProgress();
+            }
+        }
+
+        function copyStarterCode() {
+            const codeText = `import pygame
+import random
+import math
+from abc import ABC, abstractmethod
+
+pygame.init()
+
+# ── Constants ──
+WIDTH = 900
+HEIGHT = 600
+FPS = 60
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+GRAY = (50, 50, 50)
+DARK_GREEN = (34, 60, 34)
+BROWN = (139, 119, 101)
+
+# The path that enemies follow (list of points)
+PATH = [
+    (0, 300), (150, 300), (150, 100), (350, 100),
+    (350, 450), (550, 450), (550, 200), (750, 200),
+    (750, 500), (900, 500)
+]
+
+# ── Window ──
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("🏰 Tower Defense")
+clock = pygame.time.Clock()
+font = pygame.font.SysFont("Arial", 20)
+font_big = pygame.font.SysFont("Arial", 36, bold=True)
+
+
+# ═══════════════════════════════════════════════
+# === ABSTRACT CLASS ENTITY - TO COMPLETE ===
+# ═══════════════════════════════════════════════
+
+# Your Entity(ABC) class here...
+
+
+# ═══════════════════════════════════════════════
+# === ENEMY CLASSES - TO COMPLETE ===
+# ═══════════════════════════════════════════════
+
+# Your Enemy(Entity) class here...
+# Your FastEnemy, TankEnemy, BossEnemy classes here...
+
+
+# ═══════════════════════════════════════════════
+# === TOWER CLASSES - TO COMPLETE ===
+# ═══════════════════════════════════════════════
+
+# Your Tower(Entity) class here...
+# Your ArcherTower, CannonTower, FrostTower classes here...
+
+
+# ═══════════════════════════════════════════════
+# === PROJECTILE CLASS (PROVIDED) ===
+# ═══════════════════════════════════════════════
+
+class Projectile:
+    def __init__(self, x, y, target, damage, color, speed=5):
+        self.x = x
+        self.y = y
+        self.target = target
+        self.damage = damage
+        self.color = color
+        self.speed = speed
+        self.active = True
+
+    def move(self):
+        if not self.target or self.target.is_dead():
+            self.active = False
+            return
+        dx = self.target.x - self.x
+        dy = self.target.y - self.y
+        dist = math.hypot(dx, dy)
+        if dist < 10:
+            self.target.take_damage(self.damage)
+            self.active = False
+        else:
+            self.x += self.speed * dx / dist
+            self.y += self.speed * dy / dist
+
+    def draw(self, screen):
+        pygame.draw.circle(screen, self.color, (int(self.x), int(self.y)), 4)
+
+
+# ═══════════════════════════════════════════════
+# === UTILITY FUNCTIONS (PROVIDED) ===
+# ═══════════════════════════════════════════════
+
+def draw_path(screen):
+    for i in range(len(PATH) - 1):
+        pygame.draw.line(screen, BROWN, PATH[i], PATH[i+1], 30)
+    for point in PATH:
+        pygame.draw.circle(screen, BROWN, point, 15)
+
+def create_wave(wave_number):
+    """Creates a list of enemies for the given wave."""
+    enemies = []
+    for i in range(3 + wave_number):
+        delay = i * 60
+        r = random.random()
+        if r < 0.5:
+            enemies.append(FastEnemy(delay))
+        elif r < 0.8:
+            enemies.append(TankEnemy(delay))
+        else:
+            enemies.append(BossEnemy(delay))
+    return enemies
+
+def draw_ui(screen, gold, lives, wave, selected_tower):
+    gold_text = font.render(f"💰 Gold: {gold}", True, (255, 215, 0))
+    screen.blit(gold_text, (10, 10))
+    lives_text = font.render(f"❤️ Lives: {lives}", True, (255, 100, 100))
+    screen.blit(lives_text, (10, 35))
+    wave_text = font.render(f"🌊 Wave: {wave}", True, WHITE)
+    screen.blit(wave_text, (10, 60))
+    y = 560
+    instructions = [
+        f"[1] Archer (30💰)",
+        f"[2] Cannon (50💰)",
+        f"[3] Frost (40💰)",
+    ]
+    for i, txt in enumerate(instructions):
+        surf = font.render(txt, True, WHITE)
+        screen.blit(surf, (200 + i * 220, y))
+
+
+# ═══════════════════════════════════════════════
+# === MAIN LOOP (PROVIDED) ===
+# ═══════════════════════════════════════════════
+
+gold = 100
+lives = 20
+wave_num = 1
+towers = []
+enemies = create_wave(wave_num)
+projectiles = []
+selected_tower = None
+tower_costs = {1: 30, 2: 50, 3: 40}
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_1:
+                selected_tower = 1
+            elif event.key == pygame.K_2:
+                selected_tower = 2
+            elif event.key == pygame.K_3:
+                selected_tower = 3
+
+        if event.type == pygame.MOUSEBUTTONDOWN and selected_tower:
+            mx, my = pygame.mouse.get_pos()
+            cost = tower_costs[selected_tower]
+            if gold >= cost:
+                if selected_tower == 1:
+                    towers.append(ArcherTower(mx, my))
+                elif selected_tower == 2:
+                    towers.append(CannonTower(mx, my))
+                elif selected_tower == 3:
+                    towers.append(FrostTower(mx, my))
+                gold -= cost
+                selected_tower = None
+
+    # ─── Update ───
+    for enemy in enemies:
+        if not enemy.is_dead():
+            enemy.act()
+            if enemy.has_finished_path():
+                lives -= 1
+                enemy.take_damage(9999)
+
+    for tower in towers:
+        new_projectile = tower.act(enemies)
+        if new_projectile:
+            projectiles.append(new_projectile)
+
+    for proj in projectiles:
+        proj.move()
+    projectiles = [p for p in projectiles if p.active]
+
+    for enemy in enemies:
+        if enemy.is_dead() and not getattr(enemy, 'reward_given', False):
+            gold += enemy.reward
+            enemy.reward_given = True
+
+    if all(e.is_dead() for e in enemies):
+        wave_num += 1
+        enemies = create_wave(wave_num)
+
+    # ─── Rendering ───
+    screen.fill(DARK_GREEN)
+    draw_path(screen)
+
+    for enemy in enemies:
+        if not enemy.is_dead():
+            enemy.draw(screen)
+
+    for tower in towers:
+        tower.draw(screen)
+
+    for proj in projectiles:
+        proj.draw(screen)
+
+    draw_ui(screen, gold, lives, wave_num, selected_tower)
+
+    if lives <= 0:
+        text = font_big.render("GAME OVER", True, (255, 50, 50))
+        screen.blit(text, (WIDTH//2 - 100, HEIGHT//2))
+
+    pygame.display.flip()
+    clock.tick(FPS)
+
+pygame.quit()`;
+
+            navigator.clipboard.writeText(codeText).then(() => {
+                const btn = document.querySelector('#starterCode .copy-btn');
+                btn.textContent = '✅ Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Prevent default checkbox behavior
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('click', (e) => {
+                e.stopPropagation();
+                cb.closest('.task-item').classList.toggle('completed', cb.checked);
+                updateProgress();
+                saveProgress();
+            });
+        });
+
+        // Load progress on startup
+        loadProgress();
+    </script>
+</body>
+</html>
