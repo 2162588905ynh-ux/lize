@@ -1266,7 +1266,7 @@ dialog#viewer::backdrop {
   display: grid;
   grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
   gap: 28px;
-  margin: 0 0 18px;
+  margin: 48px 0 0;
   padding: 22px 26px 20px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
