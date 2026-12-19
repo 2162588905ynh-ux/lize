@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T19:21:24.955Z",
+  "generatedAt": "2026-12-19T19:30:57.196Z",
   "count": 470,
   "papers": [
     {
@@ -2795,7 +2795,7 @@
       "type": "exercice",
       "file": "papers/大一下/数学/练习/CS.1258_练习_2025-2026_Fundamentals_Quiz_-_Multiple_Integration.html",
       "ext": "html",
-      "size": 14562,
+      "size": 14869,
       "tags": [
         "Moodle",
         "QCM"
@@ -2838,7 +2838,7 @@
       "type": "exercice",
       "file": "papers/大一下/数学/练习/CS.1258_练习_2025-2026_Training_Quiz_-_2nd_order_ODEs_[Badge_Cyndaquil].html",
       "ext": "html",
-      "size": 10421,
+      "size": 10728,
       "tags": [
         "Moodle",
         "QCM"
@@ -2884,7 +2884,7 @@
       "type": "exercice",
       "file": "papers/大一下/数学/练习/CS.1258_练习_2025-2026_Training_Quiz_-_First_order_differential_equations_with_constant_coefficie.html",
       "ext": "html",
-      "size": 29106,
+      "size": 29413,
       "tags": [
         "Moodle",
         "QCM"
@@ -2907,7 +2907,7 @@
       "type": "exercice",
       "file": "papers/大一下/数学/练习/CS.1258_练习_2025-2026_Training_Quiz_-_Modeling_with_first_order_ODEs_[Badge_Xatu].html",
       "ext": "html",
-      "size": 20579,
+      "size": 20886,
       "tags": [
         "Moodle",
         "QCM"
@@ -2930,7 +2930,7 @@
       "type": "exercice",
       "file": "papers/大一下/数学/练习/CS.1258_练习_2025-2026_Training_Quiz_-_Natural_Domains_and_Level_Curves.html",
       "ext": "html",
-      "size": 17943,
+      "size": 18250,
       "tags": [
         "Moodle",
         "QCM"
@@ -2953,7 +2953,7 @@
       "type": "exercice",
       "file": "papers/大一下/数学/练习/CS.1258_练习_2025-2026_Training_quiz_-_Probability.html",
       "ext": "html",
-      "size": 9694,
+      "size": 10001,
       "tags": [
         "Moodle",
         "QCM"
@@ -2976,7 +2976,7 @@
       "type": "exercice",
       "file": "papers/大一下/数学/练习/CS.1258_练习_2025-2026_Training_Quiz_-_Separable_and_Bernoulli_ODEs_[Badge_Porygon].html",
       "ext": "html",
-      "size": 9705,
+      "size": 10012,
       "tags": [
         "Moodle",
         "QCM"
@@ -2999,7 +2999,7 @@
       "type": "exercice",
       "file": "papers/大一下/数学/练习/CS.1258_练习_2025-2026_Training_Quiz_-_Trial_Functions_and_Variation_of_Parameters_[Badge_Quilava.html",
       "ext": "html",
-      "size": 9962,
+      "size": 10269,
       "tags": [
         "Moodle",
         "QCM"
