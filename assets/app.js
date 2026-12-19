@@ -67,6 +67,11 @@
     viewerDownload: $("#viewerDownload"),
     viewerOpen: $("#viewerOpen"),
     viewerClose: $("#viewerClose"),
+    pdfTools: $("#pdfTools"),
+    pdfSearchInput: $("#pdfSearchInput"),
+    pdfSearchPrev: $("#pdfSearchPrev"),
+    pdfSearchNext: $("#pdfSearchNext"),
+    pdfSearchInfo: $("#pdfSearchInfo"),
     buildTag: $("#buildTag")
   };
 
@@ -105,6 +110,9 @@
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
       node.placeholder = t(node.dataset.i18nPlaceholder);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach((node) => {
+      node.title = t(node.dataset.i18nTitle);
     });
 
     el.langBtns.forEach((btn) => {
@@ -651,16 +659,50 @@
   /* ---------------- 详情 / 预览 ---------------- */
 
   // PDF.js：把每页渲染成 canvas，任何浏览器都能滚动翻页（iframe 内嵌 PDF 在手机上不行）
-  if (window.pdfjsLib) {
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/pdfjs/pdf.worker.min.js";
+  // 按需加载：首页不下载 320KB 的 pdf.js，也不阻塞首屏
+  let pdfJsPromise = null;
+  function loadPdfJs() {
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/pdfjs/pdf.worker.min.js";
+      return Promise.resolve(window.pdfjsLib);
+    }
+    if (pdfJsPromise) return pdfJsPromise;
+    pdfJsPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "assets/pdfjs/pdf.min.js";
+      s.async = true;
+      s.onload = () => {
+        if (!window.pdfjsLib) { reject(new Error("pdf.js loaded without pdfjsLib")); return; }
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/pdfjs/pdf.worker.min.js";
+        resolve(window.pdfjsLib);
+      };
+      s.onerror = () => reject(new Error("pdf.js load failed"));
+      document.head.appendChild(s);
+    });
+    return pdfJsPromise;
+  }
+
+  function warmPdfJs() {
+    if (window.pdfjsLib || pdfJsPromise) return;
+    setTimeout(() => {
+      loadPdfJs().then(() => {
+        // 预取 worker，第一次点开 PDF 时少一次网络等待
+        fetch("assets/pdfjs/pdf.worker.min.js", { cache: "force-cache" }).catch(() => {});
+      }).catch(() => {});
+    }, 1200);
   }
 
   let pdfRenderToken = 0;
   let activePdfDoc = null;
   let activePdfObserver = null;
+  let activePdfSearch = null;
   let viewerToken = 0;
+  let pdfSearchSeq = 0;
+  let pdfSearchLastTerm = "";
+  let pdfSearchTimer = null;
 
   function destroyActivePdf() {
+    activePdfSearch = null;
     if (activePdfObserver) {
       activePdfObserver.disconnect();
       activePdfObserver = null;
@@ -687,7 +729,11 @@
 
     try {
       destroyActivePdf();
-      const task = window.pdfjsLib.getDocument(url);
+      const task = window.pdfjsLib.getDocument({
+        url,
+        disableAutoFetch: true,
+        rangeChunkSize: 65536
+      });
       task.onProgress = ({ loaded, total }) => {
         if (token !== pdfRenderToken || !total) return;
         loading.textContent = `${t("loadingDoc")} ${Math.round((loaded / total) * 100)}%`;
@@ -696,7 +742,8 @@
       if (token !== pdfRenderToken) { try { doc.destroy(); } catch (_) { /* ignore */ } return false; }
       activePdfDoc = doc;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // 至少按 2 倍像素渲染：高分屏不糊，普通屏也有超采样
+      const dpr = Math.max(2, Math.min(window.devicePixelRatio || 1, 2.5));
       const boxWidth = Math.max(320, (box.clientWidth || 900) - 32);
       const first = await doc.getPage(1);
       if (token !== pdfRenderToken) return false;
@@ -788,6 +835,130 @@
       );
       activePdfObserver = io;
       for (const s of slots) io.observe(s);
+
+      const pageDataCache = new Map();
+      let hitList = [];
+      let hitCursor = -1;
+      let searchRun = 0;
+
+      const clearMarks = () => {
+        box.querySelectorAll(".pdf-hit").forEach((n) => n.remove());
+      };
+
+      const getPageData = async (pageNum) => {
+        if (pageDataCache.has(pageNum)) return pageDataCache.get(pageNum);
+        const page = await doc.getPage(pageNum);
+        const content = await page.getTextContent();
+        let text = "";
+        const items = [];
+        for (const raw of content.items) {
+          if (!raw || typeof raw.str !== "string" || !raw.str.trim()) continue;
+          if (text) text += " ";
+          const start = text.length;
+          text += raw.str;
+          items.push({
+            start,
+            end: text.length,
+            transform: raw.transform,
+            width: raw.width,
+            height: raw.height
+          });
+        }
+        const data = { text, lower: text.toLowerCase(), items };
+        pageDataCache.set(pageNum, data);
+        return data;
+      };
+
+      const clearHits = () => {
+        searchRun++;
+        hitList = [];
+        hitCursor = -1;
+        clearMarks();
+      };
+
+      const search = async (query, onProgress) => {
+        clearHits();
+        const term = String(query || "").trim().toLowerCase();
+        if (!term) return { total: 0 };
+        const run = searchRun;
+        for (let n = 1; n <= numPages; n++) {
+          if (run !== searchRun || token !== pdfRenderToken) return null;
+          let data;
+          try {
+            data = await getPageData(n);
+          } catch (err) {
+            console.error(`PDF 第 ${n} 页文字提取失败：`, err);
+            data = { lower: "", items: [] };
+          }
+          if (run !== searchRun || token !== pdfRenderToken) return null;
+          let pos = 0;
+          while ((pos = data.lower.indexOf(term, pos)) !== -1) {
+            hitList.push({ page: n, start: pos, end: pos + term.length });
+            pos += Math.max(1, term.length);
+          }
+          if (typeof onProgress === "function") onProgress(n, numPages);
+          if (n % 4 === 0) await new Promise((r) => setTimeout(r, 0));
+        }
+        return { total: hitList.length };
+      };
+
+      const showHit = async (index) => {
+        if (!hitList.length) return null;
+        hitCursor = ((index % hitList.length) + hitList.length) % hitList.length;
+        const hit = hitList[hitCursor];
+        clearMarks();
+        const slot = slots[hit.page - 1];
+        if (!slot) return null;
+        if (!slot.dataset.state) schedule(slot);
+        slot.scrollIntoView({ block: "center", behavior: "smooth" });
+        // 等这一页渲染完再画高亮，否则 renderPage 的 replaceChildren 会把高亮擦掉
+        await new Promise((resolve) => {
+          if (slot.dataset.state === "done" || slot.dataset.state === "error" || token !== pdfRenderToken) {
+            resolve();
+            return;
+          }
+          const timer = setInterval(() => {
+            if (slot.dataset.state === "done" || slot.dataset.state === "error" || token !== pdfRenderToken) {
+              clearInterval(timer);
+              resolve();
+            }
+          }, 40);
+        });
+        if (token !== pdfRenderToken) return null;
+        try {
+          const page = await doc.getPage(hit.page);
+          if (token !== pdfRenderToken) return null;
+          const vp1 = page.getViewport({ scale: 1 });
+          const scale = pageCssWidth / vp1.width;
+          const viewport = page.getViewport({ scale });
+          const data = await getPageData(hit.page);
+          for (const it of data.items) {
+            if (it.end <= hit.start || it.start >= hit.end) continue;
+            const tx = window.pdfjsLib.Util.transform(viewport.transform, it.transform);
+            const fontHeight = Math.hypot(tx[2], tx[3]);
+            const mark = document.createElement("div");
+            mark.className = "pdf-hit";
+            mark.style.left = `${Math.max(0, tx[4])}px`;
+            mark.style.top = `${Math.max(0, tx[5] - fontHeight)}px`;
+            mark.style.width = `${Math.max(6, it.width * viewport.scale)}px`;
+            mark.style.height = `${Math.max(8, fontHeight * 1.15)}px`;
+            slot.appendChild(mark);
+          }
+        } catch (err) {
+          console.error("PDF 搜索高亮失败：", err);
+        }
+        return { index: hitCursor, total: hitList.length, page: hit.page };
+      };
+
+      activePdfSearch = {
+        numPages,
+        search,
+        showHit,
+        step: (delta) => showHit(hitCursor + delta),
+        hasHits: () => hitList.length > 0,
+        clear: () => { clearHits(); }
+      };
+
       return true;
     } catch (err) {
       if (token !== pdfRenderToken) return false;
@@ -808,6 +979,63 @@
     el.viewerFallback.hidden = false;
     const fp = el.viewerFallback.querySelector("p");
     if (fp) fp.textContent = message;
+  }
+
+  function pdfFormat(key, vars) {
+    return t(key).replace(/\{(\w+)\}/g, (_, name) => (vars && name in vars ? vars[name] : `{${name}}`));
+  }
+
+  function setPdfSearchInfo(text) {
+    if (el.pdfSearchInfo) el.pdfSearchInfo.textContent = text || "";
+  }
+
+  async function runPdfSearch(rawTerm) {
+    if (!el.pdfSearchInfo) return;
+    const term = String(rawTerm || "").trim();
+    const seq = ++pdfSearchSeq;
+    pdfSearchLastTerm = term;
+    if (!term) {
+      if (activePdfSearch) activePdfSearch.clear();
+      setPdfSearchInfo("");
+      return;
+    }
+    if (!activePdfSearch) {
+      setPdfSearchInfo(t("loadingDoc"));
+      return;
+    }
+    setPdfSearchInfo(pdfFormat("pdfSearching", { done: 0, total: activePdfSearch.numPages }));
+    let result;
+    try {
+      result = await activePdfSearch.search(term, (done, total) => {
+        if (seq === pdfSearchSeq) setPdfSearchInfo(pdfFormat("pdfSearching", { done, total }));
+      });
+    } catch (err) {
+      console.error("PDF 搜索失败：", err);
+      if (seq === pdfSearchSeq) setPdfSearchInfo(t("pdfSearchReadError"));
+      return;
+    }
+    if (seq !== pdfSearchSeq || result === null) return;
+    if (!result.total) {
+      setPdfSearchInfo(t("pdfSearchNoResults"));
+      return;
+    }
+    const info = await activePdfSearch.showHit(0);
+    if (seq === pdfSearchSeq && info) {
+      setPdfSearchInfo(pdfFormat("pdfSearchResult", { index: info.index + 1, total: info.total, page: info.page }));
+    }
+  }
+
+  async function stepPdfSearch(delta) {
+    const term = ((el.pdfSearchInput && el.pdfSearchInput.value) || "").trim();
+    if (!term) return;
+    if (!activePdfSearch || term !== pdfSearchLastTerm || !activePdfSearch.hasHits()) {
+      await runPdfSearch(term);
+      return;
+    }
+    const info = await activePdfSearch.step(delta);
+    if (info) {
+      setPdfSearchInfo(pdfFormat("pdfSearchResult", { index: info.index + 1, total: info.total, page: info.page }));
+    }
   }
 
   function openViewer(p) {
@@ -836,7 +1064,14 @@
     const wantsPdf = ext === "pdf";
     // PDF 一律用 PDF.js canvas 渲染：桌面 Edge/Chrome 的 <iframe> 内嵌 PDF 可能空白，
     // 之前已经出现过白屏。渲染失败则显示兜底提示，不留白。
-    const useCanvas = wantsPdf && !!window.pdfjsLib && !!el.pdfBox;
+    const useCanvas = wantsPdf && !!el.pdfBox;
+
+    pdfSearchSeq++;
+    pdfSearchLastTerm = "";
+    clearTimeout(pdfSearchTimer);
+    if (el.pdfTools) el.pdfTools.hidden = !wantsPdf;
+    if (el.pdfSearchInput) el.pdfSearchInput.value = "";
+    setPdfSearchInfo("");
 
     if (el.pdfBox) {
       el.pdfBox.hidden = true;
@@ -872,9 +1107,26 @@
       el.viewerImage.hidden = false;
     } else if (wantsPdf) {
       if (useCanvas) {
-        renderPdfInto(el.pdfBox, p.file).then((ok) => {
-          if (!ok) showFallback(t("pdfError"));
-        });
+        el.pdfBox.hidden = false;
+        el.pdfBox.innerHTML = `<p class="pdf-loading">${t("loadingDoc")}</p>`;
+        loadPdfJs()
+          .then(() => {
+            if (myToken !== viewerToken) return null;
+            return renderPdfInto(el.pdfBox, p.file);
+          })
+          .then((ok) => {
+            if (myToken !== viewerToken) return;
+            if (!ok) {
+              showFallback(t("pdfError"));
+              return;
+            }
+            if (el.pdfSearchInput && el.pdfSearchInput.value.trim()) runPdfSearch(el.pdfSearchInput.value);
+          })
+          .catch((err) => {
+            console.error("PDF 预览初始化失败：", err);
+            if (myToken !== viewerToken) return;
+            showFallback(t("pdfError"));
+          });
       } else {
         showFallback(t("pdfError"));
       }
@@ -963,7 +1215,12 @@
   function cleanupViewer() {
     pdfRenderToken++;
     viewerToken++;
+    pdfSearchSeq++;
+    clearTimeout(pdfSearchTimer);
     destroyActivePdf();
+    if (el.pdfTools) el.pdfTools.hidden = true;
+    if (el.pdfSearchInput) el.pdfSearchInput.value = "";
+    setPdfSearchInfo("");
     if (el.pdfBox) {
       el.pdfBox.hidden = true;
       el.pdfBox.innerHTML = "";
@@ -1064,6 +1321,26 @@
     el.batchClear?.addEventListener("click", clearSelection);
     el.batchDelete?.addEventListener("click", deleteSelected);
 
+    if (el.pdfSearchInput) {
+      el.pdfSearchInput.addEventListener("input", () => {
+        clearTimeout(pdfSearchTimer);
+        pdfSearchTimer = setTimeout(() => runPdfSearch(el.pdfSearchInput.value), 350);
+      });
+      el.pdfSearchInput.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        const term = el.pdfSearchInput.value.trim();
+        if (!term) return;
+        if (term === pdfSearchLastTerm && activePdfSearch && activePdfSearch.hasHits()) {
+          stepPdfSearch(e.shiftKey ? -1 : 1);
+        } else {
+          runPdfSearch(term);
+        }
+      });
+    }
+    el.pdfSearchPrev?.addEventListener("click", () => stepPdfSearch(-1));
+    el.pdfSearchNext?.addEventListener("click", () => stepPdfSearch(1));
+
     el.viewer.addEventListener("click", (e) => {
       if (e.target === el.viewer) closeViewer();
     });
@@ -1087,7 +1364,7 @@
   function init() {
     const saved = localStorage.getItem(LS_LANG);
     state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
-    if (el.buildTag) el.buildTag.textContent = "v15";
+    if (el.buildTag) el.buildTag.textContent = "v16";
     if (STATIC_MODE) {
       document.querySelectorAll(".upload-top-link, #upload, #rescan, #batchToggle")
         .forEach((node) => { node.hidden = true; });
@@ -1095,6 +1372,7 @@
     applyI18n();
     bind();
     loadData();
+    warmPdfJs();
   }
 
   init();

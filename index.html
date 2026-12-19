@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="丽泽 — ISEP 历年练习题与试卷档案库（两泽相丽，互相滋益） — archives des exercices et examens ISEP">
   <title>丽泽 · 历年试题库</title>
-  <link rel="stylesheet" href="assets/styles.css?v=13">
+  <link rel="stylesheet" href="assets/styles.css?v=14">
   <script>window.ISEP_STATIC = true;</script>
 </head>
 <body>
@@ -97,7 +97,7 @@
     <span class="foot-dot" aria-hidden="true">·</span>
     <span id="builtAt" class="mono"></span>
     <span class="foot-dot" aria-hidden="true">·</span>
-    <span class="mono" id="buildTag">v15</span>
+  <span class="mono" id="buildTag">v16</span>
   </footer>
 
   <dialog id="viewer" aria-labelledby="viewerTitle">
@@ -112,6 +112,15 @@
           <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </form>
+    </div>
+    <div id="pdfTools" class="pdf-tools" hidden>
+      <label class="pdf-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="pdfSearchInput" type="search" autocomplete="off" data-i18n-placeholder="pdfSearchPlaceholder" placeholder="在 PDF 中搜索…">
+      </label>
+      <button type="button" id="pdfSearchPrev" class="pdf-tool-btn" data-i18n-title="pdfSearchPrev" title="上一处" aria-label="上一处">↑</button>
+      <button type="button" id="pdfSearchNext" class="pdf-tool-btn" data-i18n-title="pdfSearchNext" title="下一处" aria-label="下一处">↓</button>
+      <span id="pdfSearchInfo" class="pdf-search-info" aria-live="polite"></span>
     </div>
     <div class="viewer-body">
       <div id="pdfBox" class="pdf-box" hidden></div>
@@ -134,8 +143,7 @@
     </div>
   </dialog>
 
-  <script src="assets/pdfjs/pdf.min.js"></script>
-  <script src="assets/i18n.js?v=13"></script>
-  <script src="assets/app.js?v=17"></script>
+  <script src="assets/i18n.js?v=14" defer></script>
+  <script src="assets/app.js?v=18" defer></script>
 </body>
 </html>
