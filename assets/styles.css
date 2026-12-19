@@ -1236,3 +1236,54 @@ dialog#viewer::backdrop {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- 作者感言 ---------- */
+
+.author-note {
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+  gap: 28px;
+  margin: 0 0 18px;
+  padding: 22px 26px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(174, 84, 51, .05), transparent 45%),
+    color-mix(in srgb, var(--card) 78%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.author-note-head .kicker { margin: 0 0 6px; font-size: 10px; letter-spacing: .18em; }
+.author-note-head .kicker::before { width: 16px; }
+.author-note-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+
+.author-note-body { min-width: 0; }
+.author-note-body p {
+  margin: 0 0 7px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.author-note-body p:last-child { margin-bottom: 0; }
+.author-note-body p:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .author-note {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 18px 18px 16px;
+  }
+  .author-note-head h2 { font-size: 20px; }
+  .author-note-body p { font-size: 12.5px; line-height: 1.7; }
+}

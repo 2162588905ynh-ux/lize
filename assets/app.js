@@ -1364,7 +1364,7 @@
   function init() {
     const saved = localStorage.getItem(LS_LANG);
     state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
-    if (el.buildTag) el.buildTag.textContent = "v16";
+  if (el.buildTag) el.buildTag.textContent = "v17";
     if (STATIC_MODE) {
       document.querySelectorAll(".upload-top-link, #upload, #rescan, #batchToggle")
         .forEach((node) => { node.hidden = true; });
