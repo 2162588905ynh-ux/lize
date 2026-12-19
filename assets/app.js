@@ -72,8 +72,33 @@
     pdfSearchPrev: $("#pdfSearchPrev"),
     pdfSearchNext: $("#pdfSearchNext"),
     pdfSearchInfo: $("#pdfSearchInfo"),
+    editDialog: $("#editDialog"),
+    editForm: $("#editForm"),
+    editType: $("#editType"),
+    editDialogTitle: $("#editDialogTitle"),
+    editCurrent: $("#editCurrent"),
+    editClose: $("#editClose"),
+    editTitleInput: $("#editTitleInput"),
+    editFilenameInput: $("#editFilenameInput"),
+    editSemester: $("#editSemester"),
+    editSubject: $("#editSubject"),
+    editCategory: $("#editCategory"),
+    editCourseInput: $("#editCourseInput"),
+    editYearInput: $("#editYearInput"),
+    editAcademicYearInput: $("#editAcademicYearInput"),
+    editCourseNameInput: $("#editCourseNameInput"),
+    editCourseNameZhInput: $("#editCourseNameZhInput"),
+    editSourceInput: $("#editSourceInput"),
+    editTagsInput: $("#editTagsInput"),
+    editPathPreview: $("#editPathPreview"),
+    editError: $("#editError"),
+    editSave: $("#editSave"),
+    editCancel: $("#editCancel"),
     buildTag: $("#buildTag")
   };
+
+  let editingPaper = null;
+  let editSaving = false;
 
   /* ---------------- i18n / 分类标签 ---------------- */
 
@@ -479,6 +504,128 @@
     }
   }
 
+  function editStem(file) {
+    const base = String(file || "").split("/").pop() || "";
+    const dot = base.lastIndexOf(".");
+    return dot > 0 ? base.slice(0, dot) : base;
+  }
+
+  function fillEditSelect(select, kind, current) {
+    if (!select) return;
+    const keys = taxKeys(kind);
+    const list = current && !keys.includes(current) ? [...keys, current] : keys;
+    select.innerHTML = "";
+    for (const key of list) {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = taxLabel(kind, key);
+      select.appendChild(opt);
+    }
+    select.value = current || list[0] || "";
+  }
+
+  function updateEditPath() {
+    if (!editingPaper || !el.editPathPreview) return;
+    const ext = (editingPaper.ext || "").toLowerCase();
+    const stem = (el.editFilenameInput?.value || "").trim() || editStem(editingPaper.file);
+    const semester = el.editSemester?.value || "";
+    const subject = el.editSubject?.value || "";
+    const category = el.editCategory?.value || "";
+    el.editPathPreview.textContent = semester && subject && category
+      ? `papers/${semester}/${subject}/${category}/${stem}${ext ? "." + ext : ""}`
+      : "—";
+  }
+
+  function openEdit(p) {
+    if (STATIC_MODE || !el.editDialog) return;
+    editingPaper = p;
+    editSaving = false;
+    el.editType.textContent = categoryLabel(p);
+    el.editType.dataset.type = p.type || "autre";
+    el.editCurrent.textContent = p.file || "";
+    el.editTitleInput.value = p.title || "";
+    el.editFilenameInput.value = editStem(p.file);
+    fillEditSelect(el.editSemester, "semesters", p.semester || "");
+    fillEditSelect(el.editSubject, "subjects", p.subject || "");
+    fillEditSelect(el.editCategory, "categories", p.category || "");
+    el.editCourseInput.value = p.course || "";
+    el.editYearInput.value = p.year ? String(p.year) : "";
+    el.editAcademicYearInput.value = p.academicYear || "";
+    el.editCourseNameInput.value = p.courseName || "";
+    el.editCourseNameZhInput.value = p.courseNameZh || "";
+    el.editSourceInput.value = p.source || "";
+    el.editTagsInput.value = Array.isArray(p.tags) ? p.tags.join(", ") : "";
+    el.editError.hidden = true;
+    el.editError.textContent = "";
+    el.editSave.disabled = false;
+    el.editSave.textContent = t("save");
+    updateEditPath();
+    if (!el.editDialog.open) el.editDialog.showModal();
+    el.editTitleInput.focus();
+    el.editTitleInput.select();
+  }
+
+  function closeEdit() {
+    if (editSaving) return;
+    if (el.editDialog?.open) el.editDialog.close();
+    editingPaper = null;
+  }
+
+  async function saveEdit(event) {
+    event.preventDefault();
+    if (!editingPaper || editSaving) return;
+    if (!el.editSemester.value || !el.editSubject.value || !el.editCategory.value) {
+      el.editError.hidden = false;
+      el.editError.textContent = t("editNeedPath");
+      return;
+    }
+    const yearRaw = el.editYearInput.value.trim();
+    const yearNum = yearRaw ? Number(yearRaw) : NaN;
+    if (yearRaw && (!Number.isFinite(yearNum) || yearNum < 1900 || yearNum > 2100)) {
+      el.editError.hidden = false;
+      el.editError.textContent = t("editYear") + " : 1900–2100";
+      return;
+    }
+    const body = {
+      file: editingPaper.file,
+      title: el.editTitleInput.value.trim(),
+      basename: el.editFilenameInput.value.trim(),
+      semester: el.editSemester.value,
+      subject: el.editSubject.value,
+      category: el.editCategory.value,
+      course: el.editCourseInput.value.trim(),
+      year: yearRaw ? yearNum : "",
+      academicYear: el.editAcademicYearInput.value.trim(),
+      courseName: el.editCourseNameInput.value.trim(),
+      courseNameZh: el.editCourseNameZhInput.value.trim(),
+      source: el.editSourceInput.value.trim(),
+      tags: el.editTagsInput.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean)
+    };
+    editSaving = true;
+    el.editError.hidden = true;
+    el.editSave.disabled = true;
+    el.editSave.textContent = t("editing");
+    try {
+      const res = await postWrite("api/edit", body);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      editSaving = false;
+      el.editDialog.close();
+      editingPaper = null;
+      if (el.viewer?.open) closeViewer();
+      await loadData();
+    } catch (err) {
+      if (err && err.cancelled) return;
+      console.error("保存编辑失败：", err);
+      el.editError.hidden = false;
+      el.editError.textContent = `${t("editFail")}：${err.message || err}`;
+    } finally {
+      editSaving = false;
+      el.editSave.disabled = false;
+      el.editSave.textContent = t("save");
+    }
+  }
+
   function updateBatchUI() {
     if (el.batchToggle) {
       el.batchToggle.hidden = STATIC_MODE;
@@ -598,6 +745,18 @@
     }
 
     if (!state.batchMode && !STATIC_MODE) {
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "card-edit";
+      edit.textContent = t("edit");
+      edit.title = t("edit");
+      edit.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openEdit(p);
+      });
+      edit.addEventListener("keydown", (e) => e.stopPropagation());
+      top.appendChild(edit);
+
       const del = document.createElement("button");
       del.type = "button";
       del.className = "card-delete";
@@ -1321,6 +1480,25 @@
     el.batchClear?.addEventListener("click", clearSelection);
     el.batchDelete?.addEventListener("click", deleteSelected);
 
+    el.editForm?.addEventListener("submit", saveEdit);
+    el.editClose?.addEventListener("click", closeEdit);
+    el.editCancel?.addEventListener("click", closeEdit);
+    el.editSemester?.addEventListener("change", updateEditPath);
+    el.editSubject?.addEventListener("change", updateEditPath);
+    el.editCategory?.addEventListener("change", updateEditPath);
+    el.editFilenameInput?.addEventListener("input", updateEditPath);
+    el.editDialog?.addEventListener("click", (e) => {
+      if (e.target === el.editDialog) closeEdit();
+    });
+    el.editDialog?.addEventListener("close", () => {
+      editingPaper = null;
+      editSaving = false;
+      if (el.editSave) {
+        el.editSave.disabled = false;
+        el.editSave.textContent = t("save");
+      }
+    });
+
     if (el.pdfSearchInput) {
       el.pdfSearchInput.addEventListener("input", () => {
         clearTimeout(pdfSearchTimer);
@@ -1364,7 +1542,7 @@
   function init() {
     const saved = localStorage.getItem(LS_LANG);
     state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
-  if (el.buildTag) el.buildTag.textContent = "v17";
+    if (el.buildTag) el.buildTag.textContent = "v18";
     if (STATIC_MODE) {
       document.querySelectorAll(".upload-top-link, #upload, #rescan, #batchToggle")
         .forEach((node) => { node.hidden = true; });

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F4EFE5">
   <meta name="description" content="丽泽 — ISEP 历年练习题与试卷档案库（两泽相丽，互相滋益） — archives des exercices et examens ISEP">
   <title>丽泽 · 历年试题库</title>
-  <link rel="stylesheet" href="assets/styles.css?v=16">
+  <link rel="stylesheet" href="assets/styles.css?v=20">
   <script>window.ISEP_STATIC = true;</script>
 </head>
 <body>
@@ -112,7 +112,7 @@
     <span class="foot-dot" aria-hidden="true">·</span>
     <span id="builtAt" class="mono"></span>
     <span class="foot-dot" aria-hidden="true">·</span>
-  <span class="mono" id="buildTag">v17</span>
+  <span class="mono" id="buildTag">v18</span>
   </footer>
 
   <dialog id="viewer" aria-labelledby="viewerTitle">
@@ -158,7 +158,88 @@
     </div>
   </dialog>
 
-  <script src="assets/i18n.js?v=15" defer></script>
-  <script src="assets/app.js?v=18" defer></script>
+  <dialog id="editDialog" class="edit-dialog" aria-labelledby="editDialogTitle">
+    <form id="editForm">
+      <div class="edit-head">
+        <div class="viewer-meta">
+          <span id="editType" class="badge"></span>
+          <h2 id="editDialogTitle" data-i18n="editTitle">编辑资料信息</h2>
+          <p id="editCurrent" class="viewer-sub"></p>
+        </div>
+        <button type="button" id="editClose" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="edit-body">
+        <div class="edit-grid">
+          <label class="edit-field">
+            <span data-i18n="editName">标题</span>
+            <input id="editTitleInput" type="text" maxlength="200" autocomplete="off">
+          </label>
+          <label class="edit-field">
+            <span data-i18n="editFilename">文件名（不含扩展名）</span>
+            <input id="editFilenameInput" type="text" maxlength="160" autocomplete="off">
+          </label>
+        </div>
+        <div class="edit-grid edit-grid-3">
+          <label class="edit-field">
+            <span data-i18n="filterSemester">学期</span>
+            <select id="editSemester"></select>
+          </label>
+          <label class="edit-field">
+            <span data-i18n="filterSubject">科目</span>
+            <select id="editSubject"></select>
+          </label>
+          <label class="edit-field">
+            <span data-i18n="editCategory">板块</span>
+            <select id="editCategory"></select>
+          </label>
+        </div>
+        <div class="edit-grid edit-grid-3">
+          <label class="edit-field">
+            <span data-i18n="editCourse">课程代码</span>
+            <input id="editCourseInput" type="text" maxlength="40" autocomplete="off">
+          </label>
+          <label class="edit-field">
+            <span data-i18n="editYear">年份</span>
+            <input id="editYearInput" type="number" min="1900" max="2100" autocomplete="off">
+          </label>
+          <label class="edit-field">
+            <span data-i18n="editAcademicYear">学年</span>
+            <input id="editAcademicYearInput" type="text" maxlength="20" placeholder="2026-2027" autocomplete="off">
+          </label>
+        </div>
+        <div class="edit-grid">
+          <label class="edit-field">
+            <span data-i18n="editCourseName">课程名称（原文）</span>
+            <input id="editCourseNameInput" type="text" maxlength="160" autocomplete="off">
+          </label>
+          <label class="edit-field">
+            <span data-i18n="editCourseNameZh">课程名称（中文）</span>
+            <input id="editCourseNameZhInput" type="text" maxlength="160" autocomplete="off">
+          </label>
+        </div>
+        <div class="edit-grid">
+          <label class="edit-field">
+            <span data-i18n="editSource">来源</span>
+            <input id="editSourceInput" type="text" maxlength="80" autocomplete="off">
+          </label>
+          <label class="edit-field">
+            <span data-i18n="editTags">标签（逗号分隔）</span>
+            <input id="editTagsInput" type="text" maxlength="300" autocomplete="off">
+          </label>
+        </div>
+        <p id="editPathPreview" class="edit-hint"></p>
+        <p id="editError" class="edit-error" hidden></p>
+      </div>
+      <div class="edit-foot">
+        <button type="submit" id="editSave" class="btn-primary" data-i18n="save">保存</button>
+        <button type="button" id="editCancel" class="btn-ghost" data-i18n="cancel">取消</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/i18n.js?v=16" defer></script>
+  <script src="assets/app.js?v=19" defer></script>
 </body>
 </html>
