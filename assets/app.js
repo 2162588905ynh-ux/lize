@@ -14,6 +14,14 @@
   const IS_LOCAL = ["127.0.0.1", "localhost", "[::1]", "::1"].includes(location.hostname);
   const STATIC_MODE = window.ISEP_STATIC === true;
   const ADMIN_TOKEN_KEY = "isep-admin-token";
+  const GITHUB_OWNER = "2162588905ynh-ux";
+  const GITHUB_REPO = "lize";
+  const GITHUB_BRANCH = "main";
+  const GITHUB_TOKEN_KEY = "isep-github-token";
+  const CATEGORY_TYPES = {
+    "试卷": "examen", "课件": "cours", "笔记": "notes", "练习": "exercice",
+    "实验": "tp", "项目": "projet", "教材": "livre", "截图": "autre", "其他": "autre"
+  };
 
   const state = {
     lang: "zh",
@@ -90,6 +98,7 @@
     editCourseNameZhInput: $("#editCourseNameZhInput"),
     editSourceInput: $("#editSourceInput"),
     editTagsInput: $("#editTagsInput"),
+    editRemoteHint: $("#editRemoteHint"),
     editPathPreview: $("#editPathPreview"),
     editError: $("#editError"),
     editSave: $("#editSave"),
@@ -475,6 +484,132 @@
     throw new Error(t("adminCancelled"));
   }
 
+  function askGithubToken(force) {
+    let token = force ? "" : localStorage.getItem(GITHUB_TOKEN_KEY) || "";
+    if (!token) {
+      const input = window.prompt(t("githubPrompt"));
+      if (input === null) return null;
+      token = input.trim();
+      if (!token) return null;
+    }
+    return token;
+  }
+
+  async function ghApi(token, path, options = {}) {
+    const res = await fetch("https://api.github.com" + path, {
+      method: options.method || "GET",
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Authorization": "Bearer " + token,
+        ...(options.body ? { "Content-Type": "application/json" } : {})
+      },
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const err = new Error((data && data.message) || `GitHub API ${res.status}`);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  async function githubEdit(body, paper) {
+    const ext = String(paper.ext || "").toLowerCase();
+    const base = String(body.basename || "").trim();
+    if (!base || /[\\/:*?"<>|]/.test(base) || base === "." || base === "..") {
+      throw new Error(t("editInvalidName"));
+    }
+    const oldPath = paper.file;
+    if (!oldPath || !oldPath.startsWith("papers/")) throw new Error("Invalid file path");
+    const newPath = `papers/${body.semester}/${body.subject}/${body.category}/${base}${ext ? "." + ext : ""}`;
+    const repo = `/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const token = askGithubToken(attempt > 0);
+      if (token === null) {
+        const err = new Error(t("adminCancelled"));
+        err.cancelled = true;
+        throw err;
+      }
+      try {
+        const idxRes = await fetch("data/index.json", { cache: "no-store" });
+        if (!idxRes.ok) throw new Error(`HTTP ${idxRes.status}`);
+        const idx = await idxRes.json();
+        const item = (idx.papers || []).find((p) => p.file === oldPath);
+        if (!item) throw new Error("index item not found");
+        const ref = await ghApi(token, `${repo}/git/ref/heads/${GITHUB_BRANCH}`);
+        const headSha = ref.object.sha;
+        const commit = await ghApi(token, `${repo}/git/commits/${headSha}`);
+        const baseTreeSha = commit.tree.sha;
+        const treeRes = await ghApi(token, `${repo}/git/trees/${baseTreeSha}?recursive=1`);
+        const tree = Array.isArray(treeRes.tree) ? treeRes.tree : [];
+        const oldEntry = tree.find((e) => e.path === oldPath && e.type === "blob");
+        if (!oldEntry) throw new Error(t("editMissing"));
+        if (newPath !== oldPath && tree.some((e) => e.path === newPath && e.type === "blob")) {
+          throw new Error(t("editExists"));
+        }
+        const indexEntry = tree.find((e) => e.path === "data/index.json" && e.type === "blob");
+        if (!indexEntry) throw new Error("data/index.json not found");
+        const updated = {
+          ...item,
+          title: body.title || base || item.title || "",
+          semester: body.semester,
+          subject: body.subject,
+          category: body.category,
+          course: body.course || "",
+          year: body.year === "" ? "" : body.year,
+          academicYear: body.academicYear || "",
+          yearSource: "manual",
+          courseName: body.courseName || "",
+          courseNameZh: body.courseNameZh || "",
+          source: body.source || "",
+          tags: body.tags || [],
+          type: CATEGORY_TYPES[body.category] || "autre",
+          file: newPath
+        };
+        const idPath = newPath.replace(/^papers\//, "");
+        updated.id = ext ? idPath.slice(0, -(ext.length + 1)) : idPath;
+        idx.papers = (idx.papers || []).map((p) => (p.file === oldPath ? updated : p));
+        idx.generatedAt = new Date().toISOString();
+        const changes = [
+          { path: "data/index.json", mode: indexEntry.mode || "100644", type: "blob", content: JSON.stringify(idx, null, 2) + "\n" }
+        ];
+        if (newPath !== oldPath) {
+          changes.push({ path: oldPath, mode: oldEntry.mode || "100644", type: "blob", sha: null });
+          changes.push({ path: newPath, mode: oldEntry.mode || "100644", type: "blob", sha: oldEntry.sha });
+        }
+        const newTree = await ghApi(token, `${repo}/git/trees`, {
+          method: "POST",
+          body: { base_tree: baseTreeSha, tree: changes }
+        });
+        const message = `Edit metadata: ${oldPath}${newPath !== oldPath ? " → " + newPath : ""}`;
+        const newCommit = await ghApi(token, `${repo}/git/commits`, {
+          method: "POST",
+          body: { message, tree: newTree.sha, parents: [headSha] }
+        });
+        await ghApi(token, `${repo}/git/refs/heads/${GITHUB_BRANCH}`, {
+          method: "PATCH",
+          body: { sha: newCommit.sha, force: false }
+        });
+        localStorage.setItem(GITHUB_TOKEN_KEY, token);
+        state.papers = idx.papers;
+        state.generatedAt = idx.generatedAt;
+        renderFilters();
+        renderStats();
+        render();
+        return;
+      } catch (err) {
+        if (err && !err.cancelled && (err.status === 401 || err.status === 403)) {
+          localStorage.removeItem(GITHUB_TOKEN_KEY);
+          if (attempt === 0) continue;
+        }
+        throw err;
+      }
+    }
+    throw new Error(t("adminCancelled"));
+  }
+
   async function deletePaper(p, btn) {
     const msg = t("deleteConfirm").replace("{title}", p.title || p.file || "");
     if (!window.confirm(msg)) return;
@@ -537,7 +672,7 @@
   }
 
   function openEdit(p) {
-    if (STATIC_MODE || !el.editDialog) return;
+    if (!el.editDialog) return;
     editingPaper = p;
     editSaving = false;
     el.editType.textContent = categoryLabel(p);
@@ -555,6 +690,7 @@
     el.editCourseNameZhInput.value = p.courseNameZh || "";
     el.editSourceInput.value = p.source || "";
     el.editTagsInput.value = Array.isArray(p.tags) ? p.tags.join(", ") : "";
+    if (el.editRemoteHint) el.editRemoteHint.hidden = !STATIC_MODE;
     el.editError.hidden = true;
     el.editError.textContent = "";
     el.editSave.disabled = false;
@@ -606,14 +742,19 @@
     el.editSave.disabled = true;
     el.editSave.textContent = t("editing");
     try {
-      const res = await postWrite("api/edit", body);
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      if (STATIC_MODE) {
+        await githubEdit(body, editingPaper);
+        window.alert(t("editSuccess") + " · " + t("githubCommitted"));
+      } else {
+        const res = await postWrite("api/edit", body);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        await loadData();
+      }
       editSaving = false;
       el.editDialog.close();
       editingPaper = null;
       if (el.viewer?.open) closeViewer();
-      await loadData();
     } catch (err) {
       if (err && err.cancelled) return;
       console.error("保存编辑失败：", err);
@@ -744,7 +885,7 @@
       top.appendChild(year);
     }
 
-    if (!state.batchMode && !STATIC_MODE) {
+    if (!state.batchMode) {
       const edit = document.createElement("button");
       edit.type = "button";
       edit.className = "card-edit";
@@ -756,7 +897,9 @@
       });
       edit.addEventListener("keydown", (e) => e.stopPropagation());
       top.appendChild(edit);
+    }
 
+    if (!state.batchMode && !STATIC_MODE) {
       const del = document.createElement("button");
       del.type = "button";
       del.className = "card-delete";
@@ -1542,7 +1685,7 @@
   function init() {
     const saved = localStorage.getItem(LS_LANG);
     state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
-    if (el.buildTag) el.buildTag.textContent = "v18";
+    if (el.buildTag) el.buildTag.textContent = "v19";
     if (STATIC_MODE) {
       document.querySelectorAll(".upload-top-link, #upload, #rescan, #batchToggle")
         .forEach((node) => { node.hidden = true; });
