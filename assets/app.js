@@ -1264,6 +1264,7 @@
   }
 
   function updateBatchUI() {
+    document.body.classList.toggle("batch-mode", state.batchMode);
     if (el.batchToggle) {
       el.batchToggle.hidden = false;
       el.batchToggle.classList.toggle("active", state.batchMode);
@@ -2192,7 +2193,7 @@
   function init() {
     const saved = localStorage.getItem(LS_LANG);
     state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
-    if (el.buildTag) el.buildTag.textContent = "v23";
+    if (el.buildTag) el.buildTag.textContent = "v24";
     document.querySelectorAll("dialog").forEach((dialog) => {
       if (!dialog.open) dialog.style.display = "none";
     });
