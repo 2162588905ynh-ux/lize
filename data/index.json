@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T19:30:57.196Z",
-  "count": 470,
+  "generatedAt": "2026-12-19T19:38:44.142Z",
+  "count": 474,
   "papers": [
     {
       "id": "大一上/数学/试卷/CS.1107_试卷_2025-2026_CE2_Integrals_Antiderivatives_EN_Handwritten",
@@ -19,6 +19,54 @@
       "file": "papers/大一上/数学/试卷/CS.1107_试卷_2025-2026_CE2_Integrals_Antiderivatives_EN_Handwritten.pdf",
       "ext": "pdf",
       "size": 6566168,
+      "tags": [
+        "WeChat",
+        "EN",
+        "手写答案"
+      ],
+      "demo": false
+    },
+    {
+      "id": "大一上/数学/试卷/CS.1108_试卷_2025-2026_Algebra_Exam2_EN_Handwritten",
+      "title": "Exam 2 - Algebra (13-11-2025, EN, handwritten)",
+      "semester": "大一上",
+      "subject": "数学",
+      "category": "试卷",
+      "course": "CS.1108",
+      "courseName": "Algèbre / Informatique",
+      "courseNameZh": "代数与计算机科学",
+      "year": 2025,
+      "academicYear": "2025-2026",
+      "yearSource": "content",
+      "source": "WeChat",
+      "type": "examen",
+      "file": "papers/大一上/数学/试卷/CS.1108_试卷_2025-2026_Algebra_Exam2_EN_Handwritten.pdf",
+      "ext": "pdf",
+      "size": 5510646,
+      "tags": [
+        "WeChat",
+        "EN",
+        "手写答案"
+      ],
+      "demo": false
+    },
+    {
+      "id": "大一上/数学/试卷/CS.1108_试卷_2025-2026_Algebra_Exam3_EN_Handwritten",
+      "title": "Exam 3 - Algebra (06-12-2025, EN, handwritten)",
+      "semester": "大一上",
+      "subject": "数学",
+      "category": "试卷",
+      "course": "CS.1108",
+      "courseName": "Algèbre / Informatique",
+      "courseNameZh": "代数与计算机科学",
+      "year": 2025,
+      "academicYear": "2025-2026",
+      "yearSource": "content",
+      "source": "WeChat",
+      "type": "examen",
+      "file": "papers/大一上/数学/试卷/CS.1108_试卷_2025-2026_Algebra_Exam3_EN_Handwritten.pdf",
+      "ext": "pdf",
+      "size": 7306595,
       "tags": [
         "WeChat",
         "EN",
@@ -1524,6 +1572,30 @@
       "ext": "pdf",
       "size": 64369048,
       "tags": [],
+      "demo": false
+    },
+    {
+      "id": "大一上/编程/试卷/CS.1108_试卷_2025-2026_Informatique_DS_fin_S1_FR_Handwritten",
+      "title": "DS de fin S1 - Informatique (FR, handwritten)",
+      "semester": "大一上",
+      "subject": "编程",
+      "category": "试卷",
+      "course": "CS.1108",
+      "courseName": "Algèbre / Informatique",
+      "courseNameZh": "代数与计算机科学",
+      "year": 2025,
+      "academicYear": "2025-2026",
+      "yearSource": "content",
+      "source": "WeChat",
+      "type": "examen",
+      "file": "papers/大一上/编程/试卷/CS.1108_试卷_2025-2026_Informatique_DS_fin_S1_FR_Handwritten.pdf",
+      "ext": "pdf",
+      "size": 2357229,
+      "tags": [
+        "WeChat",
+        "FR",
+        "手写答案"
+      ],
       "demo": false
     },
     {
@@ -3047,6 +3119,30 @@
       "size": 200177,
       "tags": [
         "Moodle"
+      ],
+      "demo": false
+    },
+    {
+      "id": "大一下/物理/试卷/CS.1207_试卷_2025-2026_DST1_Electromagnetism_II_EN_Handwritten",
+      "title": "DST1 Exam - Electromagnetism II (09-02-2026, EN, handwritten)",
+      "semester": "大一下",
+      "subject": "物理",
+      "category": "试卷",
+      "course": "CS.1207",
+      "courseName": "Physique — Électromagnétisme II",
+      "courseNameZh": "物理：电磁学 II",
+      "year": 2025,
+      "academicYear": "2025-2026",
+      "yearSource": "content",
+      "source": "WeChat",
+      "type": "examen",
+      "file": "papers/大一下/物理/试卷/CS.1207_试卷_2025-2026_DST1_Electromagnetism_II_EN_Handwritten.pdf",
+      "ext": "pdf",
+      "size": 3461647,
+      "tags": [
+        "WeChat",
+        "EN",
+        "手写答案"
       ],
       "demo": false
     },
