@@ -1020,10 +1020,15 @@
       btn.textContent = t("deleting");
     }
     try {
-      const res = await postWrite("api/delete", { file: p.file });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      await loadData();
+      if (STATIC_MODE) {
+        await githubDelete([p.file]);
+        window.alert(t("githubCommitted"));
+      } else {
+        const res = await postWrite("api/delete", { file: p.file });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        await loadData();
+      }
     } catch (err) {
       if (err && err.cancelled) {
         if (btn) {
@@ -1039,6 +1044,92 @@
         btn.textContent = t("delete");
       }
     }
+  }
+
+  /** 公网静态版删除：一次提交中移除文件、sidecar 并更新 data/index.json */
+  async function githubDelete(files, messagePrefix) {
+    const wanted = new Set((files || []).filter((f) => typeof f === "string" && f.startsWith("papers/")));
+    if (!wanted.size) throw new Error("Invalid file path");
+    const repo = `/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const token = askGithubToken(attempt > 0);
+      if (token === null) {
+        const err = new Error(t("adminCancelled"));
+        err.cancelled = true;
+        throw err;
+      }
+      try {
+        const idxRes = await fetch("data/index.json", { cache: "no-store" });
+        if (!idxRes.ok) throw new Error(`HTTP ${idxRes.status}`);
+        const idx = await idxRes.json();
+        const indexedFiles = new Set((idx.papers || []).map((p) => p.file));
+        const deleteFiles = [...wanted].filter((f) => indexedFiles.has(f));
+        if (!deleteFiles.length) throw new Error("index item not found");
+        const ref = await ghApi(token, `${repo}/git/ref/heads/${GITHUB_BRANCH}`);
+        const headSha = ref.object.sha;
+        const commit = await ghApi(token, `${repo}/git/commits/${headSha}`);
+        const baseTreeSha = commit.tree.sha;
+        const treeRes = await ghApi(token, `${repo}/git/trees/${baseTreeSha}?recursive=1`);
+        const tree = Array.isArray(treeRes.tree) ? treeRes.tree : [];
+        const indexEntry = tree.find((e) => e.path === "data/index.json" && e.type === "blob");
+        if (!indexEntry) throw new Error("data/index.json not found");
+        const changes = [];
+        for (const file of deleteFiles) {
+          const target = tree.find((e) => e.path === file && e.type === "blob");
+          if (target) {
+            changes.push({ path: file, mode: target.mode || "100644", type: "blob", sha: null });
+          }
+          const slash = file.lastIndexOf("/");
+          const base = file.slice(slash + 1);
+          const dot = base.lastIndexOf(".");
+          const metaPath = file.slice(0, slash + 1) + (dot > 0 ? base.slice(0, dot) : base) + ".meta.json";
+          const metaEntry = tree.find((e) => e.path === metaPath && e.type === "blob");
+          if (metaEntry) {
+            changes.push({ path: metaPath, mode: metaEntry.mode || "100644", type: "blob", sha: null });
+          }
+        }
+        if (!changes.length) throw new Error("file not found");
+        idx.papers = (idx.papers || []).filter((p) => !deleteFiles.includes(p.file));
+        idx.count = idx.papers.length;
+        idx.generatedAt = new Date().toISOString();
+        changes.push({
+          path: "data/index.json",
+          mode: indexEntry.mode || "100644",
+          type: "blob",
+          content: JSON.stringify(idx, null, 2) + "\n"
+        });
+        const newTree = await ghApi(token, `${repo}/git/trees`, {
+          method: "POST",
+          body: { base_tree: baseTreeSha, tree: changes }
+        });
+        const suffix = deleteFiles.length > 5
+          ? ` (+${deleteFiles.length - 5})`
+          : "";
+        const message = `${messagePrefix || "Delete"}: ${deleteFiles.slice(0, 5).join(", ")}${suffix}`;
+        const newCommit = await ghApi(token, `${repo}/git/commits`, {
+          method: "POST",
+          body: { message, tree: newTree.sha, parents: [headSha] }
+        });
+        await ghApi(token, `${repo}/git/refs/heads/${GITHUB_BRANCH}`, {
+          method: "PATCH",
+          body: { sha: newCommit.sha, force: false }
+        });
+        localStorage.setItem(GITHUB_TOKEN_KEY, token);
+        state.papers = idx.papers;
+        state.generatedAt = idx.generatedAt;
+        renderFilters();
+        renderStats();
+        render();
+        return;
+      } catch (err) {
+        if (err && !err.cancelled && (err.status === 401 || err.status === 403)) {
+          localStorage.removeItem(GITHUB_TOKEN_KEY);
+          if (attempt === 0) continue;
+        }
+        throw err;
+      }
+    }
+    throw new Error(t("adminCancelled"));
   }
 
   function editStem(file) {
@@ -1174,7 +1265,7 @@
 
   function updateBatchUI() {
     if (el.batchToggle) {
-      el.batchToggle.hidden = STATIC_MODE;
+      el.batchToggle.hidden = false;
       el.batchToggle.classList.toggle("active", state.batchMode);
       el.batchToggle.textContent = t(state.batchMode ? "batchExit" : "batchSelect");
     }
@@ -1232,12 +1323,19 @@
     state.batchDeleting = true;
     updateBatchUI();
     try {
-      const res = await postWrite("api/delete-batch", { files });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      state.selected.clear();
-      state.batchMode = false;
-      await loadData();
+      if (STATIC_MODE) {
+        await githubDelete(files, "Delete files");
+        state.selected.clear();
+        state.batchMode = false;
+        window.alert(t("githubCommitted"));
+      } else {
+        const res = await postWrite("api/delete-batch", { files });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        state.selected.clear();
+        state.batchMode = false;
+        await loadData();
+      }
     } catch (err) {
       if (err && err.cancelled) return;
       console.error("批量删除失败：", err);
@@ -1304,7 +1402,7 @@
       top.appendChild(edit);
     }
 
-    if (!state.batchMode && !STATIC_MODE) {
+    if (!state.batchMode) {
       const del = document.createElement("button");
       del.type = "button";
       del.className = "card-delete";
@@ -2094,12 +2192,12 @@
   function init() {
     const saved = localStorage.getItem(LS_LANG);
     state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
-    if (el.buildTag) el.buildTag.textContent = "v22";
+    if (el.buildTag) el.buildTag.textContent = "v23";
     document.querySelectorAll("dialog").forEach((dialog) => {
       if (!dialog.open) dialog.style.display = "none";
     });
     if (STATIC_MODE) {
-      document.querySelectorAll(".upload-top-link, #upload, #rescan, #batchToggle")
+      document.querySelectorAll(".upload-top-link, #upload, #rescan")
         .forEach((node) => { node.hidden = true; });
     }
     applyI18n();
