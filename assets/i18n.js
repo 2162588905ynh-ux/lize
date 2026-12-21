@@ -175,10 +175,13 @@ window.I18N = {
     disclaimerP3: "Les documents sont proposés uniquement pour l'étude et la révision personnelles. Sans autorisation du titulaire des droits, toute reproduction, vente, diffusion publique ou utilisation commerciale est interdite. Les notes personnelles mises en ligne appartiennent à leurs auteurs.",
     disclaimerH3: "Signalement et retrait",
     disclaimerP4: "Si vous êtes titulaire des droits et estimez qu'un contenu porte atteinte à vos droits, ou si des données personnelles doivent être retirées, signalez-le via les GitHub Issues du dépôt :",
-    disclaimerP5: "Nous vérifierons la demande et retirerons le contenu concerné dès que possible. La version publique actuelle est un site statique hébergé publiquement : la confirmation avant téléchargement n'est qu'un rappel d'usage, ne permet pas un contrôle d'accès réel et ne vaut pas autorisation de diffusion. Un téléchargement réservé aux utilisateurs inscrits nécessiterait une plateforme avec authentification côté serveur.",
+    disclaimerP5: "Nous vérifierons la demande et retirerons le contenu concerné dès que possible. Les supports de cours des enseignants sont proposés en consultation en ligne uniquement, avec les boutons de téléchargement masqués. La version publique actuelle est un site statique hébergé publiquement : ces mesures d'interface ne constituent pas un contrôle d'accès réel et ne valent pas autorisation de diffusion. Un téléchargement réservé aux utilisateurs inscrits nécessiterait une plateforme avec authentification côté serveur.",
     disclaimerNote: "Enseignants, auteurs et ayants droit : vous pouvez également nous signaler tout contenu à retirer ou à modifier.",
     disclaimerAgree: "J'ai lu et j'accepte, continuer le téléchargement",
-    disclaimerClose: "Fermer"
+    disclaimerClose: "Fermer",
+    coursewareReadonly: "Support de cours : consultation en ligne uniquement, téléchargement interdit",
+    textPreviewTruncated: "\n\n… (fichier long, aperçu tronqué ; téléchargez le fichier pour voir la suite)",
+    textPreviewTruncatedReadonly: "\n\n… (fichier long, aperçu tronqué ; téléchargement désactivé pour les supports de cours)"
   },
 
   zh: {
@@ -356,9 +359,12 @@ window.I18N = {
     disclaimerP3: "资料仅供个人学习、复习使用；未经权利人许可，不得转载、售卖、公开传播或用于商业用途。作者本人整理的学习笔记版权归笔记作者所有。",
     disclaimerH3: "侵权通知与下架",
     disclaimerP4: "如你是权利人，认为某份内容侵犯了你的权利，或涉及个人信息需要删除，请通过本仓库的 GitHub Issues 联系：",
-    disclaimerP5: "我们会核实并尽快移除相关内容。当前公网站点是静态、公开托管的，下载前的确认只是使用提示，无法实现真正的访问控制，也不代表本站已获得版权授权；若要实现仅注册用户下载且有效保护文件，需要迁移到带服务端鉴权的平台。",
+    disclaimerP5: "我们会核实并尽快移除相关内容。教师课件仅提供在线预览，下载与在新标签打开入口已隐藏。当前公网站点是静态、公开托管的，这些界面限制无法实现真正的访问控制，也不代表本站已获得版权授权；若要实现仅注册用户下载且有效保护文件，需要迁移到带服务端鉴权的平台。",
     disclaimerNote: "如你是老师、作者或权利人，也欢迎直接反馈希望删除或调整的内容。",
     disclaimerAgree: "我已阅读并同意，继续下载",
-    disclaimerClose: "关闭"
+    disclaimerClose: "关闭",
+    coursewareReadonly: "教师课件仅限在线预览，禁止下载",
+    textPreviewTruncated: "\n\n…（文件较长，已截断，完整内容请下载查看）",
+    textPreviewTruncatedReadonly: "\n\n…（文件较长，已截断；课件仅支持在线预览）"
   }
 };

@@ -78,6 +78,7 @@
     viewerText: $("#viewerText"),
     viewerAudio: $("#viewerAudio"),
     viewerFallback: $("#viewerFallback"),
+    viewerReadonly: $("#viewerReadonly"),
     viewerDownload: $("#viewerDownload"),
     viewerOpen: $("#viewerOpen"),
     viewerClose: $("#viewerClose"),
@@ -1931,9 +1932,24 @@
       el.viewerAudio.removeAttribute("src");
     }
 
-    el.viewerDownload.href = p.file;
-    el.viewerDownload.setAttribute("download", "");
-    el.viewerOpen.href = p.file;
+    const restrictDownload = p.category === "课件" || p.type === "cours";
+    if (el.viewerReadonly) {
+      el.viewerReadonly.hidden = !restrictDownload;
+      el.viewerReadonly.textContent = restrictDownload ? t("coursewareReadonly") : "";
+    }
+    if (restrictDownload) {
+      el.viewerDownload.hidden = true;
+      el.viewerDownload.removeAttribute("href");
+      el.viewerDownload.removeAttribute("download");
+      el.viewerOpen.hidden = true;
+      el.viewerOpen.removeAttribute("href");
+    } else {
+      el.viewerDownload.hidden = false;
+      el.viewerDownload.href = p.file;
+      el.viewerDownload.setAttribute("download", "");
+      el.viewerOpen.hidden = false;
+      el.viewerOpen.href = p.file;
+    }
 
     // 先打开弹窗，再渲染：否则隐藏状态下 box.clientWidth 为 0，canvas 宽度会算错
     el.viewer.style.removeProperty("display");
@@ -1982,7 +1998,7 @@
         .then((text) => {
           if (myToken !== viewerToken) return;
           const MAX = 400000;
-          if (text.length > MAX) text = text.slice(0, MAX) + "\n\n…（文件较长，已截断，完整内容请下载查看）";
+          if (text.length > MAX) text = text.slice(0, MAX) + t(restrictDownload ? "textPreviewTruncatedReadonly" : "textPreviewTruncated");
           el.viewerText.textContent = text;
         })
         .catch((err) => {
@@ -2246,7 +2262,7 @@
   function init() {
     const saved = localStorage.getItem(LS_LANG);
     state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
-    if (el.buildTag) el.buildTag.textContent = "v25";
+    if (el.buildTag) el.buildTag.textContent = "v26";
     document.querySelectorAll("dialog").forEach((dialog) => {
       if (!dialog.open) dialog.style.display = "none";
     });
