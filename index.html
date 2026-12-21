@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#F4EFE5">
   <meta name="description" content="丽泽 — ISEP 历年练习题与试卷档案库（两泽相丽，互相滋益） — archives des exercices et examens ISEP">
   <title>丽泽 · 历年试题库</title>
-  <link rel="stylesheet" href="assets/styles.css?v=24">
+  <link rel="stylesheet" href="assets/styles.css?v=25">
+  <meta name="robots" content="noindex, nofollow">
   <script>window.ISEP_STATIC = true;</script>
 </head>
 <body>
@@ -48,6 +49,10 @@
           <div class="stat"><strong id="statYears">0</strong><span data-i18n="statYears">个年份</span></div>
         </div>
       <p class="credits" data-i18n="credits">感谢创作者：杨睦函、柯奕辰、毛沈恺、孙世骐</p>
+      <p class="legal-mini">
+        <span data-i18n="legalMini">非官方学生资料库 · 与 ISEP 无隶属关系 · 课件与试卷版权归原作者 / 学校所有</span>
+        <button type="button" class="link-btn disclaimer-open" data-i18n="disclaimerOpen">版权与免责声明</button>
+      </p>
       </div>
     </section>
 
@@ -116,7 +121,9 @@
     <span class="foot-dot" aria-hidden="true">·</span>
     <span id="builtAt" class="mono"></span>
     <span class="foot-dot" aria-hidden="true">·</span>
-        <span class="mono" id="buildTag">v24</span>
+        <span class="mono" id="buildTag">v25</span>
+    <span class="foot-dot" aria-hidden="true">·</span>
+    <button type="button" class="foot-link disclaimer-open" data-i18n="disclaimerOpen">版权与免责声明</button>
   </footer>
 
   <dialog id="viewer" aria-labelledby="viewerTitle">
@@ -250,7 +257,35 @@
     </form>
   </dialog>
 
-<script src="assets/i18n.js?v=20" defer></script>
-<script src="assets/app.js?v=24" defer></script>
+  <dialog id="disclaimerDialog" class="disclaimer-dialog" aria-labelledby="disclaimerTitle">
+    <div class="disclaimer-head">
+      <h2 id="disclaimerTitle" data-i18n="disclaimerTitle">版权与免责声明</h2>
+      <button type="button" id="disclaimerClose" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="disclaimer-body">
+      <p data-i18n="disclaimerIntro">使用本站或下载任何资料，即表示你已阅读并理解以下说明。</p>
+      <h3 data-i18n="disclaimerH1">非官方学生项目</h3>
+      <p data-i18n="disclaimerP1">本站是个人学习资料整理项目，与 ISEP 及学校教师没有隶属、合作或授权关系；名称中的 ISEP 仅用于说明资料来源与课程背景。</p>
+      <h3 data-i18n="disclaimerH2">版权归属与使用范围</h3>
+      <p data-i18n="disclaimerP2">站内课件、试卷、讲义、教材等文档的版权归原作者、学校或出版社所有；本站不主张对这些文档拥有权利。</p>
+      <p data-i18n="disclaimerP3">资料仅供个人学习、复习使用；未经权利人许可，不得转载、售卖、公开传播或用于商业用途。作者本人整理的学习笔记版权归笔记作者所有。</p>
+      <h3 data-i18n="disclaimerH3">侵权通知与下架</h3>
+      <p>
+        <span data-i18n="disclaimerP4">如你是权利人，认为某份内容侵犯了你的权利，或涉及个人信息需要删除，请通过本仓库的 GitHub Issues 联系：</span>
+        <a href="https://github.com/2162588905ynh-ux/lize/issues" target="_blank" rel="noopener">GitHub Issues</a>
+      </p>
+      <p data-i18n="disclaimerP5">我们会核实并尽快移除相关内容。当前公网站点是静态、公开托管的，下载前的确认只是使用提示，无法实现真正的访问控制，也不代表本站已获得版权授权；若要实现仅注册用户下载且有效保护文件，需要迁移到带服务端鉴权的平台。</p>
+      <p class="disclaimer-note" data-i18n="disclaimerNote">如你是老师、作者或权利人，也欢迎直接反馈希望删除或调整的内容。</p>
+    </div>
+    <div class="disclaimer-foot">
+      <button type="button" id="disclaimerDecline" class="btn-ghost" data-i18n="disclaimerClose">关闭</button>
+      <button type="button" id="disclaimerAgree" class="btn-primary" data-i18n="disclaimerAgree">我已阅读并同意，继续下载</button>
+    </div>
+  </dialog>
+
+<script src="assets/i18n.js?v=21" defer></script>
+<script src="assets/app.js?v=25" defer></script>
 </body>
 </html>

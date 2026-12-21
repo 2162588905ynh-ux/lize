@@ -113,7 +113,7 @@ window.I18N = {
     noResultsTitle: "Aucun résultat",
     noResultsBody: "Essayez un autre mot-clé ou réinitialisez les filtres.",
 
-    footerNote: "Archive locale · documents mis en ligne par l'auteur",
+    footerNote: "Archive étudiante non officielle · documents partagés pour l'étude",
     download: "Télécharger",
     openTab: "Ouvrir dans un onglet",
     previewUnavailable: "Ce format ne peut pas être prévisualisé directement dans le navigateur — téléchargez le fichier pour l'ouvrir.",
@@ -162,7 +162,23 @@ window.I18N = {
     uploadStatusError: "Échec de l'envoi — voir le terminal",
     uploadGoHome: "Voir la page d'accueil",
     uploadBigFile: "Fichier trop volumineux (max 200 Mo)",
-    uploadInvalidType: "Type de fichier non accepté"
+    uploadInvalidType: "Type de fichier non accepté",
+
+    legalMini: "Archive étudiante non officielle · sans lien avec l'ISEP · supports et examens appartiennent à leurs auteurs",
+    disclaimerOpen: "Droits d'auteur et mentions légales",
+    disclaimerTitle: "Droits d'auteur et mentions légales",
+    disclaimerIntro: "En utilisant ce site ou en téléchargeant un document, vous reconnaissez avoir lu et compris les informations ci-dessous.",
+    disclaimerH1: "Site étudiant non officiel",
+    disclaimerP1: "Ce site est un projet personnel d'archivage de supports d'étude. Il n'est ni affilié à l'ISEP ni approuvé par l'ISEP ou ses enseignants ; le nom ISEP sert uniquement à identifier l'origine des documents et le contexte des cours.",
+    disclaimerH2: "Droits d'auteur et utilisation",
+    disclaimerP2: "Les supports de cours, énoncés d'examens, polycopiés, manuels et autres documents appartiennent à leurs auteurs, à l'école ou aux éditeurs. Ce site ne revendique aucun droit sur ces documents.",
+    disclaimerP3: "Les documents sont proposés uniquement pour l'étude et la révision personnelles. Sans autorisation du titulaire des droits, toute reproduction, vente, diffusion publique ou utilisation commerciale est interdite. Les notes personnelles mises en ligne appartiennent à leurs auteurs.",
+    disclaimerH3: "Signalement et retrait",
+    disclaimerP4: "Si vous êtes titulaire des droits et estimez qu'un contenu porte atteinte à vos droits, ou si des données personnelles doivent être retirées, signalez-le via les GitHub Issues du dépôt :",
+    disclaimerP5: "Nous vérifierons la demande et retirerons le contenu concerné dès que possible. La version publique actuelle est un site statique hébergé publiquement : la confirmation avant téléchargement n'est qu'un rappel d'usage, ne permet pas un contrôle d'accès réel et ne vaut pas autorisation de diffusion. Un téléchargement réservé aux utilisateurs inscrits nécessiterait une plateforme avec authentification côté serveur.",
+    disclaimerNote: "Enseignants, auteurs et ayants droit : vous pouvez également nous signaler tout contenu à retirer ou à modifier.",
+    disclaimerAgree: "J'ai lu et j'accepte, continuer le téléchargement",
+    disclaimerClose: "Fermer"
   },
 
   zh: {
@@ -278,7 +294,7 @@ window.I18N = {
     noResultsTitle: "没有找到匹配的资料",
     noResultsBody: "换个关键词，或者清空筛选条件再试。",
 
-    footerNote: "本地档案库 · 资料由本人整理上传",
+    footerNote: "非官方学生资料库 · 资料由本人整理上传",
     download: "下载",
     openTab: "新标签打开",
     previewUnavailable: "这个格式浏览器无法直接预览，请点击下方「下载」用对应软件打开。",
@@ -327,6 +343,22 @@ window.I18N = {
     uploadStatusError: "上传失败，看看终端输出",
     uploadGoHome: "去首页看看",
     uploadBigFile: "文件太大（上限 200 MB）",
-    uploadInvalidType: "不支持的文件类型"
+    uploadInvalidType: "不支持的文件类型",
+
+    legalMini: "非官方学生资料库 · 与 ISEP 无隶属关系 · 课件与试卷版权归原作者 / 学校所有",
+    disclaimerOpen: "版权与免责声明",
+    disclaimerTitle: "版权与免责声明",
+    disclaimerIntro: "使用本站或下载任何资料，即表示你已阅读并理解以下说明。",
+    disclaimerH1: "非官方学生项目",
+    disclaimerP1: "本站是个人学习资料整理项目，与 ISEP 及学校教师没有隶属、合作或授权关系；名称中的 ISEP 仅用于说明资料来源与课程背景。",
+    disclaimerH2: "版权归属与使用范围",
+    disclaimerP2: "站内课件、试卷、讲义、教材等文档的版权归原作者、学校或出版社所有；本站不主张对这些文档拥有权利。",
+    disclaimerP3: "资料仅供个人学习、复习使用；未经权利人许可，不得转载、售卖、公开传播或用于商业用途。作者本人整理的学习笔记版权归笔记作者所有。",
+    disclaimerH3: "侵权通知与下架",
+    disclaimerP4: "如你是权利人，认为某份内容侵犯了你的权利，或涉及个人信息需要删除，请通过本仓库的 GitHub Issues 联系：",
+    disclaimerP5: "我们会核实并尽快移除相关内容。当前公网站点是静态、公开托管的，下载前的确认只是使用提示，无法实现真正的访问控制，也不代表本站已获得版权授权；若要实现仅注册用户下载且有效保护文件，需要迁移到带服务端鉴权的平台。",
+    disclaimerNote: "如你是老师、作者或权利人，也欢迎直接反馈希望删除或调整的内容。",
+    disclaimerAgree: "我已阅读并同意，继续下载",
+    disclaimerClose: "关闭"
   }
 };

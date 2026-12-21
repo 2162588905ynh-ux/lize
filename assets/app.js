@@ -11,6 +11,7 @@
   // 来源优先级：ISEP 的排前面，UTT 等外部学校的排最后
   const SOURCE_RANK = { ISEP: 0, UTT: 2 };
   const LS_LANG = "annales-lang";
+  const LS_DOWNLOAD_AGREED = "isep-download-agreed-v1";
   const IS_LOCAL = ["127.0.0.1", "localhost", "[::1]", "::1"].includes(location.hostname);
   const STATIC_MODE = window.ISEP_STATIC === true;
   const ADMIN_TOKEN_KEY = "isep-admin-token";
@@ -109,11 +110,17 @@
     editError: $("#editError"),
     editSave: $("#editSave"),
     editCancel: $("#editCancel"),
+    disclaimerDialog: $("#disclaimerDialog"),
+    disclaimerClose: $("#disclaimerClose"),
+    disclaimerDecline: $("#disclaimerDecline"),
+    disclaimerAgree: $("#disclaimerAgree"),
+    disclaimerOpeners: document.querySelectorAll(".disclaimer-open"),
     buildTag: $("#buildTag")
   };
 
   let editingPaper = null;
   let editSaving = false;
+  let pendingDownloadAction = null;
 
   /* ---------------- i18n / 分类标签 ---------------- */
 
@@ -1787,6 +1794,30 @@
     if (fp) fp.textContent = message;
   }
 
+  /* ---------------- 版权声明 / 下载前确认 ---------------- */
+
+  function openDisclaimer(mode = "info") {
+    if (!el.disclaimerDialog) return;
+    if (mode !== "download") pendingDownloadAction = null;
+    if (el.disclaimerAgree) el.disclaimerAgree.hidden = mode !== "download";
+    el.disclaimerDialog.dataset.mode = mode;
+    el.disclaimerDialog.style.removeProperty("display");
+    if (!el.disclaimerDialog.open) el.disclaimerDialog.showModal();
+  }
+
+  function closeDisclaimer() {
+    pendingDownloadAction = null;
+    if (el.disclaimerDialog?.open) el.disclaimerDialog.close();
+  }
+
+  function acceptDisclaimer() {
+    const action = pendingDownloadAction;
+    pendingDownloadAction = null;
+    localStorage.setItem(LS_DOWNLOAD_AGREED, "1");
+    if (el.disclaimerDialog?.open) el.disclaimerDialog.close();
+    if (action) action();
+  }
+
   function pdfFormat(key, vars) {
     return t(key).replace(/\{(\w+)\}/g, (_, name) => (vars && name in vars ? vars[name] : `{${name}}`));
   }
@@ -2150,6 +2181,28 @@
       }
     });
 
+    el.disclaimerOpeners.forEach((btn) => {
+      btn.addEventListener("click", () => openDisclaimer("info"));
+    });
+    el.disclaimerClose?.addEventListener("click", closeDisclaimer);
+    el.disclaimerDecline?.addEventListener("click", closeDisclaimer);
+    el.disclaimerAgree?.addEventListener("click", acceptDisclaimer);
+    el.disclaimerDialog?.addEventListener("click", (e) => {
+      if (e.target === el.disclaimerDialog) closeDisclaimer();
+    });
+    el.disclaimerDialog?.addEventListener("close", () => {
+      pendingDownloadAction = null;
+    });
+
+    [el.viewerDownload, el.viewerOpen].forEach((link) => {
+      link?.addEventListener("click", (event) => {
+        if (localStorage.getItem(LS_DOWNLOAD_AGREED) === "1") return;
+        event.preventDefault();
+        pendingDownloadAction = () => link.click();
+        openDisclaimer("download");
+      });
+    });
+
     if (el.pdfSearchInput) {
       el.pdfSearchInput.addEventListener("input", () => {
         clearTimeout(pdfSearchTimer);
@@ -2193,7 +2246,7 @@
   function init() {
     const saved = localStorage.getItem(LS_LANG);
     state.lang = saved === "fr" || saved === "zh" ? saved : "zh";
-    if (el.buildTag) el.buildTag.textContent = "v24";
+    if (el.buildTag) el.buildTag.textContent = "v25";
     document.querySelectorAll("dialog").forEach((dialog) => {
       if (!dialog.open) dialog.style.display = "none";
     });
